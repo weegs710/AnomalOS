@@ -8,7 +8,12 @@
   imports = [ inputs.nix-index-database.nixosModules.default ];
 
   nix = {
+    # the jobserver patch is written against 2.35; 2.36 removed derivation-builder.cc
+    package =
+      (pkgs.nixVersions.nixComponents_2_35.appendPatches [ ./nix-jobserver-patch ]).nix-everything;
+
     settings = {
+      jobserver = true;
       warn-dirty = false;
       trusted-users = [ config.mySystem.user.name ];
       experimental-features = [
@@ -27,7 +32,10 @@
 
       min-free = 5368709120; # 5GB (bytes) -- trigger GC before builds fail
       max-free = 16106127360; # 15GB (bytes) -- stop GC once there's real breathing room
+      cores = 6; # 0 means all 16 per build, and max-jobs auto (16) x 16 allows 256 threads
     };
+
+    daemonCPUSchedPolicy = "batch";
 
     gc = {
       automatic = true;
@@ -45,6 +53,9 @@
       !include ${config.age.secrets.github-token.path}
     '';
   };
+
+  # 2x the 19.5G nix-daemon MemoryPeak measured 2026-11-28
+  systemd.services.nix-daemon.serviceConfig.MemoryHigh = "40G";
 
   nixpkgs.config.allowUnfree = true;
 

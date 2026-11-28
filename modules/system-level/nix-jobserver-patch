@@ -1,0 +1,526 @@
+diff --git a/src/libstore/include/nix/store/local-settings.hh b/src/libstore/include/nix/store/local-settings.hh
+index 8e4833591..8f882f98b 100644
+--- a/src/libstore/include/nix/store/local-settings.hh
++++ b/src/libstore/include/nix/store/local-settings.hh
+@@ -226,6 +226,28 @@ public:
+         )",
+         {"build-cores"}};
+
++    Setting<bool> jobserver{
++        this,
++        false,
++        "jobserver",
++        R"(
++          If set to `true`, all local builds share one machine-wide pool of [`jobserver-slots`](#conf-jobserver-slots) build slots, across every client of the daemon.
++
++          Every build holds one slot while it runs. A build that is parallel through [`cores`](#conf-cores) (its derivation sets `enableParallelBuilding`) also takes up to `cores - 1` more slots when it starts, if they are free.
++
++          A derivation that sets `enableJobserver = true` gets a private GNU make jobserver in its build directory, announced through `MAKEFLAGS`. Make then runs as many jobs as there are free slots, up to a fair share among the opted-in builds, and hands slots back as jobs finish. Such a derivation should not also pass a fixed `-j`, which makes GNU make ignore the jobserver; in Nixpkgs, leave `enableParallelBuilding` unset.
++
++          Slots are file locks under the Nix state directory, so a build that is killed, times out or crashes cannot leak them.
++        )"};
++
++    Setting<unsigned int> jobserverSlots{
++        this,
++        0,
++        "jobserver-slots",
++        R"(
++          The number of build slots in the [`jobserver`](#conf-jobserver) pool. If set to `0`, nix uses the number of CPU cores.
++        )"};
++
+     Setting<bool> fsyncMetadata{
+         this,
+         true,
+diff --git a/src/libstore/unix/build/derivation-builder-impl.hh b/src/libstore/unix/build/derivation-builder-impl.hh
+index cdfe9a901..81cb707f2 100644
+--- a/src/libstore/unix/build/derivation-builder-impl.hh
++++ b/src/libstore/unix/build/derivation-builder-impl.hh
+@@ -6,6 +6,8 @@
+ #include "nix/store/local-store.hh"
+ #include "nix/store/user-lock.hh"
+
++#include "jobserver.hh"
++
+ namespace nix {
+
+ /**
+@@ -96,6 +98,11 @@ protected:
+      */
+     AutoCloseFD tmpDirFd;
+
++    /**
++     * This build's share of the `jobserver` slot pool, if that is enabled.
++     */
++    std::unique_ptr<BuildJobserver> jobserver;
++
+     /**
+      * The sort of derivation we are building.
+      *
+diff --git a/src/libstore/unix/build/derivation-builder.cc b/src/libstore/unix/build/derivation-builder.cc
+index 386d3f863..61c3c373a 100644
+--- a/src/libstore/unix/build/derivation-builder.cc
++++ b/src/libstore/unix/build/derivation-builder.cc
+@@ -223,6 +223,9 @@ SingleDrvOutputs DerivationBuilderImpl::unprepareBuild()
+             ((double) buildResult.cpuSystem->count()) / 1000000);
+     }
+
++    /* The builder is gone, so its slots are free for other builds while outputs are registered. */
++    jobserver.reset();
++
+     /* Check the exit status. */
+     if (!statusOk(status)) {
+
+@@ -366,6 +369,20 @@ static void checkNotWorldWritable(std::filesystem::path path)
+     return;
+ }
+
++/**
++ * Whether the derivation sets `name` to true, in its environment or in
++ * its structured attributes.
++ */
++static bool derivationSetsTrue(const BasicDerivation & drv, const std::string & name)
++{
++    if (drv.structuredAttrs) {
++        auto * v = get(drv.structuredAttrs->structuredAttrs, name);
++        return v && v->is_boolean() && v->get<bool>();
++    }
++    auto * v = get(drv.env, name);
++    return v && *v == "1";
++}
++
+ std::optional<Descriptor> DerivationBuilderImpl::startBuild()
+ {
+     if (useBuildUsers(localSettings)) {
+@@ -402,6 +419,21 @@ std::optional<Descriptor> DerivationBuilderImpl::startBuild()
+
+     chownToBuilder(tmpDirFd.get(), tmpDir);
+
++    if (localSettings.jobserver) {
++        auto cores = localSettings.buildCores ? localSettings.buildCores : settings.getDefaultCores();
++        auto slots = localSettings.jobserverSlots ? localSettings.jobserverSlots : settings.getDefaultCores();
++        bool optedIn = derivationSetsTrue(drv, "enableJobserver");
++        unsigned int fixedExtra = !optedIn && derivationSetsTrue(drv, "enableParallelBuilding") && cores > 1 ? cores - 1 : 0;
++        jobserver = std::make_unique<BuildJobserver>(
++            JobserverPool(settings.nixStateDir / "jobserver", slots),
++            fmt("%d-%s", getpid(), drvPath.hashPart()),
++            optedIn,
++            fixedExtra,
++            tmpDirFd.get());
++        if (optedIn)
++            chownToBuilder(jobserver->fifo(), tmpDir / std::string(BuildJobserver::fifoName));
++    }
++
+     for (auto & [outputName, status] : initialOutputs) {
+         /* Set scratch path we'll actually use during the build.
+
+@@ -729,6 +761,14 @@ void DerivationBuilderImpl::initEnv()
+         writeBuilderFile(fileName, rewriteStrings(value, inputRewrites));
+     }
+
++    /* Point make at this build's jobserver, keeping any MAKEFLAGS the derivation set itself. */
++    if (jobserver) {
++        if (auto flags = jobserver->makeflags(tmpDirInSandbox()); !flags.empty()) {
++            auto & makeflags = env["MAKEFLAGS"];
++            makeflags = makeflags.empty() ? flags : makeflags + " " + flags;
++        }
++    }
++
+     /* For convenience, set an environment pointing to the top build
+        directory. */
+     env["NIX_BUILD_TOP"] = tmpDirInSandbox();
+@@ -1676,6 +1716,8 @@ SingleDrvOutputs DerivationBuilderImpl::registerOutputs()
+
+ void DerivationBuilderImpl::cleanupBuild(bool force)
+ {
++    jobserver.reset();
++
+     if (force) {
+         /* Delete unused redirected outputs (when doing hash rewriting). */
+         for (auto & i : redirectedOutputs)
+diff --git a/src/libstore/unix/build/jobserver.cc b/src/libstore/unix/build/jobserver.cc
+new file mode 100644
+index 000000000..924b9a76b
+--- /dev/null
++++ b/src/libstore/unix/build/jobserver.cc
+@@ -0,0 +1,258 @@
++#include "jobserver.hh"
++
++#include "nix/store/pathlocks.hh"
++#include "nix/util/error.hh"
++#include "nix/util/file-system.hh"
++#include "nix/util/logging.hh"
++#include "nix/util/util.hh"
++
++#include <algorithm>
++#include <chrono>
++
++#include <fcntl.h>
++#include <poll.h>
++#include <sys/ioctl.h>
++#include <sys/stat.h>
++#include <unistd.h>
++
++namespace nix {
++
++using namespace std::chrono_literals;
++using Clock = std::chrono::steady_clock;
++
++/* How often the broker looks at its FIFO. Make waits at most this long for a token. */
++static constexpr auto pollInterval = 5ms;
++/* How often the broker recounts the live builds; the count is a directory scan. */
++static constexpr auto scanInterval = 50ms;
++/* A token make leaves unread this long goes back to the pool. */
++static constexpr auto idleReclaim = 20ms;
++/* How long an over-share broker waits on its FIFO before recounting. */
++static constexpr auto drainWindow = 50ms;
++
++static constexpr std::string_view newPrefix = ".new-";
++
++JobserverPool::JobserverPool(std::filesystem::path dir, unsigned int size)
++    : dir(std::move(dir))
++    , size(std::max(size, 1u))
++{
++    createDirs(this->dir / "slots");
++    createDirs(this->dir / "active");
++    createDirs(this->dir / "debt");
++}
++
++AutoCloseFD JobserverPool::tryAcquire() const
++{
++    for (unsigned int i = 0; i < size; ++i) {
++        auto path = dir / "slots" / std::to_string(i);
++        AutoCloseFD fd = openLockFile(path, true);
++        if (lockFile(fd.get(), ltWrite, false))
++            return fd;
++    }
++    return {};
++}
++
++/**
++ * Create a marker that is locked before it is visible under its real
++ * name, so a scan only ever sees an unlocked marker once its holder is gone.
++ */
++static AutoCloseFD holdMarker(const std::filesystem::path & dir, const std::string & name)
++{
++    auto tmp = dir / (std::string(newPrefix) + name);
++    AutoCloseFD fd = open(tmp.c_str(), O_RDWR | O_CREAT | O_EXCL | O_CLOEXEC, 0600);
++    if (!fd)
++        throw SysError("creating jobserver marker %s", PathFmt(tmp));
++    lockFile(fd.get(), ltWrite, true);
++    if (rename(tmp.c_str(), (dir / name).c_str()) == -1)
++        throw SysError("publishing jobserver marker %s", PathFmt(dir / name));
++    return fd;
++}
++
++static void dropMarker(const std::filesystem::path & dir, const std::string & name, AutoCloseFD & fd)
++{
++    if (!fd)
++        return;
++    unlink((dir / name).c_str());
++    fd.close();
++}
++
++struct LiveCount
++{
++    unsigned int total = 0;
++    unsigned int optedIn = 0;
++};
++
++/**
++ * Count markers whose lock is still held, and reap the ones whose holder
++ * died without cleaning up.
++ */
++static LiveCount countLive(const std::filesystem::path & dir)
++{
++    LiveCount count;
++    std::error_code ec;
++    for (auto & entry : std::filesystem::directory_iterator(dir, ec)) {
++        auto name = entry.path().filename().string();
++        if (name.starts_with(newPrefix))
++            continue;
++        AutoCloseFD fd = open(entry.path().c_str(), O_RDWR | O_CLOEXEC);
++        if (!fd)
++            continue;
++        if (lockFile(fd.get(), ltWrite, false)) {
++            unlink(entry.path().c_str());
++            continue;
++        }
++        ++count.total;
++        if (name.starts_with("o-"))
++            ++count.optedIn;
++    }
++    return count;
++}
++
++static int bytesInFifo(Descriptor fd)
++{
++    int n = 0;
++    if (ioctl(fd, FIONREAD, &n) == -1)
++        throw SysError("querying the jobserver FIFO");
++    return n;
++}
++
++BuildJobserver::BuildJobserver(
++    JobserverPool pool, std::string id, bool optedIn, unsigned int fixedExtra, Descriptor buildDirFd)
++    : pool(std::move(pool))
++    , id(std::move(id))
++    , optedIn(optedIn)
++{
++    auto & root = this->pool.root();
++    activeMarker = holdMarker(root / "active", (optedIn ? "o-" : "n-") + this->id);
++
++    implicitSlot = this->pool.tryAcquire();
++    /* A build that starts on a full pool still runs its first job; it is owed the next free slot. */
++    if (!implicitSlot)
++        debtMarker = holdMarker(root / "debt", this->id);
++
++    for (unsigned int i = 0; i < fixedExtra; ++i) {
++        auto slot = this->pool.tryAcquire();
++        if (!slot)
++            break;
++        fixedSlots.push_back(std::move(slot));
++    }
++
++    if (!optedIn)
++        return;
++
++    std::string name(fifoName);
++    if (mkfifoat(buildDirFd, name.c_str(), 0600) == -1)
++        throw SysError("creating the jobserver FIFO");
++    fifoFd = openat(buildDirFd, name.c_str(), O_RDWR | O_NONBLOCK | O_CLOEXEC | O_NOFOLLOW);
++    if (!fifoFd)
++        throw SysError("opening the jobserver FIFO");
++
++    broker = std::thread([this] { runBroker(); });
++}
++
++BuildJobserver::~BuildJobserver()
++{
++    try {
++        stopping = true;
++        if (broker.joinable())
++            broker.join();
++        tokens.clear();
++        fixedSlots.clear();
++        implicitSlot.close();
++        dropMarker(pool.root() / "debt", id, debtMarker);
++        dropMarker(pool.root() / "active", (optedIn ? "o-" : "n-") + id, activeMarker);
++        fifoFd.close();
++    } catch (...) {
++        ignoreExceptionInDestructor();
++    }
++}
++
++std::string BuildJobserver::makeflags(const std::filesystem::path & buildDirInSandbox) const
++{
++    if (!optedIn)
++        return "";
++    return fmt("--jobserver-auth=fifo:%s -j", (buildDirInSandbox / std::string(fifoName)).string());
++}
++
++void BuildJobserver::release(size_t n)
++{
++    /* Bytes make or the builder hand back never free more slots than were handed out. */
++    n = std::min(n, tokens.size());
++    tokens.erase(tokens.end() - n, tokens.end());
++}
++
++void BuildJobserver::runBroker()
++{
++    try {
++        auto & root = pool.root();
++        auto lastScan = Clock::time_point{};
++        std::optional<Clock::time_point> idleSince;
++        size_t cap = 0;
++        char buf[256];
++
++        auto takeBack = [&](size_t n) {
++            auto got = ::read(fifoFd.get(), buf, std::min(n, sizeof(buf)));
++            if (got > 0)
++                release(got);
++        };
++
++        while (!stopping) {
++            if (!implicitSlot) {
++                implicitSlot = pool.tryAcquire();
++                if (implicitSlot)
++                    dropMarker(root / "debt", id, debtMarker);
++            }
++
++            auto now = Clock::now();
++            if (now - lastScan >= scanInterval) {
++                auto live = countLive(root / "active");
++                auto debts = countLive(root / "debt");
++                /* Every live build holds one slot; only opted-in builds share what is left. */
++                auto spare = pool.capacity() > live.total ? pool.capacity() - live.total : 0;
++                auto sharers = std::max(live.optedIn, 1u);
++                cap = std::min<size_t>(pool.capacity() - 1, (spare + sharers - 1) / sharers);
++                /* Builds still owed their own slot come first. */
++                if (debts.total > 0 && !debtMarker)
++                    cap = 0;
++                lastScan = now;
++            }
++
++            auto n = bytesInFifo(fifoFd.get());
++            if (n >= 1) {
++                if (!idleSince)
++                    idleSince = now;
++            } else
++                idleSince.reset();
++
++            if (tokens.size() > cap && n >= 1)
++                takeBack(std::min<size_t>(n, tokens.size() - cap));
++            else if (n > 1)
++                takeBack(n - 1);
++            else if (n == 1 && now - *idleSince > idleReclaim) {
++                takeBack(1);
++                idleSince.reset();
++            } else if (n == 0 && tokens.size() < cap && implicitSlot) {
++                auto slot = pool.tryAcquire();
++                if (slot) {
++                    if (::write(fifoFd.get(), "+", 1) == 1)
++                        tokens.push_back(std::move(slot));
++                }
++            }
++
++            if (tokens.size() > cap) {
++                /* Make reuses a token it returns within microseconds, so wait on the FIFO itself. */
++                auto deadline = Clock::now() + drainWindow;
++                while (!stopping && tokens.size() > cap && Clock::now() < deadline) {
++                    auto left = std::chrono::duration_cast<std::chrono::milliseconds>(deadline - Clock::now());
++                    struct pollfd pfd{.fd = fifoFd.get(), .events = POLLIN, .revents = 0};
++                    if (poll(&pfd, 1, std::max<int>(left.count(), 1)) > 0)
++                        takeBack(tokens.size() - cap);
++                }
++            } else
++                std::this_thread::sleep_for(pollInterval);
++        }
++    } catch (std::exception & e) {
++        warn("jobserver broker for build '%s' stopped: %s", id, e.what());
++    }
++}
++
++} // namespace nix
+diff --git a/src/libstore/unix/build/jobserver.hh b/src/libstore/unix/build/jobserver.hh
+new file mode 100644
+index 000000000..320f63257
+--- /dev/null
++++ b/src/libstore/unix/build/jobserver.hh
+@@ -0,0 +1,105 @@
++#pragma once
++///@file
++
++#include "nix/util/file-descriptor.hh"
++
++#include <atomic>
++#include <filesystem>
++#include <string>
++#include <thread>
++#include <vector>
++
++namespace nix {
++
++/**
++ * A machine-wide pool of build slots, shared by every build the daemon
++ * runs across all of its per-connection processes.
++ *
++ * Holding a slot means holding an exclusive lock on one file under
++ * `<dir>/slots`. The kernel drops the lock when the holder dies, so a
++ * slot can never be leaked by a build, a builder or a daemon worker
++ * that is killed.
++ */
++class JobserverPool
++{
++    std::filesystem::path dir;
++    unsigned int size;
++
++public:
++    JobserverPool(std::filesystem::path dir, unsigned int size);
++
++    /**
++     * A held slot, or an invalid descriptor if every slot is taken.
++     * Never blocks.
++     */
++    AutoCloseFD tryAcquire() const;
++
++    unsigned int capacity() const
++    {
++        return size;
++    }
++
++    const std::filesystem::path & root() const
++    {
++        return dir;
++    }
++};
++
++/**
++ * One build's share of a `JobserverPool`, held for the build's lifetime.
++ *
++ * Every build holds one slot for the job it always runs. A build that is
++ * parallel without the jobserver (a fixed `-j`) also holds up to
++ * `fixedExtra` more, taken once at the start. A build that opted in gets a
++ * private GNU make jobserver FIFO in its build directory, and a broker
++ * thread that feeds it tokens from the pool up to a fair share, takes
++ * tokens back as make returns them, and returns everything when the build
++ * ends, however it ends.
++ */
++class BuildJobserver
++{
++public:
++    static constexpr std::string_view fifoName = ".nix-jobserver";
++
++    BuildJobserver(JobserverPool pool, std::string id, bool optedIn, unsigned int fixedExtra, Descriptor buildDirFd);
++
++    ~BuildJobserver();
++
++    BuildJobserver(const BuildJobserver &) = delete;
++    BuildJobserver & operator=(const BuildJobserver &) = delete;
++
++    /**
++     * The FIFO, so the caller can hand it to the build user. Invalid when
++     * the build did not opt in.
++     */
++    Descriptor fifo() const
++    {
++        return fifoFd.get();
++    }
++
++    /**
++     * The `MAKEFLAGS` words that point make at the FIFO, as seen from
++     * inside the build. Empty when the build did not opt in.
++     */
++    std::string makeflags(const std::filesystem::path & buildDirInSandbox) const;
++
++private:
++    JobserverPool pool;
++    std::string id;
++    bool optedIn;
++
++    AutoCloseFD activeMarker;
++    AutoCloseFD debtMarker;
++    AutoCloseFD implicitSlot;
++    std::vector<AutoCloseFD> fixedSlots;
++
++    AutoCloseFD fifoFd;
++    std::vector<AutoCloseFD> tokens;
++    std::atomic<bool> stopping{false};
++    std::thread broker;
++
++    void runBroker();
++    void release(size_t n);
++};
++
++} // namespace nix
+diff --git a/src/libstore/unix/meson.build b/src/libstore/unix/meson.build
+index b7a4f566a..dd6cfc04c 100644
+--- a/src/libstore/unix/meson.build
++++ b/src/libstore/unix/meson.build
+@@ -4,6 +4,7 @@ sources += files(
+   'build/derivation-builder.cc',
+   'build/external-derivation-builder.cc',
+   'build/hook-instance.cc',
++  'build/jobserver.cc',
+   'pathlocks.cc',
+   'user-lock.cc',
+ )

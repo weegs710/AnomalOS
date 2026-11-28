@@ -22,6 +22,13 @@
               ./umbriel-dpms-reconnect-hold-patch
               ./umbriel-scratchpad-open-fade-patch
             ];
+            enableJobserver = true;
+            # ninja ignores the jobserver whenever -j is passed, and the stock ninja hook always passes one
+            buildPhase = ''
+              runHook preBuild
+              TERM=dumb ninja
+              runHook postBuild
+            '';
           });
 
       nix.settings = {
