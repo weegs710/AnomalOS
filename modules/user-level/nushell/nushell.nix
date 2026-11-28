@@ -10,10 +10,7 @@ let
 
   nushellPlugins = with pkgs.nushellPlugins; [
     formats
-    # nixpkgs f4a03c0 sets LIBGIT2_NO_VENDOR but omits libgit2 from gstat's buildInputs, fixed on master
-    (gstat.overrideAttrs (old: {
-      buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.libgit2 ];
-    }))
+    gstat
     query
     skim
   ];

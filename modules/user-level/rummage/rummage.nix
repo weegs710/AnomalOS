@@ -18,10 +18,6 @@
       programs.rummage = {
         enable = true;
         filePicker.enable = true;
-        preview = {
-          thumbnails = true;
-          pdf = true;
-        };
       };
 
       nix.settings = {

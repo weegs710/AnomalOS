@@ -32,6 +32,11 @@
       xdg.portal = {
         # OpenURI only honours a default for web schemes and inode/directory, so routing xdg-open through it shows an app chooser for every other type regardless of mimeapps
         xdgOpenUsePortal = false;
+        # umbriel's nixosModule stopped setting this default in bc0dff9
+        config.umbriel.default = [
+          "umbriel"
+          "gtk"
+        ];
       };
 
       users.users.${config.mySystem.user.name}.packages = with pkgs; [
