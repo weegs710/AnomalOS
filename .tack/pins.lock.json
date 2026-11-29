@@ -27,12 +27,12 @@
   "bootvine": {
     "type": "git",
     "url": "https://codeberg.org/wvhulle/bootvine",
-    "ref": "refs/tags/v0.1.5",
-    "rev": "0e7acf85f85084b30c681658a4b8fc1c3a90b0a3",
-    "narHash": "sha256-YZhRJqsSuwA/Xh5RSELzVh1j7q9d+gwCc4iQs6cd4J0=",
-    "lastModified": 1795417174,
-    "tag": "v0.1.5",
-    "version": "0.1.5"
+    "ref": "refs/tags/v0.1.6",
+    "rev": "cd39b36f929b59b7b3d671657a1518d96f8ee79b",
+    "narHash": "sha256-DodUcSjmtIKAj+1tfGcEhhMfPlOJvkBO2B9RXyg6BrQ=",
+    "lastModified": 1795894120,
+    "tag": "v0.1.6",
+    "version": "0.1.6"
   },
   "dusklight": {
     "type": "git",
@@ -65,18 +65,18 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-index-database",
-    "rev": "905f3e6f1e78165e79457c0bbe7ec4b885a5fce1",
-    "narHash": "sha256-p1dA8lUFQTLJfDI2gaTZQ+CcMKw3nxvyHNbwpVMy2rY=",
-    "lastModified": 1795345257,
+    "rev": "c0407c1190fdae51c48d00ee363f04966700007d",
+    "narHash": "sha256-OWdmQ/qRxmV4mm77AD/uJapJo11rqtjVoB0IZKKG21U=",
+    "lastModified": 1795952626,
     "public": true
   },
   "nix-shop": {
     "type": "git",
     "url": "https://codeberg.org/weegs710/nix-shop",
     "ref": "HEAD",
-    "rev": "d1e6bb3dd83d2836ad2fe70bea99f36b0a3efb3f",
-    "narHash": "sha256-4lTe86HIOgK35NRpzN7wOxhtEhMQblsSAXDsAdDxwzA=",
-    "lastModified": 1795875391
+    "rev": "6ab90c27db9fd67f7f3f7a40cbd9beb300193729",
+    "narHash": "sha256-TQgFAyKpxDrR9/ybNRVLhnf94FTvHqgjGGBvbXOnIfM=",
+    "lastModified": 1795961917
   },
   "nixpkgs": {
     "type": "tarball",
@@ -102,18 +102,18 @@
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "noctalia",
-    "rev": "2b5d1517ac646403e5b9a3ef0bb1a313764919b1",
-    "narHash": "sha256-0GNIldWim9DH4Ca81nbeM5syJqDMPqj8xAJGRPYnJrE=",
-    "lastModified": 1795922327,
+    "rev": "83b42809fb3b1d25c976c163a6efc8efc992816b",
+    "narHash": "sha256-TA+nSC4PY09bRW/ssxcLxu9HHPvWzKL0bUdsUfeZUWA=",
+    "lastModified": 1795969583,
     "public": true
   },
   "peepers": {
     "type": "github",
     "owner": "weegs710",
     "repo": "peepers",
-    "rev": "916e4329f51d040918061f86d482de3a48b07c28",
-    "narHash": "sha256-YxeXlF94eoCJ8USAM3NvAIsf4UNzqIPvZaq64V6jnPc=",
-    "lastModified": 1795874465,
+    "rev": "bd4f6fb7e32a2960475c231fc7bb3f727c416319",
+    "narHash": "sha256-CoCp/tTxVxmxqE99pSLWHcKnakXLBiMq9BMIUqtCxFc=",
+    "lastModified": 1795961936,
     "public": true
   },
   "preservation": {
@@ -128,27 +128,27 @@
     "type": "github",
     "owner": "barrulus",
     "repo": "rummage",
-    "rev": "ac9d3e6938531ee45e4b786f92515a9f9a882fd7",
-    "narHash": "sha256-edj5fFRq1+mUmJi72Q4HtdfEnt55WwRzZstRmLqhpF4=",
-    "lastModified": 1795863592,
+    "rev": "710349f1ca7e0108856d81b95b3aa51c001839ee",
+    "narHash": "sha256-izwUocW8bdgF+aOSNJXlDZ3wdhV76UpnOgyRtl2iHTI=",
+    "lastModified": 1795970316,
     "public": true
   },
   "tack": {
     "type": "github",
     "owner": "manic-systems",
     "repo": "tack",
-    "rev": "673997981720feebb3870645932b6cfe6657db9f",
-    "narHash": "sha256-iRVnAKvQh5vC76QppovlxTklJf98EA+GYEY91loasy4=",
-    "lastModified": 1795748364,
+    "rev": "056d382c19034d8f17035036da280d33b684319a",
+    "narHash": "sha256-/vlKLlNee7ZIw95mWvyNkEI7vtgykACFGlujcIGhn6o=",
+    "lastModified": 1795937355,
     "public": true
   },
   "umbriel": {
     "type": "git",
     "url": "https://github.com/noctalia-dev/umbriel.git",
     "ref": "refs/heads/cachix",
-    "rev": "360edb827c2dd7348410af86156735b482217143",
-    "narHash": "sha256-CGWwibwmji5HCzaYUtzh3/H21gHWjODFQKdvdyODswU=",
-    "lastModified": 1795891121,
+    "rev": "c139c33c2e42a8fd0e5ffb95ad08e32a0eed74a3",
+    "narHash": "sha256-YbtdMa9rbDLkrA0D47HfTLAwzFW5sYFkpUoZbrJ7AHI=",
+    "lastModified": 1795971818,
     "submodules": true
   }
 }
