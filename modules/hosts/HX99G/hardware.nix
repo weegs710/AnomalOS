@@ -67,15 +67,6 @@
     fsType = "zfs";
     neededForBoot = true;
   };
-  fileSystems."/tmp" = {
-    device = "none";
-    fsType = "tmpfs";
-    options = [
-      "defaults"
-      "size=5G"
-      "mode=1777"
-    ];
-  };
   fileSystems."/persist" = {
     device = "zroot/persist";
     fsType = "zfs";
@@ -83,6 +74,11 @@
   };
   fileSystems."/cache" = {
     device = "zroot/cache";
+    fsType = "zfs";
+    neededForBoot = true;
+  };
+  fileSystems."/tmp" = {
+    device = "zroot/cache/tmp";
     fsType = "zfs";
     neededForBoot = true;
   };
@@ -101,6 +97,31 @@
   fileSystems."/mnt/media" = {
     device = "zgames/media";
     fsType = "zfs";
+  };
+
+  systemd.tmpfiles.rules = [
+    "d /tmp 1777 root root -"
+  ];
+
+  # Apply ZFS compression properties declaratively on activation/boot.
+  systemd.services.zfs-compression = {
+    description = "Set ZFS compression properties on datasets";
+    after = [ "local-fs.target" ];
+    wantedBy = [ "multi-user.target" ];
+    path = [ pkgs.zfs ];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = pkgs.writeShellScript "set-zfs-compression" ''
+        set -eu
+        zfs set compression=lz4 zroot/cache zroot/cache/tmp
+        zfs set compression=zstd-6 zroot/root zroot/nix zroot/persist
+        for ds in zgames/games/roms zgames/games/steam zgames/games/heroic zgames/media; do
+          if zfs list -H "$ds" >/dev/null 2>&1; then
+            zfs set compression=lz4 "$ds"
+          fi
+        done
+      '';
+    };
   };
 
   swapDevices = [ { device = "/dev/disk/by-label/SWAP"; } ];
