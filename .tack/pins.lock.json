@@ -102,9 +102,9 @@
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "noctalia",
-    "rev": "42d39b41659f40893e4249869d1580dfc6db82db",
-    "narHash": "sha256-fELkmoYmgHckmI4bDLGKSxdRXlDrht9ZxfXKRl/+Tgc=",
-    "lastModified": 1795891825,
+    "rev": "2b5d1517ac646403e5b9a3ef0bb1a313764919b1",
+    "narHash": "sha256-0GNIldWim9DH4Ca81nbeM5syJqDMPqj8xAJGRPYnJrE=",
+    "lastModified": 1795922327,
     "public": true
   },
   "peepers": {
