@@ -30,7 +30,12 @@
       enableParallelBuilding = false;
       enableJobserver = true;
     };
-    kernelParams = [ "hid_apple.fnmode=2" ];
+    kernelParams = [
+      "hid_apple.fnmode=2"
+      # Cap ZFS ARC between 4 GiB and 16 GiB so heavy Nix builds keep ~46 GiB of anonymous RAM headroom
+      "zfs.zfs_arc_min=4294967296"
+      "zfs.zfs_arc_max=17179869184"
+    ];
   };
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";

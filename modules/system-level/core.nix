@@ -32,7 +32,7 @@
 
       min-free = 5368709120; # 5GB (bytes) -- trigger GC before builds fail
       max-free = 16106127360; # 15GB (bytes) -- stop GC once there's real breathing room
-      cores = 6; # 0 means all 16 per build, and max-jobs auto (16) x 16 allows 256 threads
+      cores = 12; # allows heavy non-opted-in builds up to 12/16 slots without locking all 16 upfront
     };
 
     daemonCPUSchedPolicy = "batch";
@@ -54,8 +54,13 @@
     '';
   };
 
-  # 2x the 19.5G nix-daemon MemoryPeak measured 2026-11-28
-  systemd.services.nix-daemon.serviceConfig.MemoryHigh = "40G";
+  # Soft throttle at 42G (leaving ~16G ZFS ARC + ~4G OS/compositor headroom), hard OOM backstop at 50G
+  systemd.services.nix-daemon.serviceConfig = {
+    MemoryHigh = "42G";
+    MemoryMax = "50G";
+    ManagedOOMMemoryPressure = "kill";
+    CPUWeight = 50;
+  };
 
   nixpkgs.config.allowUnfree = true;
 
