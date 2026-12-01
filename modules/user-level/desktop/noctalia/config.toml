@@ -214,6 +214,7 @@ umbriel_audio_provider_enabled = true
 
     [shell.panel]
     borders = true
+    control_center_placement = "floating"
     shadow = true
     transparency_mode = "soft"
     wallpaper_placement = "attached"
