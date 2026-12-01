@@ -80,6 +80,21 @@
         },
         "version": "v1.5.2"
     },
+    "firebot": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "firebot",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-Hw9egK/WeGROSWyBmigP1Ncs1K74FQDZa3Gy2GIswMM=",
+            "type": "url",
+            "url": "https://github.com/crowbartools/Firebot/releases/download/v5.67.0/firebot-v5.67.0-linux-x64.tar.gz"
+        },
+        "version": "v5.67.0"
+    },
     "helium": {
         "cargoLock": null,
         "date": null,

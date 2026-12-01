@@ -50,6 +50,14 @@
       sha256 = "sha256-hDbhz49wS50kGB01uvOdYfcL1fbE+WRtFKKK7hwddmc=";
     };
   };
+  firebot = {
+    pname = "firebot";
+    version = "v5.67.0";
+    src = fetchurl {
+      url = "https://github.com/crowbartools/Firebot/releases/download/v5.67.0/firebot-v5.67.0-linux-x64.tar.gz";
+      sha256 = "sha256-Hw9egK/WeGROSWyBmigP1Ncs1K74FQDZa3Gy2GIswMM=";
+    };
+  };
   helium = {
     pname = "helium";
     version = "0.21.2.1";

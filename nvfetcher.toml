@@ -29,3 +29,8 @@ fetch.github = "snesrev/zelda3"
 [2s2h]
 src.cmd = "curl -sSf https://api.github.com/repos/2ship2harkinian/2ship2harkinian/releases/latest | jq -r '.tag_name + \"/\" + (.assets[] | select(.name | endswith(\"-Linux.zip\")) | .name)'"
 fetch.url = "https://github.com/2ship2harkinian/2ship2harkinian/releases/download/$ver"
+
+# latest release, not latest tag: firebot tags its betas too
+[firebot]
+src.github = "crowbartools/Firebot"
+fetch.url = "https://github.com/crowbartools/Firebot/releases/download/$ver/firebot-$ver-linux-x64.tar.gz"
