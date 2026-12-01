@@ -6,10 +6,38 @@
 }:
 let
   username = config.mySystem.user.name;
+
+  # livekit-libwebrtc lists dev first, so zed's RPATH names the dev output and drags its 198 MiB of headers into the closure
+  zedEditor =
+    pkgs.runCommand pkgs.zed-editor.name
+      {
+        nativeBuildInputs = [
+          pkgs.patchelf
+          pkgs.makeBinaryWrapper
+        ];
+        disallowedReferences = [
+          pkgs.livekit-libwebrtc.dev
+          pkgs.zed-editor
+        ];
+        inherit (pkgs.zed-editor) meta;
+      }
+      ''
+        cp -r ${pkgs.zed-editor} $out
+        chmod -R u+w $out
+        bin=$out/libexec/.zed-editor-wrapped
+        patchelf --set-rpath "$(patchelf --print-rpath $bin | sed 's|${pkgs.livekit-libwebrtc.dev}/lib|${pkgs.livekit-libwebrtc.out}/lib|')" $bin
+        rm $out/libexec/zed-editor
+        makeWrapper $bin $out/libexec/zed-editor --inherit-argv0 --suffix PATH : ${
+          pkgs.lib.makeBinPath [
+            pkgs.nodejs
+            pkgs.bubblewrap
+          ]
+        }
+      '';
 in
 only.gate { tags = [ "desktop" ]; } {
   users.users.${username}.packages = [
-    pkgs.zed-editor
+    zedEditor
     # zed resolves servers/formatters from PATH (which() lookup); nu LSP is nushell itself, marksman self-downloads via its extension
     pkgs.nixd
     pkgs.nixfmt
