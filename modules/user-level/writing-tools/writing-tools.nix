@@ -8,6 +8,6 @@ let
 in
 only.gate { tags = [ "dev" ]; } {
   hjem.users.${username} = {
-    xdg.data.files."pandoc/defaults.yaml".source = ./pandoc-defaults.yaml;
+    xdg.data.files."pandoc/defaults/defaults.yaml".source = ./pandoc-defaults.yaml;
   };
 }
