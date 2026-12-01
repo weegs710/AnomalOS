@@ -1,6 +1,5 @@
 {
   config,
-  pkgs,
   only,
   ...
 }:
@@ -8,10 +7,6 @@ let
   username = config.mySystem.user.name;
 in
 only.gate { tags = [ "desktop" ]; } {
-  users.users.${username}.packages = [
-    pkgs.vesktop
-  ];
-
   # copy-type + writable (vesktop truncate-writes settings via writeFileSync; the store copy is 444 which would EACCES); gui edits get pulled back with `vesk-s`
   hjem.users.${username}.xdg.config.files = {
     "vesktop/settings.json" = {

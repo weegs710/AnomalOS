@@ -35,8 +35,7 @@ let
     hash = "sha256-3IQAZNsKXMpBu1ecMdJzoU1EvIW19fS1yOR2MbNUlZw=";
   };
 in
-only.gate { tags = [ "gaming" ]; }
-{
+only.gate { tags = [ "gaming" ]; } {
   programs.nix-ld.enable = true;
 
   hardware.graphics.enable32Bit = true;
@@ -62,8 +61,6 @@ only.gate { tags = [ "gaming" ]; }
     (openraPackages.engines.bleed.overrideAttrs (_old: {
       postPatch = "";
     }))
-    protonup-qt
-    protontricks
     wrappedSteam
   ];
 

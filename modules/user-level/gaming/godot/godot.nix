@@ -9,10 +9,6 @@ in
 {
   users.users.${username}.packages = [
     pkgs.godot_4
-    pkgs.gdtoolkit_4
-    pkgs.pixelorama
-    pkgs.tiled
-    pkgs.sfxr-qt
   ];
 
   # symlink the whole dir so godot finds templates by version-subdir and re-points itself on every godot bump, no hardcoded version

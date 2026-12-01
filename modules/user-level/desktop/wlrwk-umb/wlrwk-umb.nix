@@ -24,8 +24,11 @@ let
 
   noct = cmd: "noctalia msg ${cmd}";
 
+  # these apps are not in the closure, and -a names the package so a menu launch, which has no tty, never has to pick one
+  shopped = attr: cmd: "shop -a ${attr}.out ${cmd}";
+
   terminalCmd = "kitty --title=kitty";
-  discordCmd = "/etc/profiles/per-user/${username}/bin/vesktop";
+  discordCmd = shopped "vesktop" "vesktop";
   gajimCmd = "/etc/profiles/per-user/${username}/bin/gajim";
   btopCmd = "kitty --title=btop btop";
   rmpcCmd = "kitty --title=rmpc rmpc";
@@ -141,8 +144,8 @@ let
         ])
         (sub "g" "games" [
           (run "s" "steam" "steam")
-          (run "h" "heroic" "heroic")
-          (run "c" "Dungeon Crawl Stone Soup" "crawl-tiles")
+          (run "h" "heroic" (shopped "heroic" "heroic"))
+          (run "c" "Dungeon Crawl Stone Soup" (shopped "crawlTiles" "crawl-tiles"))
           (run "e" "ES-DE" "es-de")
           (run "M" "AM2R" "am2r")
           (run "z" "Dusklight" "dusklight")
@@ -166,10 +169,10 @@ let
           (run "f" "rummage" fileManagerCmd)
           (run "m" "peepers" peepersCmd)
           (run "p" "gparted" "gparted")
-          (run "t" "protontricks" "protontricks --no-term --gui")
-          (run "u" "protonup-qt" "protonup-qt")
+          (run "t" "protontricks" (shopped "protontricks" "protontricks --no-term --gui"))
+          (run "u" "protonup-qt" (shopped "protonup-qt" "protonup-qt"))
           (run "x" "transmission" tremcCmd)
-          (run "z" "zennotes" "zennotes-desktop")
+          (run "z" "zennotes" (shopped "zennotes-desktop" "zennotes-desktop"))
         ])
         (sub "a" "audio" [
           (hold "Left" "vol down" (noct "volume-down"))

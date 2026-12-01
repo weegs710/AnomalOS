@@ -55,8 +55,7 @@ let
   '';
 in
 # gated so a host without the dev tag skips this bundle instead of carrying the toolchain
-only.gate { tags = [ "dev" ]; }
-{
+only.gate { tags = [ "dev" ]; } {
   programs = {
     tmux.enable = true;
     wireshark = {
@@ -85,8 +84,6 @@ only.gate { tags = [ "dev" ]; }
     rust-analyzer
     rustc
     rustfmt
-    uv
-    biome
     dprintmd
     typescript
     claude-code

@@ -68,7 +68,6 @@ in
 only.gate { tags = [ "desktop" ]; } {
   users.users.${config.mySystem.user.name}.packages = with pkgs; [
     adwaita-icon-theme
-    bluetui
     cachix
     tutanota-desktop
     zathura
@@ -86,7 +85,6 @@ only.gate { tags = [ "desktop" ]; } {
     libxxf86vm
     lm_sensors
     mesa
-    qalculate-gtk
     qview
     tremc
     ueberzugppNoFits

@@ -49,7 +49,6 @@ only.gate
 
     users.users.${config.mySystem.user.name}.packages = with pkgs; [
       pamixer
-      pavucontrol
     ];
 
     preservation.preserveAt."/persist".users.${config.mySystem.user.name}.directories = [
