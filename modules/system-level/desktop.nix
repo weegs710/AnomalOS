@@ -12,6 +12,14 @@ let
       mesonFlags = old.mesonFlags ++ [ "-Dcfitsio=disabled" ];
     });
   };
+  # basic is the one password store needing no keyring; its key is public and tuta saves every login, so its folder is not persisted
+  tutaNoKeyring = pkgs.symlinkJoin {
+    inherit (pkgs.tutanota-desktop) name;
+    paths = [ pkgs.tutanota-desktop ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = "wrapProgram $out/bin/tutanota-desktop --add-flags --password-store=basic";
+  };
+  tutaUnpacked = pkgs.appimageTools.extract { inherit (pkgs.tutanota-desktop) pname version src; };
   # env set inside the sudo shell -- PAM clobbers XDG_DATA_DIRS back to root's profile otherwise, hiding the user's theme
   gpartedSafe = pkgs.writeShellScriptBin "gparted-safe" ''
     trap 'systemctl --user start udiskie' EXIT
@@ -69,7 +77,7 @@ only.gate { tags = [ "desktop" ]; } {
   users.users.${config.mySystem.user.name}.packages = with pkgs; [
     adwaita-icon-theme
     cachix
-    tutanota-desktop
+    tutaNoKeyring
     zathura
     file-roller
     gpartedWithTools
@@ -92,6 +100,14 @@ only.gate { tags = [ "desktop" ]; } {
     xdg-dbus-proxy
     ffmpeg
   ];
+
+  # an app listed here never writes its own launcher, which would shadow the system one and pin a path gc removes
+  hjem.users.${config.mySystem.user.name}.xdg.config.files."tuta_integration/no_integration" = {
+    text = "${tutaUnpacked}/tutanota-desktop\n";
+    # tuta ignores a list it cannot write, so a store link will not do
+    type = "copy";
+    permissions = "0644";
+  };
 
   programs.appimage = {
     enable = true;
@@ -124,7 +140,6 @@ only.gate { tags = [ "desktop" ]; } {
   };
 
   preservation.preserveAt."/persist".users.${config.mySystem.user.name}.directories = [
-    ".config/tutanota-desktop"
     ".config/qView"
     ".config/zathura"
     ".config/cachix"
