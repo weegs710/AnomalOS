@@ -142,6 +142,6 @@
     RADV_PERFTEST = "gpl";
     DXVK_ASYNC = "1";
     # the first entry is the GPU the compositor renders on
-    WLR_DRM_DEVICES = "/dev/dri/igpu:/dev/dri/dgpu";
+    WLR_DRM_DEVICES = "/dev/dri/dgpu:/dev/dri/igpu";
   };
 }
