@@ -375,6 +375,16 @@ opacity = 1.0
 window_effect = "off"
 
 [[window_rule]]
+match.app_id = "^steam_app_8500$"
+match.title = "^EVE Launcher$"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^steam_app_8500$"
+match.title = "^EVE( - |$)"
+default_fullscreen = true
+
+[[window_rule]]
 match.app_id = "^gamescope$"
 default_workspace = 4
 default_fullscreen = true
