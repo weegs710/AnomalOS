@@ -4,6 +4,8 @@
 
 Nothing is written until every check has passed and you have confirmed once.
 
+The nixpkgs pin carries a patch, so a machine that has never evaluated this repo has to build the patched copy before anything can be read. `install.sh` does that itself when it needs to. It needs a network connection and takes about a minute.
+
 > **Important**: This config is built for my machine. It might work on yours, it might not.
 
 ## Before You Start

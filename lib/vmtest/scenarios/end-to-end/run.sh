@@ -34,16 +34,14 @@ sed 's/"nvme"/"nvme" "virtio_blk" "virtio_pci" "virtio_scsi"/' hosts/HX99G/hardw
 cat > $NEW/host.nix <<'NIX'
 { ... }:
 {
-  mySystem.user = {
-    name = "weegs";
-    description = "weegs";
-    extraGroups = [ "networkmanager" "wheel" ];
-  };
+  mySystem.users.weegs.enable = true;
   boot.kernelParams = [ "console=tty0" "console=ttyS0,115200n8" ];
   system.stateVersion = "24.11";
 }
 NIX
 
+# a fresh store has no patched nixpkgs yet, and this check evaluates before install.sh gets the chance to build it
+nix-build .tack -A _patched -o /root/patched --extra-experimental-features 'nix-command flakes pipe-operators' >/dev/null 2>&1
 chk "VMTEST is discovered"  "nix eval --raw --file ./assemble.nix nixosConfigurations.VMTEST.config.networking.hostName --extra-experimental-features 'nix-command flakes pipe-operators' | grep -q VMTEST"
 
 echo

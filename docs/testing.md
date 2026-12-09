@@ -36,7 +36,7 @@ Everything the VM prints goes to stdout and to `console.log` in the run director
 
 `$WORK`, default `~/.cache/anomalos-vmtest`. Do not point this at a tmpfs -- a real install is far larger than RAM and the qcow2 images will eat all of it.
 
-`$REPO` defaults to the repo the script lives in, and `$ISO` to `$WORK/iso/iso`.
+`$REPO` defaults to the repo the script lives in, and `$ISO` to `$WORK/iso/iso`. Build the image once with `nix-build lib/vmtest/iso.nix -A config.system.build.isoImage -o $WORK/iso`.
 
 ## How It Works
 
@@ -57,7 +57,7 @@ The driver creates fresh qcow2 images on every run, so a scenario cannot inherit
 
 | Scenario            | What it proves                                                                                                     |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `smoke`             | the harness itself works, before `install.sh` is asked to trust it                                                 |
+| `smoke`             | the harness itself works, and the patched nixpkgs builds on a fresh store, before `install.sh` is asked to trust it |
 | `install-hx99g`     | the destructive half of `install.sh` against throwaway virtio disks                                                |
 | `hardware-branches` | every branch of `handle_hardware_config`, re-wiping the disks between cases                                        |
 | `broken-hardware`   | an existing `hardware.nix` with no `/boot`, kept rather than regenerated, so the bootability check has to catch it |

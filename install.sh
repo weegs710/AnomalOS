@@ -422,11 +422,32 @@ choose_host() {
 
 # ----------------------------------------------------------------- requirements
 
+eval_requirements() {
+	nix eval --json --file "$REQUIREMENTS" --apply "f: f \"$HOST\"" \
+		--extra-experimental-features "$NIX_FEATURES" >"$REQS" 2>"$WORK/requirements.err"
+}
+
+# tack keeps a patched pin as a locked store path that only `tack update` builds, so a fresh machine has to build it first
+materialize_patched_pins() {
+	say "The configuration needs a patched copy of nixpkgs, which this machine does not have yet."
+	say "Building it now. This needs a network connection and takes about a minute."
+	if ! nix-build "$SCRIPT_DIR/.tack" -A _patched --out-link "$WORK/patched" \
+		--extra-experimental-features "$NIX_FEATURES" >"$WORK/patched.log" 2>&1; then
+		sed 's/^/  /' "$WORK/patched.log" | tail -20
+		die "Could not build the patched nixpkgs. Nothing has been written to any disk."
+	fi
+}
+
 load_requirements() {
 	section "Reading what \"$HOST\" expects from its disks"
 	REQS="$WORK/requirements.json"
-	if ! nix eval --json --file "$REQUIREMENTS" --apply "f: f \"$HOST\"" \
-		--extra-experimental-features "$NIX_FEATURES" >"$REQS" 2>"$WORK/requirements.err"; then
+	local evaluated=0
+	eval_requirements && evaluated=1
+	if ((evaluated == 0)) && grep -q 'the patched tree of' "$WORK/requirements.err"; then
+		materialize_patched_pins
+		eval_requirements && evaluated=1
+	fi
+	if ((evaluated == 0)); then
 		say "The configuration for \"$HOST\" could not be evaluated. Nothing has been"
 		say "written to any disk. The error was:"
 		blank

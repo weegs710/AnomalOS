@@ -18,7 +18,7 @@ mkdir -p $NEW
 sed 's/fff29759/0badf00d/' hosts/HX99G/metadata.nix > $NEW/metadata.nix
 cp hosts/HX99G/zfs.nix $NEW/zfs.nix
 sed 's/"nvme"/"nvme" "virtio_blk" "virtio_pci" "virtio_scsi"/' hosts/HX99G/hardware.nix > $NEW/hardware.nix
-printf '{ ... }:\n{\n  mySystem.user.name = "weegs";\n  system.stateVersion = "24.11";\n}\n' > $NEW/host.nix
+printf '{ ... }:\n{\n  mySystem.users.weegs.enable = true;\n  system.stateVersion = "24.11";\n}\n' > $NEW/host.nix
 
 echo "== persist restore =="
 echo

@@ -19,7 +19,7 @@ NEW=hosts/NOBOOT
 mkdir -p $NEW
 sed 's/fff29759/0badcafe/' hosts/HX99G/metadata.nix > $NEW/metadata.nix
 cp hosts/HX99G/zfs.nix $NEW/zfs.nix
-printf '{ ... }:\n{\n  mySystem.user.name = "weegs";\n  system.stateVersion = "24.11";\n}\n' > $NEW/host.nix
+printf '{ ... }:\n{\n  mySystem.users.weegs.enable = true;\n  system.stateVersion = "24.11";\n}\n' > $NEW/host.nix
 # HX99G's hardware, minus /boot, plus the virtio modules a VM needs
 sed 's/"nvme"/"nvme" "virtio_blk" "virtio_pci" "virtio_scsi"/' hosts/HX99G/hardware.nix \
   | awk '/fileSystems\."\/boot"/{skip=4} skip>0{skip--; next} {print}' > $NEW/hardware.nix

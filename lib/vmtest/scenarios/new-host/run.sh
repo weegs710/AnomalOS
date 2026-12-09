@@ -21,8 +21,8 @@ chk "TESTBOX does not exist yet"        "! test -d $H/TESTBOX"
 echo
 
 echo "== STEP 1: create the host and plan, no disk writes =="
-# 2 = the not-listed option, then name, no tags, default system, user, disk, swap, no encryption
-printf '2\nTESTBOX\n\n\nweegs\n1\n2\nn\n' | ./install.sh --save-plan /root/plan.json
+# 2 = the not-listed option, then name, the dev preset, default system, a user the repo has no module for, disk, swap, no encryption
+printf '2\nTESTBOX\ndev\n\ntester\n1\n2\nn\n' | ./install.sh --save-plan /root/plan.json
 echo "  step 1 exit: $?"
 echo
 
@@ -33,8 +33,11 @@ chk "hardware.nix stub written"         "test -s $H/TESTBOX/hardware.nix"
 chk "hostId is 8 lowercase hex"         "grep -Eq 'hostId = \"[0-9a-f]{8}\";' $H/TESTBOX/metadata.nix"
 chk "hostId differs from HX99G"         "! grep -q fff29759 $H/TESTBOX/metadata.nix"
 chk "system recorded"                   "grep -q 'x86_64-linux' $H/TESTBOX/metadata.nix"
-chk "empty tag list accepted"           "grep -q 'tags = \[' $H/TESTBOX/metadata.nix"
-chk "username landed in host.nix"       "grep -q 'name = \"weegs\";' $H/TESTBOX/host.nix"
+chk "preset landed in host.nix"         "grep -q 'dev.enable = true;' $H/TESTBOX/host.nix"
+chk "user enabled in host.nix"          "grep -q 'users.tester.enable = true;' $H/TESTBOX/host.nix"
+chk "user module written"               "test -s /root/anomalos/users/tester/nixos.nix && test -s /root/anomalos/users/tester/hjem.nix"
+chk "user reads its hash from persist"  "grep -q '/persist/etc/shadow/tester' /root/anomalos/users/tester/nixos.nix"
+chk "weegs module left alone"           "test -d /root/anomalos/users/weegs"
 chk "stub declares a root filesystem"   "grep -q 'zroot/root' $H/TESTBOX/hardware.nix"
 chk "stub declares NIXBOOT"             "grep -q NIXBOOT $H/TESTBOX/hardware.nix"
 chk "HX99G left alone"                  "! test -f $H/HX99G/hardware.nix.replaced"
@@ -50,7 +53,7 @@ chk "nothing written to disk yet"       "! zpool list zroot"
 echo
 
 echo "== STEP 2: carry out the plan, stop before installing =="
-./install.sh --plan /root/plan.json --no-passwords --yes --no-install </dev/null 2>&1 | tee /root/step2.out
+printf 'rootpw\nrootpw\ntesterpw\ntesterpw\n' | ./install.sh --plan /root/plan.json --yes --no-install 2>&1 | tee /root/step2.out
 echo "  step 2 exit: $?"
 echo
 
@@ -84,6 +87,11 @@ chk "/boot is not a raw uuid"           "! grep -q 'by-uuid' $H/TESTBOX/hardware
 chk "said it kept the label"            "grep -q 'rather than the generated device identifier' /root/step2.out"
 chk "swap left out of hardware.nix"     "grep -q 'swapDevices = \[ \];' $H/TESTBOX/hardware.nix"
 chk "said it left swap out"             "grep -q 'Left swap out of the hardware configuration' /root/step2.out"
+chk "root hash written"                 "grep -q '^\\$' /mnt/persist/etc/shadow/root"
+chk "tester hash written"               "grep -q '^\\$' /mnt/persist/etc/shadow/tester"
+chk "hashes are private (0600)"         "test \"\$(stat -c %a /mnt/persist/etc/shadow/root /mnt/persist/etc/shadow/tester | sort -u)\" = 600"
+chk "no plaintext on disk"              "! grep -rq 'rootpw\\|testerpw' /mnt/persist/etc/shadow"
+chk "the two hashes differ"             "! cmp -s /mnt/persist/etc/shadow/root /mnt/persist/etc/shadow/tester"
 chk "no prompt loop on closed stdin"    "! grep -q 'Please answer y or n' /root/step2.out"
 chk "real repo untouched (read-only)"   "! touch /mnt/repo/CANARY"
 

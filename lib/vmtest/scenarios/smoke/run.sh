@@ -26,6 +26,9 @@ for t in sgdisk zpool zfs mkfs.fat mkswap blkdiscard jq lsblk nixos-install nix-
   chk "$t" "command -v $t"
 done
 
+echo "-- the patched nixpkgs builds on a fresh store --"
+chk "nix-build .tack -A _patched" "nix-build /mnt/repo/.tack -A _patched -o /root/patched --extra-experimental-features 'nix-command flakes pipe-operators'"
+
 echo "-- can nix evaluate the config from the share? --"
 if out=$(nix eval --raw --file /mnt/repo/assemble.nix \
       nixosConfigurations.HX99G.config.networking.hostName \
