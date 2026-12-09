@@ -1,11 +1,10 @@
 {
-  config,
+  lib,
+  osConfig,
   pkgs,
   sources,
   ...
 }: let
-  username = config.mySystem.user.name;
-
   dataDir = ".local/share/zelda3";
 
   inherit (sources.zelda3) src;
@@ -31,7 +30,7 @@
 
   zelda3 = pkgs.stdenv.mkDerivation {
     pname = "zelda3";
-    version = pkgs.lib.removePrefix "v" sources.zelda3.version;
+    version = lib.removePrefix "v" sources.zelda3.version;
     inherit src;
     buildInputs = [pkgs.SDL2];
     # v0.3 predates C23; gnu17 keeps empty-paren protos as unspecified-args (gcc14 defaults to gnu23 where () means (void)), and -Wno-error disarms the Makefile's -Werror
@@ -49,21 +48,21 @@
     exec ${zelda3}/bin/zelda3 "$@"
   '';
 in {
-  users.users.${username}.packages = [
-    zelda3-wrapped
-  ];
+  config = lib.mkIf osConfig.mySystem.zelda3.enable {
+    packages = [zelda3-wrapped];
 
-  hjem.users.${username}.xdg.data.files."zelda3/zelda3.ini".source = ./zelda3.ini;
+    xdg.data.files."zelda3/zelda3.ini".source = ./zelda3.ini;
 
-  # zelda3.ini is hjem-owned and re-laid each boot, so it stays out of the persist list to dodge the hjem/preservation path fight
-  preservation.preserveAt."/persist".users.${username} = {
-    directories = [
-      "${dataDir}/msu"
-      "${dataDir}/saves"
-    ];
-    files = [
-      "${dataDir}/zelda3_assets.dat"
-      "${dataDir}/minishcaplink.3.zspr"
-    ];
+    # zelda3.ini is hjem-owned and re-laid each boot, so it stays out of the persist list to dodge the hjem/preservation path fight
+    persist."/persist" = {
+      directories = [
+        "${dataDir}/msu"
+        "${dataDir}/saves"
+      ];
+      files = [
+        "${dataDir}/zelda3_assets.dat"
+        "${dataDir}/minishcaplink.3.zspr"
+      ];
+    };
   };
 }
