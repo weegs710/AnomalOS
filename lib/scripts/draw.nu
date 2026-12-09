@@ -325,6 +325,23 @@ def group-dirs [files: list<string>] {
     { roots: $roots, groups: $groups }
 }
 
+# tags stack leftwards from `right` and wear the hue of the pin they name
+def pin-pills [right: int iy: int inputs: list<string> pin_hues: record] {
+    mut tags = []
+    mut tx = $right
+    for inp in ($inputs | reverse) {
+        let tw  = ((($inp | str length) * 5.6 + 16) | math round)
+        $tx     = $tx - $tw - 4
+        let hue = ($pin_hues | get -o $inp | default "#aeb3bd")
+        let tcx = $tx + (($tw / 2) | into int)
+        $tags = ($tags | append [
+            $"<rect x=\"($tx)\" y=\"($iy - 12)\" rx=\"4\" width=\"($tw)\" height=\"17\" fill=\"($hue)\" opacity=\"0.92\"/>"
+            $"<text x=\"($tcx)\" y=\"($iy)\" font-size=\"9\" fill=\"#000000\" font-weight=\"700\" text-anchor=\"middle\">($inp)</text>"
+        ])
+    }
+    $tags | flatten
+}
+
 def diag-dir-card [x: int y: int w: int title: string path: string files: list<record> file_inputs: record pin_hues: record accent: string subtitle: string = ""] {
     let n      = ($files | length)
     # 6.2px/char is JetBrains Mono's advance at 10px
@@ -347,23 +364,7 @@ def diag-dir-card [x: int y: int w: int title: string path: string files: list<r
         let file_key = $"($path)/($f.key)"
         let consumed = ($file_inputs | get -o $file_key | default [])
         let dot        = $"<text x=\"($x + 18)\" y=\"($iy)\" font-size=\"9\" fill=\"($accent)\" opacity=\"0.9\">●</text><text x=\"($x + 32)\" y=\"($iy)\" font-size=\"13\" fill=\"#c6ccd5\">($f.label)</text>"
-        if ($consumed | is-empty) {
-            [$dot]
-        } else {
-            mut tags = []
-            mut tx = $x + $w - 12
-            for inp in ($consumed | reverse) {
-                let tw    = ((($inp | str length) * 5.6 + 16) | math round)
-                $tx       = $tx - $tw - 4
-                let hue   = ($pin_hues | get -o $inp | default "#aeb3bd")
-                let tcx   = $tx + (($tw / 2) | into int)
-                $tags = ($tags | append [
-                    $"<rect x=\"($tx)\" y=\"($iy - 12)\" rx=\"4\" width=\"($tw)\" height=\"17\" fill=\"($hue)\" opacity=\"0.92\"/>"
-                    $"<text x=\"($tcx)\" y=\"($iy)\" font-size=\"9\" fill=\"#000000\" font-weight=\"700\" text-anchor=\"middle\">($inp)</text>"
-                ])
-            }
-            [[$dot], ($tags | flatten)] | flatten
-        }
+        [[$dot], (pin-pills ($x + $w - 12) $iy $consumed $pin_hues)] | flatten
     } | flatten)
 
     { elems: ([$card, $items] | flatten), height: $h }
@@ -386,7 +387,8 @@ def diag-bundle-column [colx: int top_y: int w: int ncols: int label: string pat
         (if (($grouped.roots | length) > 0) { [{ title: $"($label)/", files: $grouped.roots, subtitle: "" }] } else { [] })
         ($grouped.groups | each {|g|
             let key = ($g.dir | str trim --right --char "/")
-            { title: $"($label)/($g.dir)", files: $g.files, subtitle: ($annotations | get -o $key | default "") }
+            # a "." container has no directory name of its own to prefix
+            { title: (if $path == "." { $g.dir } else { $"($label)/($g.dir)" }), files: $g.files, subtitle: ($annotations | get -o $key | default "") }
         })
     ] | flatten)
 
@@ -412,6 +414,55 @@ def diag-bundle-column [colx: int top_y: int w: int ncols: int label: string pat
     { elems: ([$container, $dir_elems] | flatten), bottom: ($top_y + $container_h), center: $hdr_cx }
 }
 
+# one row per feature instead of one card per file, which is what kept the diagram thousands of px tall
+def diag-feature-grid [colx: int top_y: int w: int ncols: int label: string path: string names: list<string> file_inputs: record pin_hues: record] {
+    let pad    = 16
+    let gap    = 10
+    let head_h = 62
+    let row_h  = 22
+    let n      = ($names | length)
+    let cell_w = ((($w - (2 * $pad) - (($ncols - 1) * $gap)) / $ncols) | into int)
+    let dot    = (char -u '25cf')
+    let sep    = (char -u '00b7')
+
+    # 7.2px/char is the advance at 12px; pills are 5.6px/char + 20 each, as in pin-pills
+    let items = ($names | each {|name|
+        let prefix = $"($path)/($name)/"
+        let pins   = ($file_inputs | columns | where {|k| $k | str starts-with $prefix } | each {|k| $file_inputs | get $k } | flatten | uniq | sort)
+        let pills_w = ($pins | each {|p| (($p | str length) * 5.6 + 20) } | append 0 | math sum)
+        # pills that would run into the name drop to a second line
+        let wide   = ((($name | str length) * 7.2 + 14 + $pills_w + 12) > $cell_w)
+        { name: $name, pins: $pins, wide: $wide, slots: (if $wide { 2 } else { 1 }) }
+    })
+
+    # columns fill top to bottom, so the list reads alphabetically down each one
+    let target = ((((($items | get slots | math sum) + $ncols - 1) / $ncols)) | into int)
+    mut used  = (0..($ncols - 1) | each { 0 })
+    mut cur   = 0
+    mut cells = []
+    for it in $items {
+        if (($used | get $cur) >= $target) and ($cur < ($ncols - 1)) { $cur = $cur + 1 }
+        let slot = ($used | get $cur)
+        let cx   = $colx + $pad + ($cur * ($cell_w + $gap))
+        let iy   = $top_y + $head_h + 8 + ($slot * $row_h)
+        let py   = (if $it.wide { $iy + $row_h } else { $iy })
+        $cells = ($cells | append [
+            $"<text x=\"($cx)\" y=\"($iy)\" font-size=\"9\" fill=\"#e5424d\" opacity=\"0.9\">($dot)</text><text x=\"($cx + 14)\" y=\"($iy)\" font-size=\"12\" fill=\"#c6ccd5\">($it.name)</text>"
+            ...(pin-pills ($cx + $cell_w) $py $it.pins $pin_hues)
+        ])
+        $used = ($used | update $cur ($slot + $it.slots))
+    }
+    let h = $head_h + (($used | math max) * $row_h) + 14
+
+    let container = [
+        $"<rect x=\"($colx)\" y=\"($top_y)\" rx=\"14\" width=\"($w)\" height=\"($h)\" fill=\"#0b0506\" stroke=\"#7a1f26\" stroke-width=\"2\"/>"
+        $"<text x=\"($colx + 20)\" y=\"($top_y + 30)\" font-size=\"16\" fill=\"#e8ecf1\" font-weight=\"700\">($label)</text>"
+        $"<text x=\"($colx + 20)\" y=\"($top_y + 47)\" font-size=\"10\" fill=\"#aeb3bd\">($path)  ($sep)  ($n) features</text>"
+    ]
+
+    { elems: ([$container, $cells] | flatten), bottom: ($top_y + $h) }
+}
+
 def diag-legend [y: int cx: int pins: list<record> total_files: int input_count: int] {
     let per_row = 5
     let item_w  = 230
@@ -434,7 +485,7 @@ def diag-legend [y: int cx: int pins: list<record> total_files: int input_count:
     let rows = (((($pins | length) + $per_row - 1) / $per_row) | into int)
     [
         $"<text x=\"($cx)\" y=\"($y)\" font-size=\"17\" fill=\"#e8ecf1\" font-weight=\"700\" letter-spacing=\"2\" text-anchor=\"middle\">COLOR KEY</text>"
-        $"<text x=\"($cx)\" y=\"($y + 24)\" font-size=\"13\" fill=\"#aeb3bd\" text-anchor=\"middle\">a tag on a file wears the color of the pin it pulls in  ·  untagged files ride on plain nixpkgs</text>"
+        $"<text x=\"($cx)\" y=\"($y + 24)\" font-size=\"13\" fill=\"#aeb3bd\" text-anchor=\"middle\">a tag wears the color of the pin its feature or file pulls in  ·  untagged files ride on plain nixpkgs</text>"
         ...$swatches,
         $"<text x=\"($cx)\" y=\"($y + 54 + ($rows * $row_h) + 10)\" font-size=\"13\" fill=\"#aeb3bd\" opacity=\"0.7\" text-anchor=\"middle\">($total_files) files  ·  ($input_count) tack pins</text>"
     ]
@@ -527,7 +578,8 @@ def generate-diagram [d: record] {
 
     let hosts_col  = (diag-bundle-column $lgx $mod_top $gw 2 "hosts" "hosts" $d.hosts_files $d.file_inputs $pin_hues "file" $d.host_meta)
     let user_top   = ($hosts_col.bottom + 40)
-    let user_col   = (diag-bundle-column $lgx $user_top $gw 2 "features" "features" $d.features_files $d.file_inputs $pin_hues "file")
+    let feature_names = ($d.features_files | each { $in | split row "/" | first } | uniq | sort)
+    let user_col   = (diag-feature-grid $lgx $user_top $gw 3 "features" "features" $feature_names $d.file_inputs $pin_hues)
 
     let weegs_col  = (diag-bundle-column $rgx $mod_top $gw 1 "packages" "features/*/package.nix" $d.weegsware_pkgs {} $pin_hues "pkg")
     let system_top = ($weegs_col.bottom + 40)
