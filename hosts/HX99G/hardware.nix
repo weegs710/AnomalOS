@@ -18,7 +18,7 @@
       "ntsync"
     ];
     zfs.devNodes = "/dev/disk/by-partuuid";
-    # linux_7_2 is EOL and zfs_2_4 only builds on 7_3 with .tack/patches/nixpkgs; drop both once nixpkgs ships zfs 2.4.5.
+    # nixpkgs defaults to 6.18 and removed the EOL 7.2, so the newest mainline is pinned explicitly
     kernelPackages = pkgs.linuxKernel.packages.linux_7_3;
     # a fixed -j makes gnu make ignore the nix jobserver
     zfs.package = pkgs.zfs.overrideAttrs {

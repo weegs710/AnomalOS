@@ -8,7 +8,6 @@ nixpkgs = "nixpkgs"
 
 [inputs.nixpkgs]
 url = "nixpkgs:nixos-unstable"
-patches = ["patches/nixpkgs/zfs-linux-7.3-compat"]
 
 # [inputs.bumbriel]
 # url = "gh:weegs710/bumbriel/feat/audio-lifecycle"
@@ -54,8 +53,9 @@ tag = "v{version}"
 [inputs.rummage]
 url = "gh:barrulus/rummage"
 
+# Upstream deleted packages/nix in 507e440, so this stays on the last rev that features/steam/package.nix was built against.
 [inputs.millennium]
-url = "gh:SteamClientHomebrew/Millennium"
+url = "gh:SteamClientHomebrew/Millennium/3b3702aa4838a22dbf7277dbd535d40499f26e4a"
 dir = "packages/nix"
 
 [inputs.peepers]

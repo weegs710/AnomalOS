@@ -147,21 +147,20 @@ diff --git a/src/server/server.h b/src/server/server.h
      ConnectorHdrState m_connectorHdrState;
      Dirty m_dirty = Dirty::None;
      ViewRegistry m_registry;
-diff --git a/src/server/server_events.cpp b/src/server/server_events.cpp
-index dbfbf79..f4c87cb 100644
---- a/src/server/server_events.cpp
-+++ b/src/server/server_events.cpp
-@@ -2458,6 +2458,9 @@ namespace umbriel {
+diff --git a/src/server/server_outputs.cpp b/src/server/server_outputs.cpp
+--- a/src/server/server_outputs.cpp
++++ b/src/server/server_outputs.cpp
+@@ -689,6 +689,9 @@
    }
 
    void Server::removeOutput(Output* output) {
 +    if (output->dpmsOff() && !m_stopping) {
 +      m_outputDpmsHold.remember(output->identity(), OutputDpmsHold::Clock::now());
 +    }
-     const bool hadRuntimeEffect = output->screenEffectSlot().runtimeSelector.has_value();
-     m_overview->onOutputRemoved(output);
-     m_gestures->cancelForOutput(output);
-@@ -3541,6 +3544,10 @@ namespace umbriel {
+     if (m_ipc != nullptr) {
+       m_ipc->forgetLiveProducer(*output);
+     }
+@@ -1615,6 +1618,10 @@
      return output.configuredEnabled();
    }
 
