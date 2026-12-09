@@ -13,7 +13,7 @@ mkdir -p /root/anomalos && cp -a /mnt/repo/. /root/anomalos/ 2>/dev/null
 rm -rf /root/anomalos/.git /root/anomalos/.jj /root/anomalos/.direnv
 cd /root/anomalos || { fail=1; finish; }
 
-H=/root/anomalos/modules/hosts
+H=/root/anomalos/hosts
 echo "== STEP 0: only HX99G exists to begin with =="
 ls -1 "$H" | sed 's/^/     /'
 chk "HX99G is the only host"            "test \"\$(ls -1 $H | wc -l)\" -eq 1"

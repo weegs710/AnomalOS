@@ -10,7 +10,7 @@ mount -t 9p -o trans=virtio,version=9p2000.L,ro,msize=262144 repo /mnt/repo || {
 mkdir -p /root/anomalos && cp -a /mnt/repo/. /root/anomalos/ 2>/dev/null
 rm -rf /root/anomalos/.git /root/anomalos/.jj /root/anomalos/.direnv
 cd /root/anomalos || exit 1
-HW=/root/anomalos/modules/hosts/HX99G/hardware.nix
+HW=/root/anomalos/hosts/HX99G/hardware.nix
 cp "$HW" /root/hardware.original
 
 reset_disks() {
@@ -57,11 +57,11 @@ chk "backup matches the original"   "cmp -s /root/hardware.original $HW.replaced
 echo
 echo "--- case 4: fresh host with no hardware.nix at all ---"
 reset_disks
-NEW=/root/anomalos/modules/hosts/VMFRESH
+NEW=/root/anomalos/hosts/VMFRESH
 mkdir -p $NEW
-sed 's/fff29759/0000beef/' /root/anomalos/modules/hosts/HX99G/metadata.nix > $NEW/metadata.nix
-cp /root/anomalos/modules/hosts/HX99G/host.nix $NEW/host.nix
-cp /root/anomalos/modules/hosts/HX99G/zfs.nix $NEW/zfs.nix
+sed 's/fff29759/0000beef/' /root/anomalos/hosts/HX99G/metadata.nix > $NEW/metadata.nix
+cp /root/anomalos/hosts/HX99G/host.nix $NEW/host.nix
+cp /root/anomalos/hosts/HX99G/zfs.nix $NEW/zfs.nix
 cp /root/hardware.original $NEW/hardware.nix
 chk "VMFRESH is discovered by assemble" "nix eval --raw --file ./assemble.nix nixosConfigurations.VMFRESH.config.networking.hostName --extra-experimental-features 'nix-command flakes pipe-operators' | grep -q VMFRESH"
 rm -f $NEW/hardware.nix

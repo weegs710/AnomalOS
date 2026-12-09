@@ -14,7 +14,7 @@ mount -t 9p -o trans=virtio,version=9p2000.L,ro,msize=262144 repo /mnt/repo
 chk "repo mounted"              "mountpoint -q /mnt/repo"
 chk "assemble.nix readable"     "test -r /mnt/repo/assemble.nix"
 chk "install.sh present"        "test -r /mnt/repo/install.sh"
-chk "host dir discovered"       "test -d /mnt/repo/modules/hosts/HX99G"
+chk "host dir discovered"       "test -d /mnt/repo/hosts/HX99G"
 chk "repo is read-only"         "! touch /mnt/repo/CANARY 2>/dev/null"
 
 echo "-- disks --"

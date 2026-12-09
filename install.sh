@@ -18,7 +18,7 @@ set -o pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ASSEMBLE="$SCRIPT_DIR/assemble.nix"
 REQUIREMENTS="$SCRIPT_DIR/lib/requirements.nix"
-HOSTS_DIR="$SCRIPT_DIR/modules/hosts"
+HOSTS_DIR="$SCRIPT_DIR/hosts"
 NIX_FEATURES="nix-command flakes pipe-operators"
 # the only swap label the installer creates, so a host declaring swap has to name this one
 SWAP_LABEL="SWAP"

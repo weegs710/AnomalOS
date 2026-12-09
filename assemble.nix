@@ -6,23 +6,19 @@ sprinkles.new {
   outputs = {tack}: let
     inputs = tack;
     inherit (inputs.nixpkgs) lib;
-    inherit (lib.fileset) toList fileFilter;
 
     systems = ["x86_64-linux"];
     forSys = lib.genAttrs systems;
 
-    # each weegsware file is one package, named after the file
-    weegswareFiles = lib.listToAttrs (
-      map (f: lib.nameValuePair (lib.removeSuffix ".nix" (baseNameOf f)) f) (
-        toList (fileFilter (f: f.hasExt "nix" && !(lib.hasPrefix "_" f.name)) ./weegsware)
-      )
-    );
+    loadThings = import ./lib/loadThings.nix {inherit lib;};
+    features = loadThings ./features;
+    users = loadThings ./users;
 
     weegswareOverlay = final: _: {
       weegsware = lib.makeScope (extra: final.newScope ({inherit inputs;} // extra)) (
         self:
           {sources = self.callPackage ./_sources/generated.nix {};}
-          // lib.mapAttrs (_: f: self.callPackage f {}) weegswareFiles
+          // lib.mapAttrs (_: f: self.callPackage f {}) features.packages
       );
     };
 
@@ -36,11 +32,25 @@ sprinkles.new {
     # one instance per system, shared by every host, packages, devShells and apps
     pkgsBySystem = forSys mkPkgs;
 
-    weegswareBySystem = forSys (system: lib.mapAttrs (name: _: pkgsBySystem.${system}.weegsware.${name}) weegswareFiles);
+    weegswareBySystem = forSys (system: lib.mapAttrs (name: _: pkgsBySystem.${system}.weegsware.${name}) features.packages);
 
-    moduleBundles = map (b: import b {inherit inputs;}) (
-      toList (fileFilter (f: f.name == "bundle.nix") ./modules)
-    );
+    # these sat in tag-gated directories and keep that gate until each declares its own option
+    dirTags =
+      {
+        gaming = ["d2launcher" "dcss" "es-de" "eve" "godot" "heroic" "mangohud"];
+        server = ["jellyfin" "media-stack" "navidrome" "transmission"];
+      }
+      |> lib.concatMapAttrs (tag: names: lib.genAttrs names (_: tag));
+
+    featureImports = only:
+      features.nixosModules
+      |> lib.mapAttrsToList (
+        name: path:
+          if dirTags ? ${name}
+          then only.imports {tags = [dirTags.${name}];} (only.files [path])
+          else only.files [path]
+      )
+      |> lib.concatLists;
 
     # closed vocabulary so a typo in a host's tags or an `only` spec fails eval instead of silently skipping
     validTags = [
@@ -51,7 +61,7 @@ sprinkles.new {
       "server"
     ];
 
-    hostsRoot = ./modules/hosts;
+    hostsRoot = ./hosts;
 
     mkOnly = import ./lib/only.nix lib validTags hostNames;
 
@@ -61,7 +71,7 @@ sprinkles.new {
       meta =
         if builtins.pathExists metaFile
         then import metaFile
-        else throw "host ${name}: no metadata.nix in modules/hosts/${name}/ -- every host directory needs one declaring { system; hostId; tags; }";
+        else throw "host ${name}: no metadata.nix in hosts/${name}/ -- every host directory needs one declaring { system; hostId; tags; }";
       badTags = builtins.filter (t: !(builtins.elem t validTags)) (meta.tags or []);
       validHostId =
         builtins.isString (meta.hostId or null)
@@ -149,6 +159,7 @@ sprinkles.new {
       ...
     }: let
       host = {inherit name tags system;};
+      only = mkOnly host;
       # derived from the host's directory name so identity has one source of truth and a new host cannot silently inherit the default
       identity = {
         mySystem.hostName = name;
@@ -159,13 +170,11 @@ sprinkles.new {
       pkgs = pkgsBySystem.${system} or (mkPkgs system);
     in
       lib.nixosSystem {
-        specialArgs = {
-          inherit inputs host;
-          only = mkOnly host;
-        };
+        specialArgs = {inherit inputs host only;};
         modules =
           [inputs.nixpkgs.nixosModules.readOnlyPkgs]
-          ++ moduleBundles
+          ++ featureImports only
+          ++ lib.attrValues users.nixosModules
           ++ modules
           ++ [
             identity

@@ -68,8 +68,8 @@ chk "/mnt/boot mounted"                 "mountpoint -q /mnt/boot"
 chk "/mnt/boot is vfat"                 "findmnt -no FSTYPE /mnt/boot | grep -q vfat"
 chk "boot partition labelled NIXBOOT"   "blkid -L NIXBOOT"
 chk "swap is active"                    "swapon --show=NAME --noheadings | grep -q ."
-chk "hardware.nix was regenerated"      "grep -q virtio /root/anomalos/modules/hosts/HX99G/hardware.nix"
-chk "previous hardware.nix backed up"   "test -f /root/anomalos/modules/hosts/HX99G/hardware.nix.replaced"
+chk "hardware.nix was regenerated"      "grep -q virtio /root/anomalos/hosts/HX99G/hardware.nix"
+chk "previous hardware.nix backed up"   "test -f /root/anomalos/hosts/HX99G/hardware.nix.replaced"
 chk "real repo untouched (read-only)"   "! touch /mnt/repo/CANARY"
 
 echo

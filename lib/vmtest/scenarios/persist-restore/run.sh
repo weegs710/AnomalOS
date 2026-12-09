@@ -13,11 +13,11 @@ mkdir -p /root/anomalos && cp -a /mnt/repo/. /root/anomalos/ 2>/dev/null
 rm -rf /root/anomalos/.git /root/anomalos/.jj /root/anomalos/.direnv
 cd /root/anomalos || exit 1
 
-NEW=modules/hosts/RESTORE
+NEW=hosts/RESTORE
 mkdir -p $NEW
-sed 's/fff29759/0badf00d/' modules/hosts/HX99G/metadata.nix > $NEW/metadata.nix
-cp modules/hosts/HX99G/zfs.nix $NEW/zfs.nix
-sed 's/"nvme"/"nvme" "virtio_blk" "virtio_pci" "virtio_scsi"/' modules/hosts/HX99G/hardware.nix > $NEW/hardware.nix
+sed 's/fff29759/0badf00d/' hosts/HX99G/metadata.nix > $NEW/metadata.nix
+cp hosts/HX99G/zfs.nix $NEW/zfs.nix
+sed 's/"nvme"/"nvme" "virtio_blk" "virtio_pci" "virtio_scsi"/' hosts/HX99G/hardware.nix > $NEW/hardware.nix
 printf '{ ... }:\n{\n  mySystem.user.name = "weegs";\n  system.stateVersion = "24.11";\n}\n' > $NEW/host.nix
 
 echo "== persist restore =="

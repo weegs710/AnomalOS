@@ -26,11 +26,11 @@ rm -rf /root/anomalos/.git /root/anomalos/.jj /root/anomalos/.direnv
 cd /root/anomalos || exit 1
 
 # VMTEST mirrors HX99G so its closure matches what the cache already holds; virtio is added because the VM has no nvme
-NEW=modules/hosts/VMTEST
+NEW=hosts/VMTEST
 mkdir -p $NEW
-sed 's/fff29759/00c0ffee/' modules/hosts/HX99G/metadata.nix > $NEW/metadata.nix
-cp modules/hosts/HX99G/zfs.nix $NEW/zfs.nix
-sed 's/"nvme"/"nvme" "virtio_blk" "virtio_pci" "virtio_scsi"/' modules/hosts/HX99G/hardware.nix > $NEW/hardware.nix
+sed 's/fff29759/00c0ffee/' hosts/HX99G/metadata.nix > $NEW/metadata.nix
+cp hosts/HX99G/zfs.nix $NEW/zfs.nix
+sed 's/"nvme"/"nvme" "virtio_blk" "virtio_pci" "virtio_scsi"/' hosts/HX99G/hardware.nix > $NEW/hardware.nix
 cat > $NEW/host.nix <<'NIX'
 { ... }:
 {
