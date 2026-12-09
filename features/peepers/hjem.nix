@@ -7,6 +7,8 @@
   ...
 }: let
   peepers = pkgs.callPackage "${inputs.peepers}/package.nix" {};
+  # noctalia reads this at runtime, so copying the one file keeps peepers' whole source out of the closure
+  colors = pkgs.writeText "peepers-colors.toml" (builtins.readFile "${inputs.peepers}/packaging/noctalia/colors.toml");
   # peepers registers its tray item once, so wait for noctalia to own the watcher before starting
   waitForTray = pkgs.writeShellScript "peepers-wait-for-tray" ''
     for _ in $(seq 60); do
@@ -66,7 +68,7 @@ in {
       # noctalia renders the colours peepers' Noctalia theme reads, from the template in the pinned repo
       "noctalia/peepers.toml".text = ''
         [theme.templates.user.peepers]
-        input_path  = "${inputs.peepers}/packaging/noctalia/colors.toml"
+        input_path  = "${colors}"
         output_path = "$XDG_CONFIG_HOME/peepers/noctalia.toml"
       '';
     };
