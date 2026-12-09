@@ -60,8 +60,6 @@
     CPUWeight = 50;
   };
 
-  nixpkgs.config.allowUnfree = true;
-
   programs.tack = {
     enable = true;
     # the pin runs ahead of nixpkgs' v2.0.0 tag, and this binary writes the resolver into .tack/

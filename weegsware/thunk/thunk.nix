@@ -80,26 +80,24 @@
     pkgs.vtracer
     pkgs.fontconfig
   ];
-in {
-  thunk =
-    pkgs.runCommand "thunk"
-    {
-      nativeBuildInputs = [pkgs.makeWrapper];
-      meta = {
-        description = "Local Z-Image Turbo generation with a workbench page, edit tools and a local prompt rewriter";
-        mainProgram = "thunk";
-      };
-    }
-    ''
-      makeWrapper ${unwrapped}/bin/thunk $out/bin/thunk \
-        --set THUNK_GPU ${gpu} \
-        --set THUNK_MANIFEST ${manifest} \
-        --set THUNK_SD ${lib.getExe' sd "sd-cli"} \
-        --set THUNK_SD_SERVER ${lib.getExe' sd "sd-server"} \
-        --set THUNK_LLAMA_SERVER ${lib.getExe' pkgs.llama-cpp "llama-server"} \
-        --set THUNK_PYTHON ${python}/bin/python3 \
-        --set THUNK_SERVE ${serve}/serve.py \
-        --set THUNK_ESRGAN ${lib.getExe pkgs.realesrgan-ncnn-vulkan} \
-        --suffix PATH : ${tools}
-    '';
-}
+in
+  pkgs.runCommand "thunk"
+  {
+    nativeBuildInputs = [pkgs.makeWrapper];
+    meta = {
+      description = "Local Z-Image Turbo generation with a workbench page, edit tools and a local prompt rewriter";
+      mainProgram = "thunk";
+    };
+  }
+  ''
+    makeWrapper ${unwrapped}/bin/thunk $out/bin/thunk \
+      --set THUNK_GPU ${gpu} \
+      --set THUNK_MANIFEST ${manifest} \
+      --set THUNK_SD ${lib.getExe' sd "sd-cli"} \
+      --set THUNK_SD_SERVER ${lib.getExe' sd "sd-server"} \
+      --set THUNK_LLAMA_SERVER ${lib.getExe' pkgs.llama-cpp "llama-server"} \
+      --set THUNK_PYTHON ${python}/bin/python3 \
+      --set THUNK_SERVE ${serve}/serve.py \
+      --set THUNK_ESRGAN ${lib.getExe pkgs.realesrgan-ncnn-vulkan} \
+      --suffix PATH : ${tools}
+  ''

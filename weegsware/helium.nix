@@ -137,6 +137,5 @@
       description = "Helium browser with Widevine DRM";
     };
   };
-in {
-  helium = wrappedHelium;
-}
+in
+  wrappedHelium

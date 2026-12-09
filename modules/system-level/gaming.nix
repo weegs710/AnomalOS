@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  weegsware,
   only,
   ...
 }: let

@@ -14,8 +14,8 @@
     inherit (inputs.millennium.inputs) millennium-src;
     bun = pkgs.callPackage "${inputs.millennium.inputs.nixpkgs-bun}/pkgs/by-name/bu/bun/package.nix" {};
   };
-in {
-  steam = pkgs.steam.override {
+in
+  pkgs.steam.override {
     extraArgs = "-nobigpicture";
 
     extraLibraries = pkgs: [
@@ -56,5 +56,4 @@ in {
       pkgs.libkrb5
       pkgs.keyutils
     ];
-  };
-}
+  }

@@ -11,26 +11,32 @@ sprinkles.new {
     systems = ["x86_64-linux"];
     forSys = lib.genAttrs systems;
 
-    # one instance per system, shared by packages, devShells and apps
-    pkgsBySystem = forSys (system:
+    # each weegsware file is one package, named after the file
+    weegswareFiles = lib.listToAttrs (
+      map (f: lib.nameValuePair (lib.removeSuffix ".nix" (baseNameOf f)) f) (
+        toList (fileFilter (f: f.hasExt "nix" && !(lib.hasPrefix "_" f.name)) ./weegsware)
+      )
+    );
+
+    weegswareOverlay = final: _: {
+      weegsware = lib.makeScope (extra: final.newScope ({inherit inputs;} // extra)) (
+        self:
+          {sources = self.callPackage ./_sources/generated.nix {};}
+          // lib.mapAttrs (_: f: self.callPackage f {}) weegswareFiles
+      );
+    };
+
+    mkPkgs = system:
       import inputs.nixpkgs {
         inherit system;
         config.allowUnfree = true;
-      });
+        overlays = [weegswareOverlay];
+      };
 
-    sourcesWith = pkgs: import ./_sources/generated.nix {inherit (pkgs) fetchgit fetchurl fetchFromGitHub dockerTools;};
+    # one instance per system, shared by every host, packages, devShells and apps
+    pkgsBySystem = forSys mkPkgs;
 
-    weegswareWith = pkgs: sources:
-      lib.mergeAttrsList (
-        map (f: import f {inherit pkgs lib inputs sources;}) (
-          toList (fileFilter (f: f.hasExt "nix" && !(lib.hasPrefix "_" f.name)) ./weegsware)
-        )
-      );
-
-    weegswareBySystem = forSys (system: let
-      pkgs = pkgsBySystem.${system};
-    in
-      weegswareWith pkgs (sourcesWith pkgs));
+    weegswareBySystem = forSys (system: lib.mapAttrs (name: _: pkgsBySystem.${system}.weegsware.${name}) weegswareFiles);
 
     moduleBundles = map (b: import b {inherit inputs;}) (
       toList (fileFilter (f: f.name == "bundle.nix") ./modules)
@@ -149,27 +155,24 @@ sprinkles.new {
         networking.hostId = hostId;
         environment.variables.NH_ATTRP = "nixosConfigurations.${attr}";
       };
+      # hosts on the same system share one instance; a system outside `systems` gets its own
+      pkgs = pkgsBySystem.${system} or (mkPkgs system);
     in
       lib.nixosSystem {
-        inherit system;
         specialArgs = {
           inherit inputs host;
           only = mkOnly host;
         };
         modules =
-          moduleBundles
+          [inputs.nixpkgs.nixosModules.readOnlyPkgs]
+          ++ moduleBundles
           ++ modules
           ++ [
             identity
-            # built on the host's own pkgs so weegsware and the system share one nixpkgs instance
-            ({pkgs, ...}: let
-              sources = sourcesWith pkgs;
-            in {
-              _module.args = {
-                inherit sources;
-                weegsware = weegswareWith pkgs sources;
-              };
-            })
+            {
+              nixpkgs.pkgs = pkgs;
+              _module.args.sources = pkgs.weegsware.sources;
+            }
           ];
       };
 
@@ -186,13 +189,12 @@ sprinkles.new {
   in {
     inherit nixosConfigurations validTags;
 
+    legacyPackages = pkgsBySystem;
+
     packages = weegswareBySystem;
 
     devShells = forSys (system: {
-      default = import ./devshell.nix {
-        pkgs = pkgsBySystem.${system};
-        weegsware = weegswareBySystem.${system};
-      };
+      default = import ./devshell.nix {pkgs = pkgsBySystem.${system};};
     });
 
     checks = lib.genAttrs hostSystems (

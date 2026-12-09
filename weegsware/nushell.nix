@@ -34,6 +34,5 @@
       description = "Nushell with bundled development tools in PATH";
     };
   };
-in {
-  nushell = wrappedNushell;
-}
+in
+  wrappedNushell

@@ -2,7 +2,6 @@
   config,
   pkgs,
   lib,
-  weegsware,
   ...
 }: let
   nushellPlugins = with pkgs.nushellPlugins; [
@@ -262,7 +261,7 @@ in {
     pkgs.oh-my-posh
     pkgs.tldr
     pkgs.zoxide
-    weegsware.nushell
+    pkgs.weegsware.nushell
   ];
 
   hjem.users.${config.mySystem.user.name}.xdg.config.files = {

@@ -6,7 +6,8 @@
 }: {
   imports = [inputs.agenix.nixosModules.default];
   users.users.${config.mySystem.user.name}.packages = [
-    inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
+    # the flake's packages output evaluates its own nixpkgs instance
+    (pkgs.callPackage "${inputs.agenix}/pkgs/agenix.nix" {})
     # age finds plugins on PATH; this one holds the yubikey-bound identity for editing secrets
     pkgs.age-plugin-fido2-hmac
     pkgs.age

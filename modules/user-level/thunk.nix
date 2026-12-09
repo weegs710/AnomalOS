@@ -1,13 +1,13 @@
 {
   config,
-  weegsware,
+  pkgs,
   only,
   ...
 }: let
   username = config.mySystem.user.name;
 in
   only.gate {tags = ["dev"];} {
-    users.users.${username}.packages = [weegsware.thunk];
+    users.users.${username}.packages = [pkgs.weegsware.thunk];
 
     # the model out-links are the gc roots for the weights, which are store paths created by `thunk models fetch`
     preservation.preserveAt."/persist".users.${username}.directories = [

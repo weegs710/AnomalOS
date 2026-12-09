@@ -1,20 +1,9 @@
 # Plain devshell (was a flake-parts perSystem). Enter with: nix-shell devshell.nix
-{
-  pkgs ?
-    import (import ./.tack).nixpkgs {
-      system = "x86_64-linux";
-      config.allowUnfree = true;
-    },
-  # only the nushell wrapper is used, built on this pkgs so a bare nix-shell evaluates one nixpkgs
-  weegsware ?
-    import ./weegsware/nushell.nix {
-      inherit pkgs;
-      inherit (pkgs) lib;
-    },
-}:
+# assemble's shared instance, so nix-shell and the flake devShell evaluate the same pkgs
+{pkgs ? (import ./assemble.nix {}).legacyPackages.x86_64-linux}:
 pkgs.mkShell {
   # wrapped nu so editor terminals loading this devshell keep atuin/zoxide/etc on PATH; bare pkgs.nushell shadows it and breaks the atuin hooks
-  shellPackage = weegsware.nushell;
+  shellPackage = pkgs.weegsware.nushell;
 
   buildInputs = with pkgs; [
     basedpyright

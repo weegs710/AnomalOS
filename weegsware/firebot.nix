@@ -99,6 +99,5 @@
       platforms = ["x86_64-linux"];
     };
   };
-in {
-  inherit firebot;
-}
+in
+  firebot
