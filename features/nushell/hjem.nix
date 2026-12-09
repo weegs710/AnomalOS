@@ -16,7 +16,7 @@
     mkdir -p "$out"
     ${lib.getExe pkgs.nushell} \
       --plugin-config "$out/plugin.msgpackz" \
-      --commands '${lib.concatStringsSep "; " (map (p: "plugin add ${lib.getExe p}") nushellPlugins)}'
+      --commands '${nushellPlugins |> map (p: "plugin add ${lib.getExe p}") |> lib.concatStringsSep "; "}'
   '';
 
   # atuin init tries to create ~/.config/atuin/ -- give it a writable HOME inside the sandbox

@@ -15,10 +15,9 @@
   # See: https://github.com/mpdavis/python-jose/issues/398
   pyfa = pkgs.pyfa.overridePythonAttrs (old: {
     dependencies =
-      builtins.filter (p: (p.pname or "") != "python-jose") old.dependencies
-      ++ [
-        pkgs.python3Packages.pyjwt
-      ];
+      old.dependencies
+      |> builtins.filter (p: (p.pname or "") != "python-jose")
+      |> (ds: ds ++ [pkgs.python3Packages.pyjwt]);
     postPatch =
       (old.postPatch or "")
       + ''

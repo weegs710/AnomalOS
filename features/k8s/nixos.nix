@@ -41,7 +41,7 @@
   };
 
   writeFilesBlock = node:
-    lib.concatStringsSep "\n" (
+    (
       lib.optionals (node.role != "lb") [
         "  - path: /etc/modules-load.d/k8s.conf"
         "    content: |"
@@ -59,7 +59,8 @@
         "    content: |"
       ]
       ++ lib.mapAttrsToList (n: v: "      ${v.ip} ${n}.${cfg.domain} ${n}") cfg.nodes
-    );
+    )
+    |> lib.concatStringsSep "\n";
 
   runcmdBlock = node: let
     common = [
@@ -88,58 +89,56 @@
     ];
     haproxy = ["apt-get install -y haproxy"];
   in
-    lib.concatStringsSep "\n" (
-      map (c: "  - ${c}") (
-        common
-        ++ lib.optionals (node.role != "lb") (runtime ++ kube)
-        ++ lib.optionals (node.role == "lb") haproxy
-      )
-    );
+    common
+    ++ lib.optionals (node.role != "lb") (runtime ++ kube)
+    ++ lib.optionals (node.role == "lb") haproxy
+    |> map (c: "  - ${c}")
+    |> lib.concatStringsSep "\n";
 
   userData = name: node:
-    pkgs.writeText "user-data-${name}" (
-      lib.concatStringsSep "\n" (
-        [
-          "#cloud-config"
-          "hostname: ${name}"
-          "fqdn: ${name}.${cfg.domain}"
-          "prefer_fqdn_over_hostname: false"
-          "manage_etc_hosts: false"
-          ""
-          "users:"
-          "  - name: ${cfg.guestUser}"
-          "    sudo: ALL=(ALL) NOPASSWD:ALL"
-          "    shell: /bin/bash"
-          "    lock_passwd: true"
-          "    ssh_authorized_keys:"
-          "      - ${cfg.sshPublicKey}"
-          ""
+    (
+      [
+        "#cloud-config"
+        "hostname: ${name}"
+        "fqdn: ${name}.${cfg.domain}"
+        "prefer_fqdn_over_hostname: false"
+        "manage_etc_hosts: false"
+        ""
+        "users:"
+        "  - name: ${cfg.guestUser}"
+        "    sudo: ALL=(ALL) NOPASSWD:ALL"
+        "    shell: /bin/bash"
+        "    lock_passwd: true"
+        "    ssh_authorized_keys:"
+        "      - ${cfg.sshPublicKey}"
+        ""
+      ]
+      ++ lib.optionals (!cfg.manualPrep) [
+        "write_files:"
+        (writeFilesBlock node)
+        ""
+      ]
+      ++ ["package_update: ${lib.boolToString (!cfg.manualPkgs)}"]
+      ++ lib.optionals (!cfg.manualPkgs) (
+        ["packages:"]
+        ++ map (p: "  - ${p}") [
+          "qemu-guest-agent"
+          "apt-transport-https"
+          "ca-certificates"
+          "curl"
+          "gpg"
+          "yq"
         ]
-        ++ lib.optionals (!cfg.manualPrep) [
-          "write_files:"
-          (writeFilesBlock node)
-          ""
-        ]
-        ++ ["package_update: ${lib.boolToString (!cfg.manualPkgs)}"]
-        ++ lib.optionals (!cfg.manualPkgs) (
-          ["packages:"]
-          ++ map (p: "  - ${p}") [
-            "qemu-guest-agent"
-            "apt-transport-https"
-            "ca-certificates"
-            "curl"
-            "gpg"
-            "yq"
-          ]
-        )
-        ++ [""]
-        ++ lib.optionals (!cfg.manualPrep) [
-          "runcmd:"
-          (runcmdBlock node)
-        ]
-        ++ [""]
       )
-    );
+      ++ [""]
+      ++ lib.optionals (!cfg.manualPrep) [
+        "runcmd:"
+        (runcmdBlock node)
+      ]
+      ++ [""]
+    )
+    |> lib.concatStringsSep "\n"
+    |> pkgs.writeText "user-data-${name}";
 
   metaData = name:
     pkgs.writeText "meta-data-${name}" ''
@@ -234,41 +233,39 @@
         mv "$base.part" "$base"
       fi
 
-      ${lib.concatStringsSep "\n" (
-        lib.mapAttrsToList (name: node: ''
+      ${cfg.nodes
+        |> lib.mapAttrsToList (name: node: ''
           if [ ! -f "${cfg.stateDir}/${name}.qcow2" ]; then
             qemu-img create -f qcow2 -F qcow2 -b "$base" \
               "${cfg.stateDir}/${name}.qcow2" ${toString node.diskGiB}G
           fi
           virsh --connect qemu:///system define ${domainXml name node} >/dev/null
         '')
-        cfg.nodes
-      )}
+        |> lib.concatStringsSep "\n"}
 
-      echo "defined: ${lib.concatStringsSep " " (lib.attrNames cfg.nodes)}"
+      echo "defined: ${cfg.nodes |> lib.attrNames |> lib.concatStringsSep " "}"
     '';
   };
 
   labDown = pkgs.writeShellApplication {
     name = "k8s-lab-down";
     text = ''
-      ${lib.concatStringsSep "\n" (
-        lib.mapAttrsToList (name: _: ''
+      ${cfg.nodes
+        |> lib.mapAttrsToList (name: _: ''
           virsh --connect qemu:///system destroy ${name} 2>/dev/null || true
           virsh --connect qemu:///system undefine ${name} 2>/dev/null || true
         '')
-        cfg.nodes
-      )}
-      echo "undefined: ${lib.concatStringsSep " " (lib.attrNames cfg.nodes)}"
+        |> lib.concatStringsSep "\n"}
+      echo "undefined: ${cfg.nodes |> lib.attrNames |> lib.concatStringsSep " "}"
     '';
   };
 
   labReset = pkgs.writeShellApplication {
     name = "k8s-lab-reset";
     text = ''
-      ${lib.concatStringsSep "\n" (
-        lib.mapAttrsToList (name: _: ''rm -f "${cfg.stateDir}/${name}.qcow2"'') cfg.nodes
-      )}
+      ${cfg.nodes
+        |> lib.mapAttrsToList (name: _: ''rm -f "${cfg.stateDir}/${name}.qcow2"'')
+        |> lib.concatStringsSep "\n"}
       echo "overlays removed; run k8s-lab-up to rebuild from the base image"
     '';
   };
@@ -316,7 +313,7 @@ in {
       type = lib.types.str;
       # tracked on purpose: a throwaway lab key means flake eval, which only sees git-tracked files, can still resolve it
       default = lib.optionalString (builtins.pathExists ./k8s-lab-throwaway.pub) (
-        lib.removeSuffix "\n" (builtins.readFile ./k8s-lab-throwaway.pub)
+        ./k8s-lab-throwaway.pub |> builtins.readFile |> lib.removeSuffix "\n"
       );
       description = "Public key injected into every guest; there is no password login.";
     };

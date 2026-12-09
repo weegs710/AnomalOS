@@ -47,13 +47,11 @@ sprinkles.new {
       validHostId =
         builtins.isString (meta.hostId or null)
         && builtins.match "[0-9a-f]{8}" meta.hostId != null;
-      modules = map (f: dir + "/${f}") (
-        lib.attrNames (
-          lib.filterAttrs (
-            n: t: t == "regular" && lib.hasSuffix ".nix" n && n != "metadata.nix" && !(lib.hasPrefix "_" n)
-          ) (builtins.readDir dir)
-        )
-      );
+      modules =
+        builtins.readDir dir
+        |> lib.filterAttrs (n: t: t == "regular" && lib.hasSuffix ".nix" n && n != "metadata.nix" && !(lib.hasPrefix "_" n))
+        |> lib.attrNames
+        |> map (f: dir + "/${f}");
     in
       if !(meta ? system)
       then throw "host ${name}: metadata.nix must set `system` (e.g. \"x86_64-linux\")"
@@ -66,14 +64,15 @@ sprinkles.new {
         inherit modules;
       };
 
-    hostNames = lib.attrNames (
-      lib.filterAttrs (n: t: t == "directory" && !(lib.hasPrefix "_" n)) (builtins.readDir hostsRoot)
-    );
+    hostNames =
+      builtins.readDir hostsRoot
+      |> lib.filterAttrs (n: t: t == "directory" && !(lib.hasPrefix "_" n))
+      |> lib.attrNames;
 
     hosts = lib.genAttrs hostNames readHost;
 
     # derived so a host on a new architecture is checked without anyone remembering to widen `systems`
-    hostSystems = lib.unique (lib.mapAttrsToList (_: h: h.system) hosts);
+    hostSystems = hosts |> lib.mapAttrsToList (_: h: h.system) |> lib.unique;
 
     mkHost = name: {
       system,
@@ -131,19 +130,21 @@ sprinkles.new {
     checks = lib.genAttrs hostSystems (
       system: let
         # only enforced here -- doing it in `hosts` would let one malformed host dir block every other host's build
-        collisions = lib.filterAttrs (_: ns: builtins.length ns > 1) (
-          lib.groupBy (n: hosts.${n}.hostId) (lib.attrNames hosts)
-        );
-        report = lib.concatStringsSep "; " (
-          lib.mapAttrsToList (id: ns: "${id} shared by ${lib.concatStringsSep ", " ns}") collisions
-        );
+        collisions =
+          lib.attrNames hosts
+          |> lib.groupBy (n: hosts.${n}.hostId)
+          |> lib.filterAttrs (_: ns: builtins.length ns > 1);
+        report =
+          collisions
+          |> lib.mapAttrsToList (id: ns: "${id} shared by ${lib.concatStringsSep ", " ns}")
+          |> lib.concatStringsSep "; ";
       in
         if collisions != {}
         then throw "duplicate hostId(s): ${report} -- every machine needs its own, ZFS uses it to refuse importing a pool owned by another host"
         else
-          lib.mapAttrs (_: cfg: cfg.config.system.build.toplevel) (
-            lib.filterAttrs (n: _: hosts.${n}.system == system) nixosConfigurations
-          )
+          nixosConfigurations
+          |> lib.filterAttrs (n: _: hosts.${n}.system == system)
+          |> lib.mapAttrs (_: cfg: cfg.config.system.build.toplevel)
     );
 
     apps = lib.mapAttrs (_: lib.concatMapAttrs mkApp) weegswareBySystem;

@@ -4,20 +4,21 @@ host: let
   cfg = outputs.nixosConfigurations.${host}.config;
   lib = (import ../.tack).nixpkgs.lib;
 
-  fsList = lib.mapAttrsToList (mountPoint: fs: fs // {inherit mountPoint;}) cfg.fileSystems;
+  fsList = cfg.fileSystems |> lib.mapAttrsToList (mountPoint: fs: fs // {inherit mountPoint;});
 
-  zfsMounts = builtins.filter (fs: fs.fsType == "zfs") fsList;
-  datasets = lib.unique (map (fs: fs.device) zfsMounts);
-  pools = lib.unique (map (d: builtins.head (lib.splitString "/" d)) datasets);
+  zfsMounts = fsList |> builtins.filter (fs: fs.fsType == "zfs");
+  datasets = zfsMounts |> map (fs: fs.device) |> lib.unique;
+  pools = datasets |> map (d: lib.splitString "/" d |> builtins.head) |> lib.unique;
 
-  byLabel = builtins.filter (fs: lib.hasPrefix "/dev/disk/by-label/" fs.device) fsList;
+  byLabel = fsList |> builtins.filter (fs: lib.hasPrefix "/dev/disk/by-label/" fs.device);
 in {
   inherit datasets pools;
-  mountPoints = lib.sort lib.lessThan (map (fs: fs.mountPoint) fsList);
+  mountPoints = fsList |> map (fs: fs.mountPoint) |> lib.sort lib.lessThan;
   # shallow paths first, so mounting in list order never buries a deeper mount
-  zfsMounts = map (fs: {inherit (fs) mountPoint device neededForBoot;}) (
-    lib.sortOn (fs: builtins.length (lib.splitString "/" fs.mountPoint)) zfsMounts
-  );
+  zfsMounts =
+    zfsMounts
+    |> lib.sortOn (fs: builtins.length (lib.splitString "/" fs.mountPoint))
+    |> map (fs: {inherit (fs) mountPoint device neededForBoot;});
   hostId = cfg.networking.hostId;
   devNodes = cfg.boot.zfs.devNodes;
   # the installer only knows cache.nixos.org, so without these every package from a private cache is rebuilt from source
@@ -32,7 +33,7 @@ in {
   tmpfs = map (fs: {
     inherit (fs) mountPoint options;
   }) (builtins.filter (fs: fs.fsType == "tmpfs") fsList);
-  neededForBoot = map (fs: fs.mountPoint) (builtins.filter (fs: fs.neededForBoot) fsList);
+  neededForBoot = fsList |> builtins.filter (fs: fs.neededForBoot) |> map (fs: fs.mountPoint);
   # the installer writes each hash here, so a machine never installs with a password anyone knows
   accounts =
     cfg.users.users

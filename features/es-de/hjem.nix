@@ -13,7 +13,7 @@
   # ffmpeg here only backs retroarch's own recorder and media-player core, and ffmpeg_7 carries unfixed CVEs
   retroarchBare = pkgs.retroarch-bare.overrideAttrs (old: {
     configureFlags = old.configureFlags ++ ["--disable-ffmpeg"];
-    buildInputs = lib.filter (d: (d.pname or "") != "ffmpeg") old.buildInputs;
+    buildInputs = old.buildInputs |> lib.filter (d: (d.pname or "") != "ffmpeg");
   });
   # stock cores ship a retroarch-<core> launcher pinned to stock retroarch-bare, so only their .so is kept
   coreOnly = core:

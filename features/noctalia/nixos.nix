@@ -4,7 +4,7 @@
   lib,
   ...
 }: let
-  theme = (builtins.fromTOML (builtins.readFile ./config.toml)).theme;
+  theme = ./config.toml |> builtins.readFile |> builtins.fromTOML |> (t: t.theme);
   terminal = (lib.importJSON ./palettes/${theme.custom_palette}.json).dark.terminal;
   ansi = [
     "black"

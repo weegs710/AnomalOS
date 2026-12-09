@@ -4,7 +4,7 @@ let
   outputs = import ./assemble.nix {};
 in
   # flattened to <system>-<host> so a host on a system this machine isn't gets checked instead of silently skipped
-  lib.concatMapAttrs (
-    system: hosts: lib.mapAttrs' (host: drv: lib.nameValuePair "${system}-${host}" drv) hosts
-  )
   outputs.checks
+  |> lib.concatMapAttrs (
+    system: hosts: hosts |> lib.mapAttrs' (host: drv: lib.nameValuePair "${system}-${host}" drv)
+  )

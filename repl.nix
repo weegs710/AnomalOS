@@ -10,11 +10,11 @@
 
   # Build attrs for each host: <name> = config, <name>Opts = mySystem
   hostAttrs =
-    lib.concatMapAttrs (name: h: {
+    hosts
+    |> lib.concatMapAttrs (name: h: {
       ${name} = h.config;
       "${name}Opts" = h.config.mySystem;
-    })
-    hosts;
+    });
 in
   hostAttrs
   // {

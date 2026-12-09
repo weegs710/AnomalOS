@@ -224,12 +224,12 @@ in {
     ];
 
     xdg.config.files =
-      lib.mapAttrs' (
+      menus
+      |> lib.mapAttrs' (
         name: cfg:
           lib.nameValuePair "wlr-which-key/${name}.yaml" {
             source = yamlFormat.generate "${name}.yaml" cfg;
           }
-      )
-      menus;
+      );
   };
 }

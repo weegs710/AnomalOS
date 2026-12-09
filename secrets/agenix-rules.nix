@@ -1,6 +1,6 @@
 let
   # the .pub files end in a newline that would otherwise become part of the recipient
-  key = name: builtins.replaceStrings ["\n"] [""] (builtins.readFile ./recipients/${name}.pub);
+  key = name: ./recipients/${name}.pub |> builtins.readFile |> builtins.replaceStrings ["\n"] [""];
 
   # age refuses to mix post-quantum and classic recipients in one file, so all three are ML-KEM hybrids
   recipients = [

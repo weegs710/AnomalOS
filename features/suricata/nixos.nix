@@ -4,9 +4,10 @@
   ...
 }: let
   # the VM bridges are no longer firewall-trusted but must stay outside the inline IPS
-  trustedIfaces = lib.concatMapStringsSep ", " (i: ''"${i}"'') (
-    config.networking.firewall.trustedInterfaces ++ lib.attrNames config.networking.firewall.interfaces
-  );
+  trustedIfaces =
+    config.networking.firewall.trustedInterfaces
+    ++ lib.attrNames config.networking.firewall.interfaces
+    |> lib.concatMapStringsSep ", " (i: ''"${i}"'');
 in {
   config = lib.mkIf config.services.suricata.enable {
     services.suricata = {
