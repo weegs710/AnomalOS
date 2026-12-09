@@ -10,7 +10,7 @@ nix-build ci.nix
 
 `ci.nix` flattens `checks` to `<system>-<host>` and builds `system.build.toplevel` for all of it, returning nonzero on the first failure. Keying on the current machine's system instead would silently skip a host built for an architecture this machine is not.
 
-Every guard in [Architecture](./architecture.md#guards) fires at evaluation, so a malformed `metadata.nix`, an unknown tag or a duplicate `hostId` fails here rather than at install time.
+Every guard in [Architecture](./architecture.md#guards) fires at evaluation, so a malformed `metadata.nix` or a duplicate `hostId` fails here rather than at install time.
 
 ## The VM Harness
 

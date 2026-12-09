@@ -9,10 +9,10 @@ Secret management is [agenix](https://github.com/ryantm/agenix). Secrets are enc
 | `secrets/*.age`                              | the encrypted files, safe to commit                                                |
 | `secrets/agenix-rules.nix`                   | maps each `.age` filename to its recipients, which is what agenix reads            |
 | `secrets/recipients/*.pub`                   | one public recipient per file: each YubiKey, and each host                         |
-| `modules/system-level/security/secrets.nix` | sets the identity and declares the fleet-wide secrets via `age.secrets.*`          |
+| `features/secrets/nixos.nix`                 | sets the identity and declares the fleet-wide secrets via `age.secrets.*`          |
 | `/run/agenix/<name>`                         | where each one decrypts to                                                         |
 
-The security module declares the three every host needs (Tailscale's auth key, the XMPP password and the GitHub token). A secret one service uses is declared in that service's module, like `searx-secret-key` in `searx.nix` and the arr API keys in the media-server modules -- `age.secrets` is a normal option and any module may set it.
+The `secrets` feature declares the three every host needs (Tailscale's auth key, the XMPP password and the GitHub token). A secret one service uses is declared in that service's module, like `searx-secret-key` in `features/searx/nixos.nix` and the arr API keys in `features/media-stack/nixos.nix` -- `age.secrets` is a normal option and any module may set it.
 
 ## Who Can Decrypt
 
@@ -56,9 +56,8 @@ Then just declare it in whichever module uses it:
 
 ```nix
 age.secrets.my-secret = {
-  file = ../../../secrets/my-secret.age;
-  owner = "weegs";
-  mode = "0400";
+  file = ../../secrets/my-secret.age;
+  owner = "my-service";
 };
 
 # reference the decrypted path, NEVER the .age file
@@ -66,7 +65,9 @@ programs.something.passwordFile = config.age.secrets.my-secret.path;
 # resolves to /run/agenix/my-secret
 ```
 
-The `agenix` CLI and `age-plugin-fido2-hmac` are installed as user packages by the security module.
+The path is relative to a `features/<name>/nixos.nix`. `mode` defaults to `0400`, so only the owner of a secret needs saying.
+
+The `agenix` CLI and `age-plugin-fido2-hmac` are installed as user packages by `features/secrets/hjem.nix`.
 
 ## Adding a Machine
 
@@ -88,7 +89,7 @@ Step 3 is NOT optional. A recipient added to `agenix-rules.nix` does nothing unt
 ```bash
 agenix -d my-secret.age -i ~/.config/age/fido2-main.txt   # try decrypting by hand, from secrets/
 sudo ls -la /run/agenix/                                 # what decrypted, and with what ownership
-grep -rn "age.secrets" modules/                          # confirm the declaration exists
+grep -rn "age.secrets" features users                    # confirm the declaration exists
 ```
 
 ## What Never Goes In Here

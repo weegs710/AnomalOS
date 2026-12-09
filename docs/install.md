@@ -8,9 +8,9 @@ Nothing is written until every check has passed and you have confirmed once.
 
 ## Before You Start
 
-**Hardware.** x86_64 with AVX2, BMI2 and XSAVE (`x86_64-v3`, so most CPUs from 2013 onward but not all). The hardware config is AMD-only. On Intel, change `boot.zfs.devNodes` from `"/dev/disk/by-partuuid"` to `"/dev/disk/by-id"` in `modules/hosts/<HOST>/hardware.nix` and drop the AMD microcode and `amdgpu` lines. You want an internet connection and at least 100GB free.
+**Hardware.** x86_64 with AVX2, BMI2 and XSAVE (`x86_64-v3`, so most CPUs from 2013 onward but not all). The hardware config is AMD-only. On Intel, change `boot.zfs.devNodes` from `"/dev/disk/by-partuuid"` to `"/dev/disk/by-id"` in `hosts/<HOST>/hardware.nix` and drop the AMD microcode, `kvm-amd` and `amdgpu` lines. You want an internet connection and at least 100GB free.
 
-**A host directory.** The installer lists the hosts in `modules/hosts/` and offers "a machine not listed above", which asks for a name, tags, system type and username, then writes `modules/hosts/<NAME>/` for you. To write it by hand instead, create the directory with a `metadata.nix` in it first, see [Architecture](./architecture.md#hosts-are-directories), and set `mySystem.user.name` in that host's `host.nix` -- it is the account you will be logging into.
+**A host directory.** The installer lists the hosts in `hosts/` and offers "a machine not listed above", which asks for a name, presets, system type and username, then writes `hosts/<NAME>/` for you, and `users/<username>/` too if that user module does not exist yet. To write it by hand instead, create the directory with a `metadata.nix` in it first, see [Architecture](./architecture.md#hosts-are-directories), and enable your user module in that host's `host.nix` (`mySystem.users.<name>.enable = true;`) -- it is the account you will be logging into.
 
 **A hostId.** `metadata.nix` needs 8 lowercase hex characters, different on every machine, because ZFS reads it from `/etc/hostid` to refuse importing a pool that belongs to another host:
 
@@ -18,7 +18,7 @@ Nothing is written until every check has passed and you have confirmed once.
 head -c4 /dev/urandom | od -A none -t x4
 ```
 
-**The live image.** Boot the NixOS installer ISO. It carries every tool the script needs: `nix`, `lsblk`, `jq`, `sgdisk`, `zpool`, `zfs`, `mkfs.fat`, `mkswap`, `blkdiscard`, `nixos-install` and `nixos-generate-config`. If any are missing the script says which and stops.
+**The live image.** Boot the NixOS installer ISO. It carries every tool the script needs: `nix`, `lsblk`, `jq`, `sgdisk`, `zpool`, `zfs`, `mkfs.fat`, `mkswap`, `blkdiscard`, `mkpasswd`, `nixos-install` and `nixos-generate-config`. If any are missing the script says which and stops. The repo can build its own image with `nix build -f lib/installer-iso.nix config.system.build.isoImage`: it carries these tools and four launchers, Plan Only, Apply Saved Plan, Install and Partition Only.
 
 ## Running It
 
@@ -32,10 +32,10 @@ cd ~/anomalos
 That asks the questions, runs every check, writes the plan to `/tmp/plan` and exits without touching a disk. Read it, then:
 
 ```bash
-./install.sh --plan /tmp/plan
+sudo ./install.sh --plan /tmp/plan
 ```
 
-`./install.sh` with no arguments does both in one pass: asks, shows the plan, and waits for one confirmation before erasing anything.
+`./install.sh` with no arguments does both in one pass: asks, shows the plan, and waits for one confirmation before erasing anything. Planning needs no root, but the step that partitions does, so run the applying forms with `sudo`.
 
 ## Options
 
@@ -50,17 +50,20 @@ That asks the questions, runs every check, writes the plan to `/tmp/plan` and ex
                    automated runs; it still refuses a plan that fails checks.
 --no-install       Partition the disks, create the filesystems and mount
                    them, then stop without building or installing anything.
+--no-passwords     Do not ask for account passwords. Accounts without a
+                   password file cannot log in. Intended for automated runs.
 -h, --help         Show this message.
 ```
 
 ## What It Asks
 
-1. **Which host.** It lists every directory under `modules/hosts/` with its system and tags, read out of `metadata.nix`.
+1. **Which host.** It lists every directory under `hosts/` with its system, read out of `metadata.nix`.
 2. **Which disk holds each pool.** The pools come from the host's configuration -- `zroot` and `zgames` for HX99G. One disk per pool; a disk can hold only one. Disks that already carry a ZFS pool are flagged with the pool's name and a warning that choosing it destroys everything on it.
 3. **Which disk to boot from.** Only asked when there is more than one pool. Defaults to the disk holding the first pool.
 4. **How much swap.** Default 16GiB, on a partition labelled `SWAP`. A host whose configuration declares a swap device keeps it; otherwise it is used during the install and left out of `hardware.nix`.
-5. **Encryption.** If yes, each pool is created with `aes-256-gcm` and a passphrase prompt. You also want `boot.zfs.requestEncryptionCredentials = true` in the host's config.
-6. **Whether to restore `/persist`.** See below.
+5. **Encryption.** If yes, each pool is created with `aes-256-gcm` and a passphrase prompt. `boot.zfs.requestEncryptionCredentials` already defaults to `true`, so there is nothing to set unless you turned it off.
+6. **Whether to restore `/persist`.** Asked after the confirmation, once the pools exist, and skipped by `--yes`. See below.
+7. **Passwords.** Once the disks are written and `/persist` is mounted, one prompt per account the host configures, root and your user, each entered twice. `--yes` does not skip them, `--no-passwords` does. Each is stored as a hash at the path the configuration reads, under `/persist/etc/shadow/`, and a hash that is already there, from a restored `/persist`, is kept.
 
 The boot partition is always 1GiB and is not asked about.
 
@@ -77,7 +80,7 @@ The plan is checked against `lib/requirements.nix`, which reads the host's evalu
 | the host has a `hostId`                        | points at `metadata.nix`                                               |
 | every disk in the plan is a real block device  | names the path                                                         |
 
-Any failure stops the run and prints how many problems were found. Nothing has been written at that point.
+Any failure stops the run and prints how many problems were found. Nothing has been written at that point. The same check runs again after the disks are set up, and failing there stops the run with the disks already written.
 
 ## What It Does
 
@@ -85,8 +88,8 @@ Any failure stops the run and prints how many problems were found. Nothing has b
 2. **Wipes every other pool disk** entirely and gives it one `BF01` partition.
 3. **Creates the pools** with `ashift=12`, `autotrim=on`, `compression=zstd`, `acltype=posixacl`, `atime=off`, `xattr=sa`, `normalization=formD` and `mountpoint=none`.
 4. **Creates and mounts the datasets** the configuration declares, shallow-first so a deeper mount is never buried under a later one. All `mountpoint=legacy`; NixOS does the mounting.
-5. **Runs `nixos-generate-config`** and either writes `hardware.nix` for a brand-new host or asks before replacing an existing one. The previous version is kept at `hardware.nix.replaced`.
-6. **Re-reads the configuration** now that the disks exist and re-runs every check, plus a bootability check that the config declares both `/` and `/boot`. A fresh host's plan is otherwise validated against a config that describes no disks at all.
+5. **Runs `nixos-generate-config`** and writes `hardware.nix` if the host has none. If it has one, `--keep-hardware` leaves it, `--regenerate` and a plan for a brand-new host replace it, and otherwise the installer asks. A replaced file is kept at `hardware.nix.replaced`.
+6. **Re-reads the configuration** now that the disks exist and re-runs every check, plus a bootability check that the config declares both `/` and `/boot`. A new host starts with a placeholder `hardware.nix` describing the standard layout, so it can be planned before the real one exists.
 7. **Installs**:
 
 ```bash
@@ -96,7 +99,7 @@ nixos-install --root /mnt \
   --option substituters "..." --option trusted-public-keys "..."
 ```
 
-`--file`/`--attr` makes `nixos-install` build with `--store /mnt`, so the build lands on the disks that were just prepared rather than in the installer's RAM. A `nix-build` here instead runs the live image out of memory. The substituters and keys are read out of the host's own configuration, so packages that only exist in a private cache are fetched rather than compiled from source.
+`nixos-install` always builds with `--store /mnt`, so the build lands on the disks that were just prepared rather than in the installer's RAM; `--file` and `--attr` are there because the repo is not a flake. A plain `nix-build` here instead runs the live image out of memory. The substituters and keys are read out of the host's own configuration, so packages that only exist in a private cache are fetched rather than compiled from source.
 
 ## Restoring `/persist`
 
@@ -113,10 +116,10 @@ Then answer yes and give the full path when the installer asks.
 
 ## After the First Boot
 
-**Set up the YubiKey**, if you have one. The module is always loaded; without one, rename `modules/system-level/security/yubikey.nix` to `_yubikey.nix` and rebuild.
+**Set up the YubiKey**, if you have one. The module is always loaded; without one, rename `features/yubikey/nixos.nix` to `_nixos.nix` and rebuild.
 
 ```bash
-# ~/.config/Yubico is already persisted by yubikey.nix
+# ~/.config/Yubico is already persisted by features/yubikey/hjem.nix
 mkdir -p ~/.config/Yubico
 pamu2fcfg > ~/.config/Yubico/u2f_keys
 # a second key goes on the same line, so append only its registration part
@@ -134,7 +137,7 @@ nrt   # build and activate, reverts on reboot
 nrs   # build, activate, and make it the boot default
 ```
 
-`nrs` also pushes the system closure to my cachix cache after switching. You do not have write access to it, so that step fails on a fork and the rebuild itself is unaffected.
+`nrs` also pushes the system closure to my cachix cache after switching, then pins it there as `current-system` (three revisions). You do not have write access to it, so that step fails on a fork and the rebuild itself is unaffected.
 
 A boot failure after the first successful generation is a boot-menu problem. NixOS keeps the previous generations for exactly this.
 

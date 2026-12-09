@@ -8,7 +8,7 @@ ZFS is here for the snapshot safety net. Between ZFS, Jujutsu and NixOS generati
 | ------------------------- | ---------------------------- | --------------------------------- |
 | `/`                       | tmpfs, 256M                  | wiped every boot                  |
 | `/boot`                   | `/dev/disk/by-label/NIXBOOT` | vfat, 1GiB                        |
-| `/tmp`                    | tmpfs, 5G                    |                                   |
+| `/tmp`                    | `zroot/cache/tmp`            | zfs, needed for boot              |
 | `/nix`                    | `zroot/nix`                  | zfs, needed for boot              |
 | `/persist`                | `zroot/persist`              | zfs, needed for boot              |
 | `/cache`                  | `zroot/cache`                | zfs, needed for boot              |
@@ -16,13 +16,13 @@ ZFS is here for the snapshot safety net. Between ZFS, Jujutsu and NixOS generati
 | `/mnt/games/SteamLibrary` | `zgames/games/steam`         | zfs                               |
 | `/mnt/games/heroic`       | `zgames/games/heroic`        | zfs                               |
 | `/mnt/media`              | `zgames/media`               | zfs                               |
-| `/mnt/media/music`        | `/persist/home/<user>/Music` | read-only bind, `server` tag only |
+| `/mnt/media/music`        | `/persist/home/<user>/Music` | read-only bind, `server` preset only |
 
-Pools are created with `ashift=12`, `autotrim=on`, `compression=zstd`, `acltype=posixacl`, `atime=off`, `xattr=sa` and `normalization=formD`. Every dataset is `mountpoint=legacy`; NixOS does the mounting.
+Pools are created with `ashift=12`, `autotrim=on`, `compression=zstd`, `acltype=posixacl`, `atime=off`, `xattr=sa` and `normalization=formD`. The `zfs-compression` service in `hosts/HX99G/hardware.nix` then sets `lz4` on `zroot/cache`, `zroot/cache/tmp` and the `zgames` datasets, and `zstd-6` on `zroot/root`, `zroot/nix` and `zroot/persist`, every boot. Every dataset is `mountpoint=legacy`; NixOS does the mounting.
 
 Swap is a 16GiB partition labelled `SWAP` on the boot disk. `boot.zswap` compresses pages into RAM in front of it, up to 25% of total memory.
 
-The declarations live in `modules/hosts/HX99G/hardware.nix`, including `/mnt/media`, except `/` which `modules/system-level/persist.nix` overrides with `lib.mkForce`, and the `/mnt/media/music` bind which comes from the `server`-gated `modules/system-level/media-server/`.
+The declarations live in `hosts/HX99G/hardware.nix`, including `/mnt/media`, except `/` which `features/persist/nixos.nix` overrides with `lib.mkForce`, and the `/mnt/media/music` bind which comes from the `jellyfin` feature, on with the `server` preset.
 
 ## The Tmpfs Root
 
@@ -38,14 +38,14 @@ Persistence is [nix-community/preservation](https://github.com/nix-community/pre
 
 Automated by [sanoid](https://github.com/jimsalterjrs/sanoid) on an hourly timer. Snapshots are copy-on-write: they start at nearly zero and only grow as the data underneath changes.
 
-Templates are in `modules/system-level/sanoid.nix`. Dataset assignments are in `modules/hosts/HX99G/zfs.nix`.
+Templates are in `features/sanoid/nixos.nix`. Dataset assignments are in `hosts/HX99G/zfs.nix`.
 
 | Dataset             | Policy                                                        |
 | ------------------- | ------------------------------------------------------------- |
 | `zroot/persist`     | `desktop` template -- hourly 12, daily 7, weekly 2, monthly 1 |
 | `zgames/games/roms` | hourly 6, daily 3, weekly 1                                   |
 
-Both autoprune and autosnap. Nothing else is snapshotted: `/nix` and `/cache` are reproducible, and the game libraries are re-downloadable.
+Both autoprune and autosnap. Nothing else is snapshotted: `/nix` and `/cache` are reproducible, and the Steam and Heroic libraries are re-downloadable.
 
 **List them:**
 
@@ -104,12 +104,12 @@ sudo systemctl start sanoid.service
 zfs list -o space
 ```
 
-Then reduce retention in `modules/system-level/sanoid.nix` and rebuild.
+Then reduce retention in `features/sanoid/nixos.nix` (the `desktop` template) or `hosts/HX99G/zfs.nix` (the `roms` policy) and rebuild.
 
 **A snapshot will not delete**, usually because something is cloned from it:
 
 ```bash
-zfs list -t all | grep <snapshot-name>
+zfs list -t all -o name,origin | rg <snapshot-name>
 ```
 
 Destroy the clones first.

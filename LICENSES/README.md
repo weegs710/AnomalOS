@@ -13,7 +13,7 @@ where I modified it.
   this is both flattened into one, reformatted with alejandra, with the upstream doc comments removed
   and one internal binding renamed. Behaviour is unchanged.
 
-## `modules/user-level/desktop/xdg/phinger-cursors-dark-hyprcursor/`
+## `features/xdg/phinger-cursors-dark-hyprcursor/`
 
 - **From:** phinger-cursors by phisch, <https://github.com/phisch/phinger-cursors>
 - **Terms:** CC-BY-SA-4.0. Full text in

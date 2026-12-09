@@ -1,6 +1,6 @@
 # Why Not a Flake
 
-This repo is pinned by [tack](https://github.com/manic-systems/tack), shaped by a vendored copy of [sprinkles](https://codeberg.org/poacher/sprinkles), and gated by a local module called `only`. A flake will handle the first two, inputs and outputs respectively, but achieve none of the magical quality of life improvements from the third.
+This repo is pinned by [tack](https://github.com/manic-systems/tack), shaped by a vendored copy of [sprinkles](https://codeberg.org/poacher/sprinkles), and composed from features and presets. A flake will handle the first two, inputs and outputs respectively, but achieve none of the magical quality of life improvements from the third.
 
 Like I said, flakes bundle input pinning, output schema, and evaluation purity into one thing you CANNOT take apart. All three are useful, yet none of them NEED to be the same thing.
 
@@ -50,40 +50,34 @@ It declares no inputs, which is why there is no `flake.lock` in this repo at all
 
 sprinkles is vendored rather than pinned. I did that because adopting it means it is load-bearing enough that an upstream that move or deletion would take the repo with it, and it is short enough that there is nothing really to gain from tracking it remotely. It is poacher's fork, flattened from two files into one, with an SPDX header on the file and the full text in `LICENSES/` to ensure that credit and attribution is as properly pointed, at least as well as I can.
 
-## What `only` Does That the Schema Cannot
+## What Discovery and Presets Do That the Schema Cannot
 
 A flake's `nixosConfigurations` is a hand-written attribute set. Every host is a key you type out by hand and every host's module list is a list you maintain. Sharing a bundle across hosts while excluding it from one or more is YOUR problem to solve, module by module.
 
-AnomalOS has no host registry. `modules/hosts/` is read off disk, every directory is a host, and every `.nix` beside `metadata.nix` gets imported. Identity gets derived from the directory name, so `mySystem.hostName`, `NH_ATTRP` and the attribute in `nixosConfigurations` cannot drift apart on accident.
+AnomalOS has no host registry. `hosts/` is read off disk, every directory is a host, and every `.nix` beside `metadata.nix` gets imported. Identity gets derived from the directory name, so `mySystem.hostName`, `NH_ATTRP` and the attribute in `nixosConfigurations` cannot drift apart on accident.
 
-Exclusion is controlled by `only`. It arrives through `specialArgs` already bound to the host it is gating, and answers two different questions:
-
-```nix
-only.gate { tags = [ "gaming" ]; } {
-  programs.steam.enable = true;
-}
-```
-
-and
+It has no module list either. `features/`, `presets/` and `users/` are read off disk the same way, and every module in them is imported on every host. Nothing is excluded by import: a module does nothing until its enable option is on, which is `lib.mkIf` on an option like any other NixOS code.
 
 ```nix
-imports = only.imports { tags = [ "server" ]; } [ ./jellyfin.nix ./transmission.nix ];
+config = lib.mkIf config.mySystem.kitty.enable { ... };
 ```
 
-`only.gate` is just `lib.mkIf` with conditions pre-computed for you. `only.imports` exists because `imports` gets resolved before `config` does, so `mkIf` cannot reach it -- wrapping an import list in `mkIf` is not a REAL gate at all. `only.imports` decides membership of the list itself, before the module system starts, which works because `specialArgs` are available at that point whereas an evaluated config is not.
+A preset is the grouping. It is a module that, when `mySystem.presets.gaming.enable` is on, sets a list of those enables with `mkDefault`, and a host says which presets it is, and can turn one thing back off:
 
-That is also why `only` keys on a static descriptor -- `{ name, tags, system }`, no `config` -- and why the tag vocabulary is closed. `validTags` lives in `assemble.nix`, so a typo in a host's `tags` or in an `only` spec will throw with the valid list rather than silently matching nothing:
-
+```nix
+mySystem.presets.desktop.enable = true;
+mySystem.kitty.enable = false;
 ```
-only: unknown tags gamin in the spec; valid tags are desktop, dev, gaming, lab, server
-```
 
-HX99G carries all five tags and evaluated to 355 packages. A second host directory carrying only `desktop` evaluated to 259, with gamescope, steam-hardware, Jellyfin, Navidrome, Radarr, Transmission, SearXNG, all being off -- with no conditionals written inside the modules that provide them.
+This replaced a gate of my own, `only`, which keyed on a static host descriptor and decided what was imported before the module system started. It could include or exclude by host, tag or system, but the exclusion lived inside the module, so a host could not switch one thing back off from its own `host.nix`. The enable option is the idiom everyone's NixOS code already speaks, and it is why the upstream modules for rummage, umbriel and nix-shop can be imported on every host: each does nothing while its own enable is off.
+
+HX99G turns on all five presets and its system and user package lists add up to 329. The same host with only `desktop` on comes to 253, with gamescope, steam, Navidrome, Transmission, SearXNG, kubectl and virt-manager all absent, and with no preset on it is 164 -- with no per-host conditionals written inside the modules that provide them.
 
 ## The Trade-off of doing it this way
 
-- There is no `nix flake check`. `ci.nix` replaces it: `nix-build ci.nix` builds every host on every system the repo declares and returns non-zero on the first failure, it has been flattened to `<system>-<host>` so a host with different architecture than the one running it never gets silently skipped.
+- `nix flake check` works, but it reads the git snapshot, so it judges what is committed. `ci.nix` is the one that builds everything: `nix-build ci.nix` builds every host on the system that host declares and returns non-zero on the first failure, it has been flattened to `<system>-<host>` so a host with different architecture than the one running it never gets silently skipped.
+- Options exist on every host. `mySystem.k8sLab.*` is declared everywhere, so setting it on a host without the `lab` preset is a quiet no-op, where `only` gave an evaluation error.
 - There is no `flake.lock` in a consumer's dependency graph. Someone adding this repo as a flake input gets the packages and whatever tack pinned, but with no lockfile to override.
-- `nix flake show` and friends still go through git. The `.#` shim resolves as `git+file://`, so those commands see the snapshot rather than the working copy. Builds do not.
+- `nix flake show` and friends still go through git. The `.#` shim resolves as `git+file://`, so those commands see the snapshot rather than the working copy. Builds through `assemble.nix` do not.
 
-See [Architecture](./architecture.md) for how discovery, the bundles and `weegsware` fit together.
+See [Architecture](./architecture.md) for how discovery, features, presets and `weegsware` fit together.

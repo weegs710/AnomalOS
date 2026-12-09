@@ -1,6 +1,6 @@
 # Maintenance
 
-Everything below is a nushell def from `modules/user-level/nushell/config.nu` unless it says otherwise.
+Everything below is a nushell def from `features/nushell/config.nu` unless it says otherwise.
 
 ## Daily
 
@@ -41,7 +41,7 @@ jj edit <id>
 nrs
 ```
 
-**The YubiKey locked you out:** boot single-user mode, rename `modules/system-level/security/yubikey.nix` to `_yubikey.nix`, rebuild.
+**The YubiKey locked you out:** boot single-user mode, rename `features/yubikey/nixos.nix` to `_nixos.nix`, rebuild.
 
 **Recovering from a live image** is in [Installing](./install.md#recovery-from-a-live-image).
 
@@ -88,7 +88,7 @@ systemctl --user restart pipewire pipewire-pulse wireplumber
 show-tmpfs      # usage, then the largest files sitting on the root
 ```
 
-Add the offending path to `preservation.preserveAt` in the module that owns it and rebuild. `modules/system-level/persist.nix` is for state no module owns. See [ZFS and snapshots](./zfs.md#the-tmpfs-root).
+Add the offending path to `preservation.preserveAt` in the feature that owns it and rebuild. `features/persist/nixos.nix` is for state no feature owns. See [ZFS and snapshots](./zfs.md#the-tmpfs-root).
 
 ## General
 
@@ -112,10 +112,11 @@ Config is `nvfetcher.toml`. The nixpkgs-override packages move when `nixpkgs` mo
 
 ## Redrawing the Diagrams
 
-The two SVGs in the README are generated:
+The two SVGs in the README are generated. The script calls `lspci`, which only the dev shell puts on `PATH`:
 
 ```bash
-draw            # nu lib/scripts/draw.nu
+cd ~/repo/public/anomalos
+nix-shell devshell.nix --run 'nu lib/scripts/draw.nu'
 ```
 
 ## Help

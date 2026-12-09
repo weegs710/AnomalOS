@@ -12,8 +12,8 @@ My NixOS configuration. It is not a flake: tack does the pinning, a vendored spr
 
 ## Docs
 
-- [Why not a flake](./docs/why.md) -- what tack, sprinkles and `only` do that the flake schema doesn't
-- [Architecture](./docs/architecture.md) -- how it evaluates, where a module goes, what gates it
+- [Why not a flake](./docs/why.md) -- what tack, sprinkles and presets do that the flake schema doesn't
+- [Architecture](./docs/architecture.md) -- how it evaluates, where a feature goes, what turns it on
 - [Installing](./docs/install.md) -- `install.sh`, start to finish
 - [Testing](./docs/testing.md) -- `ci.nix` and the VM harness
 - [Features](./docs/features.md) -- what's actually configured
@@ -43,7 +43,7 @@ git clone https://codeberg.org/weegs710/AnomalOS.git ~/anomalos
 cd ~/anomalos
 
 ./install.sh --save-plan /tmp/plan   # ask, check, write the plan, stop
-./install.sh --plan /tmp/plan        # apply it
+sudo ./install.sh --plan /tmp/plan   # apply it
 ```
 
 `install.sh` builds a plan and checks it against what the host's configuration declares before it writes to a disk. See [Installing](./docs/install.md).

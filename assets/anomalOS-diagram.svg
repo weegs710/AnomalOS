@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="2361" viewBox="0 0 1500 2361">
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="5142" viewBox="0 0 1500 5142">
 <defs>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;display=swap');
@@ -13,12 +13,12 @@ text { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, mo
 <circle cx="15" cy="15" r="0.5" fill="#7a1f26" opacity="0.15"/>
 </pattern>
 </defs>
-<rect width="1500" height="2361" rx="16" fill="#000000"/>
-<rect width="1500" height="2361" rx="16" fill="url(#grid)"/>
+<rect width="1500" height="5142" rx="16" fill="#000000"/>
+<rect width="1500" height="5142" rx="16" fill="url(#grid)"/>
 <text x="50" y="85" font-size="36" fill="#e8ecf1" font-weight="700">anomalOS</text>
 <rect x="270" y="68" rx="6" width="106" height="22" fill="#ff2a22" opacity="0.15" stroke="#ff2a22" stroke-width="0.5"/>
 <text x="323" y="83" font-size="10" fill="#ff2a22" font-weight="600" text-anchor="middle">ASSEMBLY</text>
-<text x="50" y="112" font-size="14" fill="#aeb3bd">NixOS 27.05 (Axolotl)  ·  /home/weegs/repo/public/anomalos  ·  80 files  ·  14 tack pins</text>
+<text x="50" y="112" font-size="14" fill="#aeb3bd">NixOS 27.05 (Axolotl)  ·  /home/weegs/repo/public/anomalos  ·  144 files  ·  14 tack pins</text>
 <rect x="250" y="140" rx="14" width="1000" height="408" fill="#0b0506" stroke="#7a1f26" stroke-width="1.5"/>
 <text x="274" y="170" font-size="14" fill="#e8ecf1" font-weight="700" letter-spacing="2">TACK PINS</text>
 <text x="1226" y="170" font-size="11" fill="#aeb3bd" opacity="0.85" text-anchor="end">.tack/pins.toml</text>
@@ -91,50 +91,50 @@ text { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, mo
 <rect x="934" y="339" rx="3" width="4" height="38" fill="#7b8494"/>
 <circle cx="952" cy="351" r="5" fill="#7b8494" opacity="0.25"/>
 <circle cx="952" cy="351" r="3" fill="#7b8494"/>
-<text x="966" y="355" font-size="13" fill="#e8ecf1" font-weight="700">preservation</text>
-<text x="966" y="373" font-size="9" fill="#aeb3bd" opacity="0.85">nix-community/preservation</text>
+<text x="966" y="355" font-size="13" fill="#e8ecf1" font-weight="700">noctalia</text>
+<text x="966" y="373" font-size="9" fill="#aeb3bd" opacity="0.85">noctalia-dev/noctalia/cachix</text>
 <rect x="1181" y="339" rx="5" width="39" height="15" fill="#7a1f26" opacity="0.22"/>
 <text x="1201" y="349" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">follows</text>
 <rect x="270" y="402" rx="9" width="300" height="56" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
 <rect x="274" y="411" rx="3" width="4" height="38" fill="#ff2a22"/>
 <circle cx="292" cy="423" r="5" fill="#ff2a22" opacity="0.25"/>
 <circle cx="292" cy="423" r="3" fill="#ff2a22"/>
-<text x="306" y="427" font-size="13" fill="#e8ecf1" font-weight="700">noctalia</text>
-<text x="306" y="445" font-size="9" fill="#aeb3bd" opacity="0.85">noctalia-dev/noctalia/cachix</text>
-<rect x="508" y="411" rx="5" width="52" height="15" fill="#7a1f26" opacity="0.22"/>
-<text x="534" y="421" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">standalone</text>
+<text x="306" y="427" font-size="13" fill="#e8ecf1" font-weight="700">peepers</text>
+<text x="306" y="445" font-size="9" fill="#aeb3bd" opacity="0.85">weegs710/peepers/cachix</text>
+<rect x="521" y="411" rx="5" width="39" height="15" fill="#7a1f26" opacity="0.22"/>
+<text x="541" y="421" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">follows</text>
 <rect x="600" y="402" rx="9" width="300" height="56" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
 <rect x="604" y="411" rx="3" width="4" height="38" fill="#e5424d"/>
 <circle cx="622" cy="423" r="5" fill="#e5424d" opacity="0.25"/>
 <circle cx="622" cy="423" r="3" fill="#e5424d"/>
-<text x="636" y="427" font-size="13" fill="#e8ecf1" font-weight="700">peepers</text>
-<text x="636" y="445" font-size="9" fill="#aeb3bd" opacity="0.85">weegs710/peepers/cachix</text>
-<rect x="838" y="411" rx="5" width="52" height="15" fill="#7a1f26" opacity="0.22"/>
-<text x="864" y="421" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">standalone</text>
+<text x="636" y="427" font-size="13" fill="#e8ecf1" font-weight="700">preservation</text>
+<text x="636" y="445" font-size="9" fill="#aeb3bd" opacity="0.85">nix-community/preservation</text>
+<rect x="851" y="411" rx="5" width="39" height="15" fill="#7a1f26" opacity="0.22"/>
+<text x="871" y="421" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">follows</text>
 <rect x="930" y="402" rx="9" width="300" height="56" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
 <rect x="934" y="411" rx="3" width="4" height="38" fill="#c6ccd5"/>
 <circle cx="952" cy="423" r="5" fill="#c6ccd5" opacity="0.25"/>
 <circle cx="952" cy="423" r="3" fill="#c6ccd5"/>
 <text x="966" y="427" font-size="13" fill="#e8ecf1" font-weight="700">rummage</text>
 <text x="966" y="445" font-size="9" fill="#aeb3bd" opacity="0.85">barrulus/rummage</text>
-<rect x="1168" y="411" rx="5" width="52" height="15" fill="#7a1f26" opacity="0.22"/>
-<text x="1194" y="421" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">standalone</text>
+<rect x="1181" y="411" rx="5" width="39" height="15" fill="#7a1f26" opacity="0.22"/>
+<text x="1201" y="421" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">follows</text>
 <rect x="270" y="474" rx="9" width="300" height="56" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
 <rect x="274" y="483" rx="3" width="4" height="38" fill="#8e96a6"/>
 <circle cx="292" cy="495" r="5" fill="#8e96a6" opacity="0.25"/>
 <circle cx="292" cy="495" r="3" fill="#8e96a6"/>
 <text x="306" y="499" font-size="13" fill="#e8ecf1" font-weight="700">tack</text>
 <text x="306" y="517" font-size="9" fill="#aeb3bd" opacity="0.85">manic-systems/tack</text>
-<rect x="508" y="483" rx="5" width="52" height="15" fill="#7a1f26" opacity="0.22"/>
-<text x="534" y="493" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">standalone</text>
+<rect x="521" y="483" rx="5" width="39" height="15" fill="#7a1f26" opacity="0.22"/>
+<text x="541" y="493" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">follows</text>
 <rect x="600" y="474" rx="9" width="300" height="56" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
 <rect x="604" y="483" rx="3" width="4" height="38" fill="#eef1f4"/>
 <circle cx="622" cy="495" r="5" fill="#eef1f4" opacity="0.25"/>
 <circle cx="622" cy="495" r="3" fill="#eef1f4"/>
 <text x="636" y="499" font-size="13" fill="#e8ecf1" font-weight="700">umbriel</text>
 <text x="636" y="517" font-size="9" fill="#aeb3bd" opacity="0.85">noctalia-dev/umbriel/cachix</text>
-<rect x="838" y="483" rx="5" width="52" height="15" fill="#7a1f26" opacity="0.22"/>
-<text x="864" y="493" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">standalone</text>
+<rect x="851" y="483" rx="5" width="39" height="15" fill="#7a1f26" opacity="0.22"/>
+<text x="871" y="493" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">follows</text>
 <path d="M 750 548 L 750 596" fill="none" stroke="#ff2a22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
 <path d="M 750 650 L 750 696" fill="none" stroke="#ff2a22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
 <text x="1030" y="583" font-size="11" fill="#c6ccd5" font-weight="700" letter-spacing="1">ENTRYPOINTS</text>
@@ -144,8 +144,8 @@ text { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, mo
 <path d="M 880 731 L 941 731 Q 950 731 950 740 L 950 747 Q 950 756 959 756 L 1030 756" fill="none" stroke="#c6ccd5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
 <path d="M 880 747 L 905 747 Q 914 747 914 756 L 914 813 Q 914 822 923 822 L 1030 822" fill="none" stroke="#c6ccd5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
 <path d="M 726 750 L 726 878 Q 726 887 717 887 L 385 887 Q 376 887 376 896 L 376 919" fill="none" stroke="#e5424d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
-<path d="M 742 750 L 742 1224 Q 742 1233 733 1233 L 385 1233 Q 376 1233 376 1242 L 376 1259" fill="none" stroke="#e5424d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
-<path d="M 758 750 L 758 1128 Q 758 1137 767 1137 L 1115 1137 Q 1124 1137 1124 1146 L 1124 1163" fill="none" stroke="#e5424d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M 742 750 L 742 1209 Q 742 1218 733 1218 L 385 1218 Q 376 1218 376 1227 L 376 1244" fill="none" stroke="#e5424d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M 758 750 L 758 1150 Q 758 1159 767 1159 L 1115 1159 Q 1124 1159 1124 1168 L 1124 1185" fill="none" stroke="#e5424d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
 <path d="M 774 750 L 774 878 Q 774 887 783 887 L 1115 887 Q 1124 887 1124 896 L 1124 919" fill="none" stroke="#e5424d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
 <rect x="620" y="596" rx="12" width="260" height="54" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
 <rect x="624" y="605" rx="3" width="4" height="36" fill="#ff2a22"/>
@@ -183,184 +183,423 @@ text { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, mo
 <circle cx="1054" cy="817" r="3" fill="#c6ccd5"/>
 <text x="1068" y="821" font-size="14" fill="#e8ecf1" font-weight="700">ci.nix</text>
 <text x="1068" y="838" font-size="10" fill="#c6ccd5" opacity="1">nix-build → toplevel</text>
-<rect x="40" y="919" rx="14" width="672" height="300" fill="#0b0506" stroke="#7a1f26" stroke-width="2"/>
+<rect x="40" y="919" rx="14" width="672" height="285" fill="#0b0506" stroke="#7a1f26" stroke-width="2"/>
 <text x="60" y="949" font-size="16" fill="#e8ecf1" font-weight="700">hosts</text>
-<text x="60" y="966" font-size="10" fill="#aeb3bd">modules/hosts  ·  7 files</text>
-<rect x="56" y="975" rx="10" width="313" height="230" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="60" y="983" rx="3" width="4" height="214" fill="#ff2a22"/>
+<text x="60" y="966" font-size="10" fill="#aeb3bd">hosts  ·  7 files</text>
+<rect x="56" y="975" rx="10" width="313" height="215" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="983" rx="3" width="4" height="199" fill="#ff2a22"/>
 <text x="74" y="996" font-size="14" fill="#e8ecf1" font-weight="700">hosts/HX99G/</text>
-<text x="74" y="1012" font-size="10" fill="#ff2a22" opacity="1">x86_64-linux · desktop, dev, gaming, lab,</text>
-<text x="74" y="1026" font-size="10" fill="#ff2a22" opacity="1">server</text>
-<text x="74" y="1053" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1053" font-size="13" fill="#c6ccd5">desktop.nix</text>
-<text x="74" y="1075" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1075" font-size="13" fill="#c6ccd5">hardware.nix</text>
-<text x="74" y="1097" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1097" font-size="13" fill="#c6ccd5">host.nix</text>
-<text x="74" y="1119" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1119" font-size="13" fill="#c6ccd5">input.nix</text>
-<text x="74" y="1141" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1141" font-size="13" fill="#c6ccd5">metadata.nix</text>
-<text x="74" y="1163" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1163" font-size="13" fill="#c6ccd5">net.nix</text>
-<text x="74" y="1185" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1185" font-size="13" fill="#c6ccd5">zfs.nix</text>
-<rect x="40" y="1259" rx="14" width="672" height="872" fill="#0b0506" stroke="#7a1f26" stroke-width="2"/>
-<text x="60" y="1289" font-size="16" fill="#e8ecf1" font-weight="700">user-level</text>
-<text x="60" y="1306" font-size="10" fill="#aeb3bd">modules/user-level  ·  41 files</text>
-<rect x="56" y="1315" rx="10" width="313" height="222" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="60" y="1323" rx="3" width="4" height="206" fill="#ff2a22"/>
-<text x="74" y="1336" font-size="14" fill="#e8ecf1" font-weight="700">user-level/</text>
-<text x="74" y="1363" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1363" font-size="13" fill="#c6ccd5">bundle.nix</text>
-<rect x="315" y="1351" rx="4" width="38" height="17" fill="#eef1f4" opacity="0.92"/>
-<text x="334" y="1363" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">hjem</text>
-<rect x="256" y="1351" rx="4" width="55" height="17" fill="#ff2a22" opacity="0.92"/>
-<text x="283" y="1363" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">nixpkgs</text>
-<text x="74" y="1385" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1385" font-size="13" fill="#c6ccd5">fastfetch.nix</text>
-<text x="74" y="1407" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1407" font-size="13" fill="#c6ccd5">helium.nix</text>
-<text x="74" y="1429" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1429" font-size="13" fill="#c6ccd5">servers.nix</text>
-<text x="74" y="1451" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1451" font-size="13" fill="#c6ccd5">services.nix</text>
-<text x="74" y="1473" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1473" font-size="13" fill="#c6ccd5">thunk.nix</text>
-<text x="74" y="1495" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1495" font-size="13" fill="#c6ccd5">tui-tools.nix</text>
-<text x="74" y="1517" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1517" font-size="13" fill="#c6ccd5">zennotes.nix</text>
-<rect x="383" y="1315" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="387" y="1323" rx="3" width="4" height="52" fill="#c6ccd5"/>
-<text x="401" y="1336" font-size="14" fill="#e8ecf1" font-weight="700">user-level/bash/</text>
-<text x="401" y="1363" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="415" y="1363" font-size="13" fill="#c6ccd5">bash.nix</text>
-<rect x="383" y="1397" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="387" y="1405" rx="3" width="4" height="74" fill="#8e96a6"/>
-<text x="401" y="1418" font-size="14" fill="#e8ecf1" font-weight="700">user-level/comms/</text>
-<text x="401" y="1445" font-size="9" fill="#8e96a6" opacity="0.9">●</text><text x="415" y="1445" font-size="13" fill="#c6ccd5">gajim.nix</text>
-<text x="401" y="1467" font-size="9" fill="#8e96a6" opacity="0.9">●</text><text x="415" y="1467" font-size="13" fill="#c6ccd5">vesktop/vesktop.nix</text>
-<rect x="383" y="1501" rx="10" width="313" height="244" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="387" y="1509" rx="3" width="4" height="228" fill="#e5424d"/>
-<text x="401" y="1522" font-size="14" fill="#e8ecf1" font-weight="700">user-level/desktop/</text>
-<text x="401" y="1549" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="415" y="1549" font-size="13" fill="#c6ccd5">clipboard-bridge.nix</text>
-<text x="401" y="1571" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="415" y="1571" font-size="13" fill="#c6ccd5">clips/clips.nix</text>
-<text x="401" y="1593" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="415" y="1593" font-size="13" fill="#c6ccd5">kitty/kitty.nix</text>
-<text x="401" y="1615" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="415" y="1615" font-size="13" fill="#c6ccd5">noctalia/noctalia.nix</text>
-<rect x="619" y="1603" rx="4" width="61" height="17" fill="#ff2a22" opacity="0.92"/>
-<text x="649" y="1615" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">noctalia</text>
-<text x="401" y="1637" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="415" y="1637" font-size="13" fill="#c6ccd5">umbriel/scratchpad-guard.nix</text>
-<text x="401" y="1659" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="415" y="1659" font-size="13" fill="#c6ccd5">umbriel/umbriel.nix</text>
-<text x="401" y="1681" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="415" y="1681" font-size="13" fill="#c6ccd5">wlrwk-umb/wlrwk-umb.nix</text>
-<text x="401" y="1703" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="415" y="1703" font-size="13" fill="#c6ccd5">xdg/xdg.nix</text>
-<text x="401" y="1725" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="415" y="1725" font-size="13" fill="#c6ccd5">zed/zed.nix</text>
-<rect x="56" y="1551" rx="10" width="313" height="332" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="60" y="1559" rx="3" width="4" height="316" fill="#eef1f4"/>
-<text x="74" y="1572" font-size="14" fill="#e8ecf1" font-weight="700">user-level/gaming/</text>
-<text x="74" y="1599" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="88" y="1599" font-size="13" fill="#c6ccd5">2s2h/_2s2h.nix</text>
-<text x="74" y="1621" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="88" y="1621" font-size="13" fill="#c6ccd5">am2r/_am2r.nix</text>
-<text x="74" y="1643" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="88" y="1643" font-size="13" fill="#c6ccd5">bundle.nix</text>
-<rect x="298" y="1631" rx="4" width="55" height="17" fill="#ff2a22" opacity="0.92"/>
-<text x="325" y="1643" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">nixpkgs</text>
-<text x="74" y="1665" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="88" y="1665" font-size="13" fill="#c6ccd5">d2launcher/d2launcher.nix</text>
-<text x="74" y="1687" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="88" y="1687" font-size="13" fill="#c6ccd5">dcss/dcss.nix</text>
-<text x="74" y="1709" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="88" y="1709" font-size="13" fill="#c6ccd5">dino-recomp/_dino-recomp.nix</text>
-<text x="74" y="1731" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="88" y="1731" font-size="13" fill="#c6ccd5">dusklight/_dusklight.nix</text>
-<rect x="287" y="1719" rx="4" width="66" height="17" fill="#8e96a6" opacity="0.92"/>
-<text x="320" y="1731" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">dusklight</text>
-<text x="74" y="1753" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="88" y="1753" font-size="13" fill="#c6ccd5">es-de/es-de.nix</text>
-<text x="74" y="1775" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="88" y="1775" font-size="13" fill="#c6ccd5">eve/eve.nix</text>
-<text x="74" y="1797" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="88" y="1797" font-size="13" fill="#c6ccd5">godot/godot.nix</text>
-<text x="74" y="1819" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="88" y="1819" font-size="13" fill="#c6ccd5">heroic.nix</text>
-<text x="74" y="1841" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="88" y="1841" font-size="13" fill="#c6ccd5">mangohud/mangohud.nix</text>
-<text x="74" y="1863" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="88" y="1863" font-size="13" fill="#c6ccd5">zelda3/_zelda3.nix</text>
-<rect x="383" y="1759" rx="10" width="313" height="112" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="387" y="1767" rx="3" width="4" height="96" fill="#ff9d98"/>
-<text x="401" y="1780" font-size="14" fill="#e8ecf1" font-weight="700">user-level/music/</text>
-<text x="401" y="1807" font-size="9" fill="#ff9d98" opacity="0.9">●</text><text x="415" y="1807" font-size="13" fill="#c6ccd5">mpd/mpd.nix</text>
-<text x="401" y="1829" font-size="9" fill="#ff9d98" opacity="0.9">●</text><text x="415" y="1829" font-size="13" fill="#c6ccd5">mpv/mpv.nix</text>
-<text x="401" y="1851" font-size="9" fill="#ff9d98" opacity="0.9">●</text><text x="415" y="1851" font-size="13" fill="#c6ccd5">rmpc/rmpc.nix</text>
-<rect x="383" y="1885" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="387" y="1893" rx="3" width="4" height="52" fill="#ff6b5c"/>
-<text x="401" y="1906" font-size="14" fill="#e8ecf1" font-weight="700">user-level/nushell/</text>
-<text x="401" y="1933" font-size="9" fill="#ff6b5c" opacity="0.9">●</text><text x="415" y="1933" font-size="13" fill="#c6ccd5">nushell.nix</text>
-<rect x="56" y="1897" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="60" y="1905" rx="3" width="4" height="52" fill="#a9b4c9"/>
-<text x="74" y="1918" font-size="14" fill="#e8ecf1" font-weight="700">user-level/peepers/</text>
-<text x="74" y="1945" font-size="9" fill="#a9b4c9" opacity="0.9">●</text><text x="88" y="1945" font-size="13" fill="#c6ccd5">peepers.nix</text>
-<rect x="298" y="1933" rx="4" width="55" height="17" fill="#e5424d" opacity="0.92"/>
-<text x="325" y="1945" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">peepers</text>
-<rect x="383" y="1967" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="387" y="1975" rx="3" width="4" height="52" fill="#7b8494"/>
-<text x="401" y="1988" font-size="14" fill="#e8ecf1" font-weight="700">user-level/rummage/</text>
-<text x="401" y="2015" font-size="9" fill="#7b8494" opacity="0.9">●</text><text x="415" y="2015" font-size="13" fill="#c6ccd5">rummage.nix</text>
-<rect x="625" y="2003" rx="4" width="55" height="17" fill="#c6ccd5" opacity="0.92"/>
-<text x="652" y="2015" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">rummage</text>
-<rect x="56" y="1979" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="60" y="1987" rx="3" width="4" height="52" fill="#ff2a22"/>
-<text x="74" y="2000" font-size="14" fill="#e8ecf1" font-weight="700">user-level/vcs/</text>
-<text x="74" y="2027" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="2027" font-size="13" fill="#c6ccd5">vcs.nix</text>
-<rect x="383" y="2049" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="387" y="2057" rx="3" width="4" height="52" fill="#c6ccd5"/>
-<text x="401" y="2070" font-size="14" fill="#e8ecf1" font-weight="700">user-level/writing-tools/</text>
-<text x="401" y="2097" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="415" y="2097" font-size="13" fill="#c6ccd5">writing-tools.nix</text>
-<rect x="788" y="919" rx="14" width="672" height="204" fill="#0b0506" stroke="#7a1f26" stroke-width="2"/>
-<text x="808" y="949" font-size="16" fill="#e8ecf1" font-weight="700">weegsware</text>
-<text x="808" y="966" font-size="10" fill="#aeb3bd">./weegsware  ·  4 pkgs</text>
-<rect x="804" y="975" rx="10" width="640" height="134" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="808" y="983" rx="3" width="4" height="118" fill="#ff2a22"/>
-<text x="822" y="996" font-size="14" fill="#e8ecf1" font-weight="700">weegsware/</text>
-<text x="822" y="1023" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1023" font-size="13" fill="#c6ccd5">helium</text>
-<text x="822" y="1045" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1045" font-size="13" fill="#c6ccd5">nushell</text>
-<text x="822" y="1067" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1067" font-size="13" fill="#c6ccd5">steam</text>
-<text x="822" y="1089" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1089" font-size="13" fill="#c6ccd5">thunk</text>
-<rect x="788" y="1163" rx="14" width="672" height="600" fill="#0b0506" stroke="#7a1f26" stroke-width="2"/>
-<text x="808" y="1193" font-size="16" fill="#e8ecf1" font-weight="700">system-level</text>
-<text x="808" y="1210" font-size="10" fill="#aeb3bd">modules/system-level  ·  32 files</text>
-<rect x="804" y="1219" rx="10" width="313" height="530" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="808" y="1227" rx="3" width="4" height="514" fill="#ff2a22"/>
-<text x="822" y="1240" font-size="14" fill="#e8ecf1" font-weight="700">system-level/</text>
-<text x="822" y="1267" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1267" font-size="13" fill="#c6ccd5">android.nix</text>
-<text x="822" y="1289" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1289" font-size="13" fill="#c6ccd5">audio.nix</text>
-<text x="822" y="1311" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1311" font-size="13" fill="#c6ccd5">boot.nix</text>
-<rect x="1040" y="1299" rx="4" width="61" height="17" fill="#c6ccd5" opacity="0.92"/>
-<text x="1070" y="1311" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">bootvine</text>
-<text x="822" y="1333" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1333" font-size="13" fill="#c6ccd5">bundle.nix</text>
-<rect x="1046" y="1321" rx="4" width="55" height="17" fill="#ff2a22" opacity="0.92"/>
-<text x="1073" y="1333" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">nixpkgs</text>
-<text x="822" y="1355" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1355" font-size="13" fill="#c6ccd5">core.nix</text>
-<rect x="1063" y="1343" rx="4" width="38" height="17" fill="#8e96a6" opacity="0.92"/>
-<text x="1082" y="1355" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">tack</text>
-<rect x="942" y="1343" rx="4" width="117" height="17" fill="#a9b4c9" opacity="0.92"/>
-<text x="1000" y="1355" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">nix-index-database</text>
-<text x="822" y="1377" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1377" font-size="13" fill="#c6ccd5">desktop.nix</text>
-<text x="822" y="1399" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1399" font-size="13" fill="#c6ccd5">dev.nix</text>
-<text x="822" y="1421" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1421" font-size="13" fill="#c6ccd5">gaming.nix</text>
-<text x="822" y="1443" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1443" font-size="13" fill="#c6ccd5">k8s-HA.nix</text>
-<text x="822" y="1465" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1465" font-size="13" fill="#c6ccd5">k8s.nix</text>
-<text x="822" y="1487" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1487" font-size="13" fill="#c6ccd5">net.nix</text>
-<text x="822" y="1509" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1509" font-size="13" fill="#c6ccd5">options.nix</text>
-<text x="822" y="1531" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1531" font-size="13" fill="#c6ccd5">persist.nix</text>
-<rect x="1018" y="1519" rx="4" width="83" height="17" fill="#7b8494" opacity="0.92"/>
-<text x="1059" y="1531" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">preservation</text>
-<text x="822" y="1553" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1553" font-size="13" fill="#c6ccd5">sanoid.nix</text>
-<text x="822" y="1575" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1575" font-size="13" fill="#c6ccd5">scraping.nix</text>
-<text x="822" y="1597" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1597" font-size="13" fill="#c6ccd5">searx.nix</text>
-<text x="822" y="1619" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1619" font-size="13" fill="#c6ccd5">services.nix</text>
-<text x="822" y="1641" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1641" font-size="13" fill="#c6ccd5">shop.nix</text>
-<rect x="1040" y="1629" rx="4" width="61" height="17" fill="#ff6b5c" opacity="0.92"/>
-<text x="1070" y="1641" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">nix-shop</text>
-<text x="822" y="1663" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1663" font-size="13" fill="#c6ccd5">tls-system-store.nix</text>
-<text x="822" y="1685" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1685" font-size="13" fill="#c6ccd5">umbriel-system.nix</text>
-<rect x="1046" y="1673" rx="4" width="55" height="17" fill="#eef1f4" opacity="0.92"/>
-<text x="1073" y="1685" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">umbriel</text>
-<text x="822" y="1707" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1707" font-size="13" fill="#c6ccd5">users.nix</text>
-<text x="822" y="1729" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1729" font-size="13" fill="#c6ccd5">win11-vm.nix</text>
-<rect x="1131" y="1219" rx="10" width="313" height="156" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="1135" y="1227" rx="3" width="4" height="140" fill="#c6ccd5"/>
-<text x="1149" y="1240" font-size="14" fill="#e8ecf1" font-weight="700">system-level/media-server/</text>
-<text x="1149" y="1267" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="1163" y="1267" font-size="13" fill="#c6ccd5">bundle.nix</text>
-<rect x="1373" y="1255" rx="4" width="55" height="17" fill="#ff2a22" opacity="0.92"/>
-<text x="1400" y="1267" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">nixpkgs</text>
-<text x="1149" y="1289" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="1163" y="1289" font-size="13" fill="#c6ccd5">jellyfin.nix</text>
-<text x="1149" y="1311" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="1163" y="1311" font-size="13" fill="#c6ccd5">media-stack.nix</text>
-<text x="1149" y="1333" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="1163" y="1333" font-size="13" fill="#c6ccd5">navidrome.nix</text>
-<text x="1149" y="1355" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="1163" y="1355" font-size="13" fill="#c6ccd5">transmission.nix</text>
-<rect x="1131" y="1389" rx="10" width="313" height="156" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="1135" y="1397" rx="3" width="4" height="140" fill="#8e96a6"/>
-<text x="1149" y="1410" font-size="14" fill="#e8ecf1" font-weight="700">system-level/security/</text>
-<text x="1149" y="1437" font-size="9" fill="#8e96a6" opacity="0.9">●</text><text x="1163" y="1437" font-size="13" fill="#c6ccd5">adguard/adguard.nix</text>
-<text x="1149" y="1459" font-size="9" fill="#8e96a6" opacity="0.9">●</text><text x="1163" y="1459" font-size="13" fill="#c6ccd5">dnscrypt.nix</text>
-<text x="1149" y="1481" font-size="9" fill="#8e96a6" opacity="0.9">●</text><text x="1163" y="1481" font-size="13" fill="#c6ccd5">secrets.nix</text>
-<rect x="1378" y="1469" rx="4" width="50" height="17" fill="#e5424d" opacity="0.92"/>
-<text x="1403" y="1481" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">agenix</text>
-<text x="1149" y="1503" font-size="9" fill="#8e96a6" opacity="0.9">●</text><text x="1163" y="1503" font-size="13" fill="#c6ccd5">suricata.nix</text>
-<text x="1149" y="1525" font-size="9" fill="#8e96a6" opacity="0.9">●</text><text x="1163" y="1525" font-size="13" fill="#c6ccd5">yubikey.nix</text>
+<text x="74" y="1012" font-size="10" fill="#ff2a22" opacity="1">x86_64-linux</text>
+<text x="74" y="1038" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1038" font-size="13" fill="#c6ccd5">desktop.nix</text>
+<text x="74" y="1060" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1060" font-size="13" fill="#c6ccd5">hardware.nix</text>
+<text x="74" y="1082" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1082" font-size="13" fill="#c6ccd5">host.nix</text>
+<text x="74" y="1104" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1104" font-size="13" fill="#c6ccd5">input.nix</text>
+<text x="74" y="1126" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1126" font-size="13" fill="#c6ccd5">metadata.nix</text>
+<text x="74" y="1148" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1148" font-size="13" fill="#c6ccd5">net.nix</text>
+<text x="74" y="1170" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1170" font-size="13" fill="#c6ccd5">zfs.nix</text>
+<rect x="40" y="1244" rx="14" width="672" height="3668" fill="#0b0506" stroke="#7a1f26" stroke-width="2"/>
+<text x="60" y="1274" font-size="16" fill="#e8ecf1" font-weight="700">features</text>
+<text x="60" y="1291" font-size="10" fill="#aeb3bd">features  ·  130 files</text>
+<rect x="56" y="1300" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="1308" rx="3" width="4" height="74" fill="#ff2a22"/>
+<text x="74" y="1321" font-size="14" fill="#e8ecf1" font-weight="700">features/2s2h/</text>
+<text x="74" y="1348" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1348" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="1370" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1370" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="383" y="1300" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="1308" rx="3" width="4" height="52" fill="#c6ccd5"/>
+<text x="401" y="1321" font-size="14" fill="#e8ecf1" font-weight="700">features/adguard/</text>
+<text x="401" y="1348" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="415" y="1348" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="383" y="1382" rx="10" width="313" height="112" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="1390" rx="3" width="4" height="96" fill="#8e96a6"/>
+<text x="401" y="1403" font-size="14" fill="#e8ecf1" font-weight="700">features/am2r/</text>
+<text x="401" y="1430" font-size="9" fill="#8e96a6" opacity="0.9">●</text><text x="415" y="1430" font-size="13" fill="#c6ccd5">_game-dir.nix</text>
+<text x="401" y="1452" font-size="9" fill="#8e96a6" opacity="0.9">●</text><text x="415" y="1452" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="401" y="1474" font-size="9" fill="#8e96a6" opacity="0.9">●</text><text x="415" y="1474" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="1404" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="1412" rx="3" width="4" height="74" fill="#e5424d"/>
+<text x="74" y="1425" font-size="14" fill="#e8ecf1" font-weight="700">features/android/</text>
+<text x="74" y="1452" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="88" y="1452" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="1474" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="88" y="1474" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="1508" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="1516" rx="3" width="4" height="74" fill="#eef1f4"/>
+<text x="74" y="1529" font-size="14" fill="#e8ecf1" font-weight="700">features/audio/</text>
+<text x="74" y="1556" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="88" y="1556" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="1578" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="88" y="1578" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="383" y="1508" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="1516" rx="3" width="4" height="74" fill="#ff9d98"/>
+<text x="401" y="1529" font-size="14" fill="#e8ecf1" font-weight="700">features/autotrash/</text>
+<text x="401" y="1556" font-size="9" fill="#ff9d98" opacity="0.9">●</text><text x="415" y="1556" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="401" y="1578" font-size="9" fill="#ff9d98" opacity="0.9">●</text><text x="415" y="1578" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="1612" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="1620" rx="3" width="4" height="52" fill="#ff6b5c"/>
+<text x="74" y="1633" font-size="14" fill="#e8ecf1" font-weight="700">features/bash/</text>
+<text x="74" y="1660" font-size="9" fill="#ff6b5c" opacity="0.9">●</text><text x="88" y="1660" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<rect x="383" y="1612" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="1620" rx="3" width="4" height="52" fill="#a9b4c9"/>
+<text x="401" y="1633" font-size="14" fill="#e8ecf1" font-weight="700">features/boot/</text>
+<text x="401" y="1660" font-size="9" fill="#a9b4c9" opacity="0.9">●</text><text x="415" y="1660" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="619" y="1648" rx="4" width="61" height="17" fill="#c6ccd5" opacity="0.92"/>
+<text x="649" y="1660" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">bootvine</text>
+<rect x="56" y="1694" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="1702" rx="3" width="4" height="74" fill="#7b8494"/>
+<text x="74" y="1715" font-size="14" fill="#e8ecf1" font-weight="700">features/clipboard-bridge/</text>
+<text x="74" y="1742" font-size="9" fill="#7b8494" opacity="0.9">●</text><text x="88" y="1742" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="1764" font-size="9" fill="#7b8494" opacity="0.9">●</text><text x="88" y="1764" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="383" y="1694" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="1702" rx="3" width="4" height="74" fill="#ff2a22"/>
+<text x="401" y="1715" font-size="14" fill="#e8ecf1" font-weight="700">features/clips/</text>
+<text x="401" y="1742" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="415" y="1742" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="401" y="1764" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="415" y="1764" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="1798" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="1806" rx="3" width="4" height="74" fill="#c6ccd5"/>
+<text x="74" y="1819" font-size="14" fill="#e8ecf1" font-weight="700">features/core/</text>
+<text x="74" y="1846" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="88" y="1846" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="1868" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="88" y="1868" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="315" y="1856" rx="4" width="38" height="17" fill="#8e96a6" opacity="0.92"/>
+<text x="334" y="1868" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">tack</text>
+<rect x="194" y="1856" rx="4" width="117" height="17" fill="#a9b4c9" opacity="0.92"/>
+<text x="252" y="1868" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">nix-index-database</text>
+<rect x="383" y="1798" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="1806" rx="3" width="4" height="74" fill="#8e96a6"/>
+<text x="401" y="1819" font-size="14" fill="#e8ecf1" font-weight="700">features/d2launcher/</text>
+<text x="401" y="1846" font-size="9" fill="#8e96a6" opacity="0.9">●</text><text x="415" y="1846" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="401" y="1868" font-size="9" fill="#8e96a6" opacity="0.9">●</text><text x="415" y="1868" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="1902" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="1910" rx="3" width="4" height="74" fill="#e5424d"/>
+<text x="74" y="1923" font-size="14" fill="#e8ecf1" font-weight="700">features/dcss/</text>
+<text x="74" y="1950" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="88" y="1950" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="1972" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="88" y="1972" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="383" y="1902" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="1910" rx="3" width="4" height="74" fill="#eef1f4"/>
+<text x="401" y="1923" font-size="14" fill="#e8ecf1" font-weight="700">features/desktop/</text>
+<text x="401" y="1950" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="415" y="1950" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="401" y="1972" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="415" y="1972" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="2006" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="2014" rx="3" width="4" height="74" fill="#ff9d98"/>
+<text x="74" y="2027" font-size="14" fill="#e8ecf1" font-weight="700">features/dev/</text>
+<text x="74" y="2054" font-size="9" fill="#ff9d98" opacity="0.9">●</text><text x="88" y="2054" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="2076" font-size="9" fill="#ff9d98" opacity="0.9">●</text><text x="88" y="2076" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="383" y="2006" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="2014" rx="3" width="4" height="74" fill="#ff6b5c"/>
+<text x="401" y="2027" font-size="14" fill="#e8ecf1" font-weight="700">features/dino-recomp/</text>
+<text x="401" y="2054" font-size="9" fill="#ff6b5c" opacity="0.9">●</text><text x="415" y="2054" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="401" y="2076" font-size="9" fill="#ff6b5c" opacity="0.9">●</text><text x="415" y="2076" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="2110" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="2118" rx="3" width="4" height="52" fill="#a9b4c9"/>
+<text x="74" y="2131" font-size="14" fill="#e8ecf1" font-weight="700">features/dnscrypt/</text>
+<text x="74" y="2158" font-size="9" fill="#a9b4c9" opacity="0.9">●</text><text x="88" y="2158" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="383" y="2110" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="2118" rx="3" width="4" height="74" fill="#7b8494"/>
+<text x="401" y="2131" font-size="14" fill="#e8ecf1" font-weight="700">features/dusklight/</text>
+<text x="401" y="2158" font-size="9" fill="#7b8494" opacity="0.9">●</text><text x="415" y="2158" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<rect x="614" y="2146" rx="4" width="66" height="17" fill="#8e96a6" opacity="0.92"/>
+<text x="647" y="2158" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">dusklight</text>
+<text x="401" y="2180" font-size="9" fill="#7b8494" opacity="0.9">●</text><text x="415" y="2180" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="2192" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="2200" rx="3" width="4" height="74" fill="#ff2a22"/>
+<text x="74" y="2213" font-size="14" fill="#e8ecf1" font-weight="700">features/es-de/</text>
+<text x="74" y="2240" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="2240" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="2262" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="2262" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="383" y="2214" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="2222" rx="3" width="4" height="74" fill="#c6ccd5"/>
+<text x="401" y="2235" font-size="14" fill="#e8ecf1" font-weight="700">features/eve-opsec/</text>
+<text x="401" y="2262" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="415" y="2262" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="401" y="2284" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="415" y="2284" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="2296" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="2304" rx="3" width="4" height="74" fill="#8e96a6"/>
+<text x="74" y="2317" font-size="14" fill="#e8ecf1" font-weight="700">features/eve/</text>
+<text x="74" y="2344" font-size="9" fill="#8e96a6" opacity="0.9">●</text><text x="88" y="2344" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="2366" font-size="9" fill="#8e96a6" opacity="0.9">●</text><text x="88" y="2366" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="383" y="2318" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="2326" rx="3" width="4" height="52" fill="#e5424d"/>
+<text x="401" y="2339" font-size="14" fill="#e8ecf1" font-weight="700">features/fastfetch/</text>
+<text x="401" y="2366" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="415" y="2366" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<rect x="56" y="2400" rx="10" width="313" height="112" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="2408" rx="3" width="4" height="96" fill="#eef1f4"/>
+<text x="74" y="2421" font-size="14" fill="#e8ecf1" font-weight="700">features/firebot/</text>
+<text x="74" y="2448" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="88" y="2448" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="2470" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="88" y="2470" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<text x="74" y="2492" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="88" y="2492" font-size="13" fill="#c6ccd5">package.nix</text>
+<rect x="383" y="2400" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="2408" rx="3" width="4" height="74" fill="#ff9d98"/>
+<text x="401" y="2421" font-size="14" fill="#e8ecf1" font-weight="700">features/gajim/</text>
+<text x="401" y="2448" font-size="9" fill="#ff9d98" opacity="0.9">●</text><text x="415" y="2448" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="401" y="2470" font-size="9" fill="#ff9d98" opacity="0.9">●</text><text x="415" y="2470" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="383" y="2504" rx="10" width="313" height="112" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="2512" rx="3" width="4" height="96" fill="#ff6b5c"/>
+<text x="401" y="2525" font-size="14" fill="#e8ecf1" font-weight="700">features/gaming/</text>
+<text x="401" y="2552" font-size="9" fill="#ff6b5c" opacity="0.9">●</text><text x="415" y="2552" font-size="13" fill="#c6ccd5">_dmemcg-booster.nix</text>
+<text x="401" y="2574" font-size="9" fill="#ff6b5c" opacity="0.9">●</text><text x="415" y="2574" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="401" y="2596" font-size="9" fill="#ff6b5c" opacity="0.9">●</text><text x="415" y="2596" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="2526" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="2534" rx="3" width="4" height="74" fill="#a9b4c9"/>
+<text x="74" y="2547" font-size="14" fill="#e8ecf1" font-weight="700">features/godot/</text>
+<text x="74" y="2574" font-size="9" fill="#a9b4c9" opacity="0.9">●</text><text x="88" y="2574" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="2596" font-size="9" fill="#a9b4c9" opacity="0.9">●</text><text x="88" y="2596" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="2630" rx="10" width="313" height="112" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="2638" rx="3" width="4" height="96" fill="#7b8494"/>
+<text x="74" y="2651" font-size="14" fill="#e8ecf1" font-weight="700">features/helium/</text>
+<text x="74" y="2678" font-size="9" fill="#7b8494" opacity="0.9">●</text><text x="88" y="2678" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="2700" font-size="9" fill="#7b8494" opacity="0.9">●</text><text x="88" y="2700" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<text x="74" y="2722" font-size="9" fill="#7b8494" opacity="0.9">●</text><text x="88" y="2722" font-size="13" fill="#c6ccd5">package.nix</text>
+<rect x="383" y="2630" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="2638" rx="3" width="4" height="74" fill="#ff2a22"/>
+<text x="401" y="2651" font-size="14" fill="#e8ecf1" font-weight="700">features/heroic/</text>
+<text x="401" y="2678" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="415" y="2678" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="401" y="2700" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="415" y="2700" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="383" y="2734" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="2742" rx="3" width="4" height="74" fill="#c6ccd5"/>
+<text x="401" y="2755" font-size="14" fill="#e8ecf1" font-weight="700">features/hjem/</text>
+<text x="401" y="2782" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="415" y="2782" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="401" y="2804" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="415" y="2804" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="642" y="2792" rx="4" width="38" height="17" fill="#eef1f4" opacity="0.92"/>
+<text x="661" y="2804" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">hjem</text>
+<rect x="56" y="2756" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="2764" rx="3" width="4" height="52" fill="#8e96a6"/>
+<text x="74" y="2777" font-size="14" fill="#e8ecf1" font-weight="700">features/jellyfin/</text>
+<text x="74" y="2804" font-size="9" fill="#8e96a6" opacity="0.9">●</text><text x="88" y="2804" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="2838" rx="10" width="313" height="112" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="2846" rx="3" width="4" height="96" fill="#e5424d"/>
+<text x="74" y="2859" font-size="14" fill="#e8ecf1" font-weight="700">features/k8s/</text>
+<text x="74" y="2886" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="88" y="2886" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="2908" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="88" y="2908" font-size="13" fill="#c6ccd5">nixos-ha.nix</text>
+<text x="74" y="2930" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="88" y="2930" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="383" y="2838" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="2846" rx="3" width="4" height="74" fill="#eef1f4"/>
+<text x="401" y="2859" font-size="14" fill="#e8ecf1" font-weight="700">features/kitty/</text>
+<text x="401" y="2886" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="415" y="2886" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="401" y="2908" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="415" y="2908" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="383" y="2942" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="2950" rx="3" width="4" height="74" fill="#ff9d98"/>
+<text x="401" y="2963" font-size="14" fill="#e8ecf1" font-weight="700">features/mangohud/</text>
+<text x="401" y="2990" font-size="9" fill="#ff9d98" opacity="0.9">●</text><text x="415" y="2990" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="401" y="3012" font-size="9" fill="#ff9d98" opacity="0.9">●</text><text x="415" y="3012" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="2964" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="2972" rx="3" width="4" height="52" fill="#ff6b5c"/>
+<text x="74" y="2985" font-size="14" fill="#e8ecf1" font-weight="700">features/media-stack/</text>
+<text x="74" y="3012" font-size="9" fill="#ff6b5c" opacity="0.9">●</text><text x="88" y="3012" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="3046" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="3054" rx="3" width="4" height="74" fill="#a9b4c9"/>
+<text x="74" y="3067" font-size="14" fill="#e8ecf1" font-weight="700">features/mpd/</text>
+<text x="74" y="3094" font-size="9" fill="#a9b4c9" opacity="0.9">●</text><text x="88" y="3094" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="3116" font-size="9" fill="#a9b4c9" opacity="0.9">●</text><text x="88" y="3116" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="383" y="3046" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="3054" rx="3" width="4" height="74" fill="#7b8494"/>
+<text x="401" y="3067" font-size="14" fill="#e8ecf1" font-weight="700">features/mpv/</text>
+<text x="401" y="3094" font-size="9" fill="#7b8494" opacity="0.9">●</text><text x="415" y="3094" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="401" y="3116" font-size="9" fill="#7b8494" opacity="0.9">●</text><text x="415" y="3116" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="3150" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="3158" rx="3" width="4" height="52" fill="#ff2a22"/>
+<text x="74" y="3171" font-size="14" fill="#e8ecf1" font-weight="700">features/navidrome/</text>
+<text x="74" y="3198" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="3198" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="383" y="3150" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="3158" rx="3" width="4" height="52" fill="#c6ccd5"/>
+<text x="401" y="3171" font-size="14" fill="#e8ecf1" font-weight="700">features/net/</text>
+<text x="401" y="3198" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="415" y="3198" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="3232" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="3240" rx="3" width="4" height="74" fill="#8e96a6"/>
+<text x="74" y="3253" font-size="14" fill="#e8ecf1" font-weight="700">features/noctalia/</text>
+<text x="74" y="3280" font-size="9" fill="#8e96a6" opacity="0.9">●</text><text x="88" y="3280" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<rect x="292" y="3268" rx="4" width="61" height="17" fill="#7b8494" opacity="0.92"/>
+<text x="322" y="3280" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">noctalia</text>
+<text x="74" y="3302" font-size="9" fill="#8e96a6" opacity="0.9">●</text><text x="88" y="3302" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="292" y="3290" rx="4" width="61" height="17" fill="#7b8494" opacity="0.92"/>
+<text x="322" y="3302" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">noctalia</text>
+<rect x="383" y="3232" rx="10" width="313" height="112" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="3240" rx="3" width="4" height="96" fill="#e5424d"/>
+<text x="401" y="3253" font-size="14" fill="#e8ecf1" font-weight="700">features/nushell/</text>
+<text x="401" y="3280" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="415" y="3280" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="401" y="3302" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="415" y="3302" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<text x="401" y="3324" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="415" y="3324" font-size="13" fill="#c6ccd5">package.nix</text>
+<rect x="56" y="3336" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="3344" rx="3" width="4" height="74" fill="#eef1f4"/>
+<text x="74" y="3357" font-size="14" fill="#e8ecf1" font-weight="700">features/obs/</text>
+<text x="74" y="3384" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="88" y="3384" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="3406" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="88" y="3406" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="383" y="3358" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="3366" rx="3" width="4" height="52" fill="#ff9d98"/>
+<text x="401" y="3379" font-size="14" fill="#e8ecf1" font-weight="700">features/openssh/</text>
+<text x="401" y="3406" font-size="9" fill="#ff9d98" opacity="0.9">●</text><text x="415" y="3406" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="3440" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="3448" rx="3" width="4" height="52" fill="#ff6b5c"/>
+<text x="74" y="3461" font-size="14" fill="#e8ecf1" font-weight="700">features/options/</text>
+<text x="74" y="3488" font-size="9" fill="#ff6b5c" opacity="0.9">●</text><text x="88" y="3488" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="383" y="3440" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="3448" rx="3" width="4" height="74" fill="#a9b4c9"/>
+<text x="401" y="3461" font-size="14" fill="#e8ecf1" font-weight="700">features/peepers/</text>
+<text x="401" y="3488" font-size="9" fill="#a9b4c9" opacity="0.9">●</text><text x="415" y="3488" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<rect x="625" y="3476" rx="4" width="55" height="17" fill="#ff2a22" opacity="0.92"/>
+<text x="652" y="3488" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">peepers</text>
+<text x="401" y="3510" font-size="9" fill="#a9b4c9" opacity="0.9">●</text><text x="415" y="3510" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="3522" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="3530" rx="3" width="4" height="74" fill="#7b8494"/>
+<text x="74" y="3543" font-size="14" fill="#e8ecf1" font-weight="700">features/persist/</text>
+<text x="74" y="3570" font-size="9" fill="#7b8494" opacity="0.9">●</text><text x="88" y="3570" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="3592" font-size="9" fill="#7b8494" opacity="0.9">●</text><text x="88" y="3592" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="270" y="3580" rx="4" width="83" height="17" fill="#e5424d" opacity="0.92"/>
+<text x="311" y="3592" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">preservation</text>
+<rect x="383" y="3544" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="3552" rx="3" width="4" height="74" fill="#ff2a22"/>
+<text x="401" y="3565" font-size="14" fill="#e8ecf1" font-weight="700">features/rmpc/</text>
+<text x="401" y="3592" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="415" y="3592" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="401" y="3614" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="415" y="3614" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="3626" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="3634" rx="3" width="4" height="74" fill="#c6ccd5"/>
+<text x="74" y="3647" font-size="14" fill="#e8ecf1" font-weight="700">features/rummage/</text>
+<text x="74" y="3674" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="88" y="3674" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="3696" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="88" y="3696" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="298" y="3684" rx="4" width="55" height="17" fill="#c6ccd5" opacity="0.92"/>
+<text x="325" y="3696" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">rummage</text>
+<rect x="383" y="3648" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="3656" rx="3" width="4" height="52" fill="#8e96a6"/>
+<text x="401" y="3669" font-size="14" fill="#e8ecf1" font-weight="700">features/sanoid/</text>
+<text x="401" y="3696" font-size="9" fill="#8e96a6" opacity="0.9">●</text><text x="415" y="3696" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="3730" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="3738" rx="3" width="4" height="74" fill="#e5424d"/>
+<text x="74" y="3751" font-size="14" fill="#e8ecf1" font-weight="700">features/scraping/</text>
+<text x="74" y="3778" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="88" y="3778" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="3800" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="88" y="3800" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="383" y="3730" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="3738" rx="3" width="4" height="52" fill="#eef1f4"/>
+<text x="401" y="3751" font-size="14" fill="#e8ecf1" font-weight="700">features/searx/</text>
+<text x="401" y="3778" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="415" y="3778" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="383" y="3812" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="3820" rx="3" width="4" height="74" fill="#ff9d98"/>
+<text x="401" y="3833" font-size="14" fill="#e8ecf1" font-weight="700">features/secrets/</text>
+<text x="401" y="3860" font-size="9" fill="#ff9d98" opacity="0.9">●</text><text x="415" y="3860" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<rect x="630" y="3848" rx="4" width="50" height="17" fill="#e5424d" opacity="0.92"/>
+<text x="655" y="3860" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">agenix</text>
+<text x="401" y="3882" font-size="9" fill="#ff9d98" opacity="0.9">●</text><text x="415" y="3882" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="630" y="3870" rx="4" width="50" height="17" fill="#e5424d" opacity="0.92"/>
+<text x="655" y="3882" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">agenix</text>
+<rect x="56" y="3834" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="3842" rx="3" width="4" height="74" fill="#ff6b5c"/>
+<text x="74" y="3855" font-size="14" fill="#e8ecf1" font-weight="700">features/servers/</text>
+<text x="74" y="3882" font-size="9" fill="#ff6b5c" opacity="0.9">●</text><text x="88" y="3882" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="3904" font-size="9" fill="#ff6b5c" opacity="0.9">●</text><text x="88" y="3904" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="383" y="3916" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="3924" rx="3" width="4" height="52" fill="#a9b4c9"/>
+<text x="401" y="3937" font-size="14" fill="#e8ecf1" font-weight="700">features/shop/</text>
+<text x="401" y="3964" font-size="9" fill="#a9b4c9" opacity="0.9">●</text><text x="415" y="3964" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="619" y="3952" rx="4" width="61" height="17" fill="#ff6b5c" opacity="0.92"/>
+<text x="649" y="3964" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">nix-shop</text>
+<rect x="56" y="3938" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="3946" rx="3" width="4" height="52" fill="#7b8494"/>
+<text x="74" y="3959" font-size="14" fill="#e8ecf1" font-weight="700">features/steam/</text>
+<text x="74" y="3986" font-size="9" fill="#7b8494" opacity="0.9">●</text><text x="88" y="3986" font-size="13" fill="#c6ccd5">package.nix</text>
+<rect x="281" y="3974" rx="4" width="72" height="17" fill="#ff9d98" opacity="0.92"/>
+<text x="317" y="3986" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">millennium</text>
+<rect x="383" y="3998" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="4006" rx="3" width="4" height="52" fill="#ff2a22"/>
+<text x="401" y="4019" font-size="14" fill="#e8ecf1" font-weight="700">features/suricata/</text>
+<text x="401" y="4046" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="415" y="4046" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="4020" rx="10" width="313" height="112" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="4028" rx="3" width="4" height="96" fill="#c6ccd5"/>
+<text x="74" y="4041" font-size="14" fill="#e8ecf1" font-weight="700">features/thunk/</text>
+<text x="74" y="4068" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="88" y="4068" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="4090" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="88" y="4090" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<text x="74" y="4112" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="88" y="4112" font-size="13" fill="#c6ccd5">package.nix</text>
+<rect x="383" y="4080" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="4088" rx="3" width="4" height="52" fill="#8e96a6"/>
+<text x="401" y="4101" font-size="14" fill="#e8ecf1" font-weight="700">features/tls-system-store/</text>
+<text x="401" y="4128" font-size="9" fill="#8e96a6" opacity="0.9">●</text><text x="415" y="4128" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="4146" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="4154" rx="3" width="4" height="74" fill="#e5424d"/>
+<text x="74" y="4167" font-size="14" fill="#e8ecf1" font-weight="700">features/transmission/</text>
+<text x="74" y="4194" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="88" y="4194" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="4216" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="88" y="4216" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="383" y="4162" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="4170" rx="3" width="4" height="52" fill="#eef1f4"/>
+<text x="401" y="4183" font-size="14" fill="#e8ecf1" font-weight="700">features/tui-tools/</text>
+<text x="401" y="4210" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="415" y="4210" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<rect x="383" y="4244" rx="10" width="313" height="134" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="4252" rx="3" width="4" height="118" fill="#ff9d98"/>
+<text x="401" y="4265" font-size="14" fill="#e8ecf1" font-weight="700">features/umbriel/</text>
+<text x="401" y="4292" font-size="9" fill="#ff9d98" opacity="0.9">●</text><text x="415" y="4292" font-size="13" fill="#c6ccd5">hjem-scratchpad-guard.nix</text>
+<text x="401" y="4314" font-size="9" fill="#ff9d98" opacity="0.9">●</text><text x="415" y="4314" font-size="13" fill="#c6ccd5">hjem-session.nix</text>
+<text x="401" y="4336" font-size="9" fill="#ff9d98" opacity="0.9">●</text><text x="415" y="4336" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="401" y="4358" font-size="9" fill="#ff9d98" opacity="0.9">●</text><text x="415" y="4358" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="625" y="4346" rx="4" width="55" height="17" fill="#eef1f4" opacity="0.92"/>
+<text x="652" y="4358" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">umbriel</text>
+<rect x="56" y="4250" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="4258" rx="3" width="4" height="52" fill="#ff6b5c"/>
+<text x="74" y="4271" font-size="14" fill="#e8ecf1" font-weight="700">features/users/</text>
+<text x="74" y="4298" font-size="9" fill="#ff6b5c" opacity="0.9">●</text><text x="88" y="4298" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="4332" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="4340" rx="3" width="4" height="52" fill="#a9b4c9"/>
+<text x="74" y="4353" font-size="14" fill="#e8ecf1" font-weight="700">features/vcs/</text>
+<text x="74" y="4380" font-size="9" fill="#a9b4c9" opacity="0.9">●</text><text x="88" y="4380" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<rect x="383" y="4392" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="4400" rx="3" width="4" height="74" fill="#7b8494"/>
+<text x="401" y="4413" font-size="14" fill="#e8ecf1" font-weight="700">features/vesktop/</text>
+<text x="401" y="4440" font-size="9" fill="#7b8494" opacity="0.9">●</text><text x="415" y="4440" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="401" y="4462" font-size="9" fill="#7b8494" opacity="0.9">●</text><text x="415" y="4462" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="4414" rx="10" width="313" height="68" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="4422" rx="3" width="4" height="52" fill="#ff2a22"/>
+<text x="74" y="4435" font-size="14" fill="#e8ecf1" font-weight="700">features/win11-vm/</text>
+<text x="74" y="4462" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="4462" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="4496" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="4504" rx="3" width="4" height="74" fill="#c6ccd5"/>
+<text x="74" y="4517" font-size="14" fill="#e8ecf1" font-weight="700">features/wlrwk-umb/</text>
+<text x="74" y="4544" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="88" y="4544" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="4566" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="88" y="4566" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="383" y="4496" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="4504" rx="3" width="4" height="74" fill="#8e96a6"/>
+<text x="401" y="4517" font-size="14" fill="#e8ecf1" font-weight="700">features/writing-tools/</text>
+<text x="401" y="4544" font-size="9" fill="#8e96a6" opacity="0.9">●</text><text x="415" y="4544" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="401" y="4566" font-size="9" fill="#8e96a6" opacity="0.9">●</text><text x="415" y="4566" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="4600" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="4608" rx="3" width="4" height="74" fill="#e5424d"/>
+<text x="74" y="4621" font-size="14" fill="#e8ecf1" font-weight="700">features/xdg/</text>
+<text x="74" y="4648" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="88" y="4648" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="4670" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="88" y="4670" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="383" y="4600" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="4608" rx="3" width="4" height="74" fill="#eef1f4"/>
+<text x="401" y="4621" font-size="14" fill="#e8ecf1" font-weight="700">features/yubikey/</text>
+<text x="401" y="4648" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="415" y="4648" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="401" y="4670" font-size="9" fill="#eef1f4" opacity="0.9">●</text><text x="415" y="4670" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="4704" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="4712" rx="3" width="4" height="74" fill="#ff9d98"/>
+<text x="74" y="4725" font-size="14" fill="#e8ecf1" font-weight="700">features/zed/</text>
+<text x="74" y="4752" font-size="9" fill="#ff9d98" opacity="0.9">●</text><text x="88" y="4752" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="4774" font-size="9" fill="#ff9d98" opacity="0.9">●</text><text x="88" y="4774" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="383" y="4704" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="387" y="4712" rx="3" width="4" height="74" fill="#ff6b5c"/>
+<text x="401" y="4725" font-size="14" fill="#e8ecf1" font-weight="700">features/zelda3/</text>
+<text x="401" y="4752" font-size="9" fill="#ff6b5c" opacity="0.9">●</text><text x="415" y="4752" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="401" y="4774" font-size="9" fill="#ff6b5c" opacity="0.9">●</text><text x="415" y="4774" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="56" y="4808" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="60" y="4816" rx="3" width="4" height="74" fill="#a9b4c9"/>
+<text x="74" y="4829" font-size="14" fill="#e8ecf1" font-weight="700">features/zennotes/</text>
+<text x="74" y="4856" font-size="9" fill="#a9b4c9" opacity="0.9">●</text><text x="88" y="4856" font-size="13" fill="#c6ccd5">hjem.nix</text>
+<text x="74" y="4878" font-size="9" fill="#a9b4c9" opacity="0.9">●</text><text x="88" y="4878" font-size="13" fill="#c6ccd5">nixos.nix</text>
+<rect x="788" y="919" rx="14" width="672" height="226" fill="#0b0506" stroke="#7a1f26" stroke-width="2"/>
+<text x="808" y="949" font-size="16" fill="#e8ecf1" font-weight="700">packages</text>
+<text x="808" y="966" font-size="10" fill="#aeb3bd">features/*/package.nix  ·  5 pkgs</text>
+<rect x="804" y="975" rx="10" width="640" height="156" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="808" y="983" rx="3" width="4" height="140" fill="#ff2a22"/>
+<text x="822" y="996" font-size="14" fill="#e8ecf1" font-weight="700">packages/</text>
+<text x="822" y="1023" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1023" font-size="13" fill="#c6ccd5">firebot</text>
+<text x="822" y="1045" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1045" font-size="13" fill="#c6ccd5">helium</text>
+<text x="822" y="1067" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1067" font-size="13" fill="#c6ccd5">nushell</text>
+<text x="822" y="1089" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1089" font-size="13" fill="#c6ccd5">steam</text>
+<text x="822" y="1111" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1111" font-size="13" fill="#c6ccd5">thunk</text>
+<rect x="788" y="1185" rx="14" width="672" height="226" fill="#0b0506" stroke="#7a1f26" stroke-width="2"/>
+<text x="808" y="1215" font-size="16" fill="#e8ecf1" font-weight="700">presets and users</text>
+<text x="808" y="1232" font-size="10" fill="#aeb3bd">.  ·  7 files</text>
+<rect x="804" y="1241" rx="10" width="313" height="156" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="808" y="1249" rx="3" width="4" height="140" fill="#ff2a22"/>
+<text x="822" y="1262" font-size="14" fill="#e8ecf1" font-weight="700">presets and users/presets/</text>
+<text x="822" y="1289" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1289" font-size="13" fill="#c6ccd5">desktop/nixos.nix</text>
+<text x="822" y="1311" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1311" font-size="13" fill="#c6ccd5">dev/nixos.nix</text>
+<text x="822" y="1333" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1333" font-size="13" fill="#c6ccd5">gaming/nixos.nix</text>
+<text x="822" y="1355" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1355" font-size="13" fill="#c6ccd5">lab/nixos.nix</text>
+<text x="822" y="1377" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1377" font-size="13" fill="#c6ccd5">server/nixos.nix</text>
+<rect x="1131" y="1241" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="1135" y="1249" rx="3" width="4" height="74" fill="#c6ccd5"/>
+<text x="1149" y="1262" font-size="14" fill="#e8ecf1" font-weight="700">presets and users/users/</text>
+<text x="1149" y="1289" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="1163" y="1289" font-size="13" fill="#c6ccd5">weegs/hjem.nix</text>
+<text x="1149" y="1311" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="1163" y="1311" font-size="13" fill="#c6ccd5">weegs/nixos.nix</text>
 <circle cx="750" cy="548" r="3.5" fill="#ff2a22" opacity="0.85"/>
 <circle cx="750" cy="596" r="3.5" fill="#ff2a22" opacity="0.85"/>
 <circle cx="750" cy="650" r="3.5" fill="#ff2a22" opacity="0.85"/>
@@ -378,38 +617,38 @@ text { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, mo
 <circle cx="758" cy="750" r="3.5" fill="#e5424d" opacity="0.85"/>
 <circle cx="774" cy="750" r="3.5" fill="#e5424d" opacity="0.85"/>
 <circle cx="376" cy="919" r="3.5" fill="#e5424d" opacity="0.85"/>
-<circle cx="376" cy="1259" r="3.5" fill="#e5424d" opacity="0.85"/>
+<circle cx="376" cy="1244" r="3.5" fill="#e5424d" opacity="0.85"/>
 <circle cx="1124" cy="919" r="3.5" fill="#e5424d" opacity="0.85"/>
-<circle cx="1124" cy="1163" r="3.5" fill="#e5424d" opacity="0.85"/>
-<text x="750" y="2191" font-size="17" fill="#e8ecf1" font-weight="700" letter-spacing="2" text-anchor="middle">COLOR KEY</text>
-<text x="750" y="2215" font-size="13" fill="#aeb3bd" text-anchor="middle">a tag on a file wears the color of the pin it pulls in  ·  untagged files ride on plain nixpkgs</text>
-<rect x="199" y="2232" rx="3" width="17" height="17" fill="#ff2a22"/>
-<text x="225" y="2245" font-size="15" fill="#e8ecf1">nixpkgs</text>
-<rect x="429" y="2232" rx="3" width="17" height="17" fill="#e5424d"/>
-<text x="455" y="2245" font-size="15" fill="#e8ecf1">agenix</text>
-<rect x="659" y="2232" rx="3" width="17" height="17" fill="#c6ccd5"/>
-<text x="685" y="2245" font-size="15" fill="#e8ecf1">bootvine</text>
-<rect x="889" y="2232" rx="3" width="17" height="17" fill="#8e96a6"/>
-<text x="915" y="2245" font-size="15" fill="#e8ecf1">dusklight</text>
-<rect x="1119" y="2232" rx="3" width="17" height="17" fill="#eef1f4"/>
-<text x="1145" y="2245" font-size="15" fill="#e8ecf1">hjem</text>
-<rect x="199" y="2266" rx="3" width="17" height="17" fill="#ff9d98"/>
-<text x="225" y="2279" font-size="15" fill="#e8ecf1">millennium</text>
-<rect x="429" y="2266" rx="3" width="17" height="17" fill="#a9b4c9"/>
-<text x="455" y="2279" font-size="15" fill="#e8ecf1">nix-index-database</text>
-<rect x="659" y="2266" rx="3" width="17" height="17" fill="#ff6b5c"/>
-<text x="685" y="2279" font-size="15" fill="#e8ecf1">nix-shop</text>
-<rect x="889" y="2266" rx="3" width="17" height="17" fill="#7b8494"/>
-<text x="915" y="2279" font-size="15" fill="#e8ecf1">preservation</text>
-<rect x="1119" y="2266" rx="3" width="17" height="17" fill="#ff2a22"/>
-<text x="1145" y="2279" font-size="15" fill="#e8ecf1">noctalia</text>
-<rect x="199" y="2300" rx="3" width="17" height="17" fill="#e5424d"/>
-<text x="225" y="2313" font-size="15" fill="#e8ecf1">peepers</text>
-<rect x="429" y="2300" rx="3" width="17" height="17" fill="#c6ccd5"/>
-<text x="455" y="2313" font-size="15" fill="#e8ecf1">rummage</text>
-<rect x="659" y="2300" rx="3" width="17" height="17" fill="#8e96a6"/>
-<text x="685" y="2313" font-size="15" fill="#e8ecf1">tack</text>
-<rect x="889" y="2300" rx="3" width="17" height="17" fill="#eef1f4"/>
-<text x="915" y="2313" font-size="15" fill="#e8ecf1">umbriel</text>
-<text x="750" y="2357" font-size="13" fill="#aeb3bd" opacity="0.7" text-anchor="middle">80 files  ·  14 tack pins</text>
+<circle cx="1124" cy="1185" r="3.5" fill="#e5424d" opacity="0.85"/>
+<text x="750" y="4972" font-size="17" fill="#e8ecf1" font-weight="700" letter-spacing="2" text-anchor="middle">COLOR KEY</text>
+<text x="750" y="4996" font-size="13" fill="#aeb3bd" text-anchor="middle">a tag on a file wears the color of the pin it pulls in  ·  untagged files ride on plain nixpkgs</text>
+<rect x="199" y="5013" rx="3" width="17" height="17" fill="#ff2a22"/>
+<text x="225" y="5026" font-size="15" fill="#e8ecf1">nixpkgs</text>
+<rect x="429" y="5013" rx="3" width="17" height="17" fill="#e5424d"/>
+<text x="455" y="5026" font-size="15" fill="#e8ecf1">agenix</text>
+<rect x="659" y="5013" rx="3" width="17" height="17" fill="#c6ccd5"/>
+<text x="685" y="5026" font-size="15" fill="#e8ecf1">bootvine</text>
+<rect x="889" y="5013" rx="3" width="17" height="17" fill="#8e96a6"/>
+<text x="915" y="5026" font-size="15" fill="#e8ecf1">dusklight</text>
+<rect x="1119" y="5013" rx="3" width="17" height="17" fill="#eef1f4"/>
+<text x="1145" y="5026" font-size="15" fill="#e8ecf1">hjem</text>
+<rect x="199" y="5047" rx="3" width="17" height="17" fill="#ff9d98"/>
+<text x="225" y="5060" font-size="15" fill="#e8ecf1">millennium</text>
+<rect x="429" y="5047" rx="3" width="17" height="17" fill="#a9b4c9"/>
+<text x="455" y="5060" font-size="15" fill="#e8ecf1">nix-index-database</text>
+<rect x="659" y="5047" rx="3" width="17" height="17" fill="#ff6b5c"/>
+<text x="685" y="5060" font-size="15" fill="#e8ecf1">nix-shop</text>
+<rect x="889" y="5047" rx="3" width="17" height="17" fill="#7b8494"/>
+<text x="915" y="5060" font-size="15" fill="#e8ecf1">noctalia</text>
+<rect x="1119" y="5047" rx="3" width="17" height="17" fill="#ff2a22"/>
+<text x="1145" y="5060" font-size="15" fill="#e8ecf1">peepers</text>
+<rect x="199" y="5081" rx="3" width="17" height="17" fill="#e5424d"/>
+<text x="225" y="5094" font-size="15" fill="#e8ecf1">preservation</text>
+<rect x="429" y="5081" rx="3" width="17" height="17" fill="#c6ccd5"/>
+<text x="455" y="5094" font-size="15" fill="#e8ecf1">rummage</text>
+<rect x="659" y="5081" rx="3" width="17" height="17" fill="#8e96a6"/>
+<text x="685" y="5094" font-size="15" fill="#e8ecf1">tack</text>
+<rect x="889" y="5081" rx="3" width="17" height="17" fill="#eef1f4"/>
+<text x="915" y="5094" font-size="15" fill="#e8ecf1">umbriel</text>
+<text x="750" y="5138" font-size="13" fill="#aeb3bd" opacity="0.7" text-anchor="middle">144 files  ·  14 tack pins</text>
 </svg>

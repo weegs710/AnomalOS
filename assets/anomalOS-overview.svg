@@ -84,39 +84,35 @@ text { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, mo
 <text x="88" y="538" font-size="13" fill="#7b8494" font-weight="700" letter-spacing="1">PACKAGES</text>
 <line x1="84" y1="548" x2="396" y2="548" stroke="#7a1f26" stroke-width="1"/>
 <text x="90" y="567" font-size="12" fill="#aeb3bd">System</text>
-<text x="220" y="567" font-size="12" fill="#e8ecf1">210</text>
+<text x="220" y="567" font-size="12" fill="#e8ecf1">211</text>
 <text x="90" y="587" font-size="12" fill="#aeb3bd">User</text>
-<text x="220" y="587" font-size="12" fill="#e8ecf1">132</text>
+<text x="220" y="587" font-size="12" fill="#e8ecf1">118</text>
 <text x="90" y="607" font-size="12" fill="#aeb3bd">Total declared</text>
-<text x="220" y="607" font-size="12" fill="#e8ecf1">342</text>
+<text x="220" y="607" font-size="12" fill="#e8ecf1">329</text>
 <text x="90" y="627" font-size="12" fill="#aeb3bd">Closure paths</text>
-<text x="220" y="627" font-size="12" fill="#e8ecf1">3437</text>
+<text x="220" y="627" font-size="12" fill="#e8ecf1">3109</text>
 <text x="90" y="647" font-size="12" fill="#aeb3bd">Closure size</text>
-<text x="220" y="647" font-size="12" fill="#e8ecf1">32.4G</text>
+<text x="220" y="647" font-size="12" fill="#e8ecf1">29.2G</text>
 <rect x="430" y="510" rx="12" width="340" height="240" fill="#160b0d" stroke="#7a1f26" stroke-width="1"/>
 <rect x="438" y="524" rx="2" width="4" height="212" fill="#c6ccd5"/>
 <text x="448" y="538" font-size="13" fill="#c6ccd5" font-weight="700" letter-spacing="1">WEEGSWARE</text>
 <line x1="444" y1="548" x2="756" y2="548" stroke="#7a1f26" stroke-width="1"/>
-<text x="450" y="562" font-size="12" fill="#e8ecf1">▸ helium</text>
-<text x="450" y="580" font-size="12" fill="#e8ecf1">▸ nushell</text>
-<text x="450" y="598" font-size="12" fill="#e8ecf1">▸ steam</text>
-<text x="450" y="616" font-size="12" fill="#e8ecf1">▸ thunk</text>
+<text x="450" y="562" font-size="12" fill="#e8ecf1">▸ firebot</text>
+<text x="450" y="580" font-size="12" fill="#e8ecf1">▸ helium</text>
+<text x="450" y="598" font-size="12" fill="#e8ecf1">▸ nushell</text>
+<text x="450" y="616" font-size="12" fill="#e8ecf1">▸ steam</text>
+<text x="450" y="634" font-size="12" fill="#e8ecf1">▸ thunk</text>
 <rect x="790" y="510" rx="12" width="340" height="240" fill="#160b0d" stroke="#7a1f26" stroke-width="1"/>
 <rect x="798" y="524" rx="2" width="4" height="212" fill="#e5424d"/>
 <text x="808" y="538" font-size="13" fill="#e5424d" font-weight="700" letter-spacing="1">GAMING</text>
 <line x1="804" y1="548" x2="1116" y2="548" stroke="#7a1f26" stroke-width="1"/>
-<text x="810" y="562" font-size="12" fill="#e8ecf1">▸ 2s2h</text>
-<text x="810" y="580" font-size="12" fill="#e8ecf1">▸ am2r</text>
-<text x="810" y="598" font-size="12" fill="#e8ecf1">▸ d2launcher</text>
-<text x="810" y="616" font-size="12" fill="#e8ecf1">▸ dcss</text>
-<text x="810" y="634" font-size="12" fill="#e8ecf1">▸ dino-recomp</text>
-<text x="810" y="652" font-size="12" fill="#e8ecf1">▸ dusklight</text>
-<text x="810" y="670" font-size="12" fill="#e8ecf1">▸ es-de</text>
-<text x="960" y="562" font-size="12" fill="#e8ecf1">▸ eve</text>
-<text x="960" y="580" font-size="12" fill="#e8ecf1">▸ godot</text>
-<text x="960" y="598" font-size="12" fill="#e8ecf1">▸ heroic</text>
-<text x="960" y="616" font-size="12" fill="#e8ecf1">▸ mangohud</text>
-<text x="960" y="634" font-size="12" fill="#e8ecf1">▸ zelda3</text>
-<text x="960" y="652" font-size="12" fill="#e8ecf1">▸ gamescope</text>
-<text x="960" y="670" font-size="12" fill="#e8ecf1">▸ gamemode</text>
+<text x="810" y="562" font-size="12" fill="#e8ecf1">▸ d2launcher</text>
+<text x="810" y="580" font-size="12" fill="#e8ecf1">▸ dcss</text>
+<text x="810" y="598" font-size="12" fill="#e8ecf1">▸ es-de</text>
+<text x="810" y="616" font-size="12" fill="#e8ecf1">▸ eve</text>
+<text x="810" y="634" font-size="12" fill="#e8ecf1">▸ godot</text>
+<text x="810" y="652" font-size="12" fill="#e8ecf1">▸ heroic</text>
+<text x="810" y="670" font-size="12" fill="#e8ecf1">▸ mangohud</text>
+<text x="810" y="688" font-size="12" fill="#e8ecf1">▸ gamescope</text>
+<text x="810" y="706" font-size="12" fill="#e8ecf1">▸ gamemode</text>
 </svg>
