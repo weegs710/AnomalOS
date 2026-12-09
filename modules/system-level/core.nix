@@ -23,11 +23,9 @@
 
       substituters = [
         "https://anomalos.cachix.org"
-        "https://cache.manic.systems"
       ];
       trusted-public-keys = [
         "anomalos.cachix.org-1:Rw01Lh1cj/LULRaPi6S145g1qrRzMr0hxvMTvQE0+Ms="
-        "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s="
       ];
 
       min-free = 5368709120; # 5GB (bytes) -- trigger GC before builds fail
@@ -66,8 +64,8 @@
 
   programs.tack = {
     enable = true;
-    # nixpkgs pins the v1.0.1 tag, which predates --exclude; the flake pin carries it
-    package = inputs.tack.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    # the pin runs ahead of nixpkgs' v2.0.0 tag, and this binary writes the resolver into .tack/
+    package = pkgs.callPackage "${inputs.tack}/nix/package.nix" {};
     nixConfTokens = true;
   };
 

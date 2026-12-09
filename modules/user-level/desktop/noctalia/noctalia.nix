@@ -27,11 +27,6 @@ in
   only.gate {tags = ["desktop"];} {
     hjem.extraModules = [inputs.noctalia.hjemModules.default];
 
-    nix.settings = {
-      substituters = ["https://noctalia.cachix.org"];
-      trusted-public-keys = ["noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="];
-    };
-
     # the VT background is slot 0, so it takes kitty's background (pure black under pure_black_dark) to match the terminal
     console.colors =
       [
@@ -59,7 +54,7 @@ in
       programs.noctalia = {
         enable = true;
         systemd.enable = true;
-        package = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
+        package = (inputs.noctalia.overlays.default pkgs pkgs).noctalia;
       };
 
       # umbriel publishes the session environment after graphical-session.target activates, so the unit inherits none of it

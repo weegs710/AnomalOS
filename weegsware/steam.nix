@@ -3,7 +3,17 @@
   inputs,
   ...
 }: let
-  millennium = inputs.millennium.packages.${pkgs.stdenv.hostPlatform.system}.millennium;
+  # bunDeps is let-bound upstream with no override hook, and its hash doesn't match the tree this bun installs
+  millenniumNix =
+    builtins.readFile "${inputs.millennium}/millennium.nix"
+    |> builtins.replaceStrings ["sha256-o0wv6vG1YZR9TcgytD9CDf8zBei4Ulhl59Mo9C6C+vs="] ["sha256-WdqZqCAXzs7O+SnGD3U9cLnyBSv9psBAamY++/2dIJg="]
+    |> builtins.toFile "millennium.nix";
+
+  # the bunDeps hash is keyed to the bun version upstream pins, so bun comes from that tree's package file
+  millennium = pkgs.callPackage millenniumNix {
+    inherit (inputs.millennium.inputs) millennium-src;
+    bun = pkgs.callPackage "${inputs.millennium.inputs.nixpkgs-bun}/pkgs/by-name/bu/bun/package.nix" {};
+  };
 in {
   steam = pkgs.steam.override {
     extraArgs = "-nobigpicture";

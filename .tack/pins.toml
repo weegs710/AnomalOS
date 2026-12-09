@@ -27,15 +27,12 @@ url = "gh:feel-co/hjem"
 [inputs.nix-index-database]
 url = "gh:nix-community/nix-index-database"
 
-# cache.manic.systems only holds builds against tack's own nixpkgs lock.
 [inputs.tack]
 url = "gh:manic-systems/tack"
-exclude_follow = ["nixpkgs"]
 
 # The cachix branch only advances once CI has pushed it to noctalia.cachix.org, built against noctalia's own nixpkgs lock.
 [inputs.noctalia]
 url = "gh:noctalia-dev/noctalia/cachix"
-exclude_follow = ["nixpkgs"]
 
 [inputs.dusklight]
 url = "gh:TwilitRealm/dusklight/v1.4.1"
@@ -49,22 +46,17 @@ url = "cb:weegs710/nix-shop"
 [inputs.umbriel]
 url = "gh:noctalia-dev/umbriel/cachix"
 submodules = true
-exclude_follow = ["nixpkgs"]
 
 [inputs.bootvine]
 url = "cb:wvhulle/bootvine"
 tag = "v{version}"
 
-# rummage-fm.cachix.org only holds builds against rummage's own nixpkgs lock.
 [inputs.rummage]
 url = "gh:barrulus/rummage"
-exclude_follow = ["nixpkgs"]
 
 [inputs.millennium]
 url = "gh:SteamClientHomebrew/Millennium"
 dir = "packages/nix"
 
-# peepers.cachix.org only holds builds against peepers' own nixpkgs lock.
 [inputs.peepers]
 url = "gh:weegs710/peepers/cachix"
-exclude_follow = ["nixpkgs"]

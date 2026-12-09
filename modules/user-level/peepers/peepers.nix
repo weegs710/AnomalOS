@@ -6,7 +6,7 @@
   ...
 }: let
   username = config.mySystem.user.name;
-  peepers = inputs.peepers.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  peepers = pkgs.callPackage "${inputs.peepers}/package.nix" {};
   # peepers registers its tray item once, so wait for noctalia to own the watcher before starting
   waitForTray = pkgs.writeShellScript "peepers-wait-for-tray" ''
     for _ in $(seq 60); do
@@ -16,11 +16,6 @@
   '';
 in
   only.gate {tags = ["desktop"];} {
-    nix.settings = {
-      substituters = ["https://peepers.cachix.org"];
-      trusted-public-keys = ["peepers.cachix.org-1:rP90IXXdICg4J7eVWuddscdW8QCobU/a945JKWcxWF8="];
-    };
-
     users.users.${username}.packages = [peepers];
 
     # settings and benchmark history

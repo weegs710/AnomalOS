@@ -14,7 +14,7 @@
     # dpms-reconnect-hold: the HKC drops HDMI hotplug detect ~11s into dpms-off, and the rebuilt output would otherwise power straight back on.
     # scratchpad-open-fade: a window mapping into a scratchpad had its show fade overwritten by windows_in's duration.
     programs.umbriel.package =
-      inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
+      (inputs.umbriel.overlays.default pkgs pkgs).umbriel.overrideAttrs
       (old: {
         patches =
           (old.patches or [])
@@ -31,10 +31,7 @@
         '';
       });
 
-    nix.settings = {
-      substituters = ["https://umbriel.cachix.org"];
-      trusted-public-keys = ["umbriel.cachix.org-1:JfNq/2yg2S6D6z4Z2dVSZrZlDPQTKtexB6GAVLD98nw="];
-    };
+    programs.umbriel.portalPackage = pkgs.callPackage "${inputs.umbriel.inputs.xdg-desktop-portal-umbriel}/nix/package.nix" {};
 
     xdg.portal = {
       # OpenURI only honours a default for web schemes and inode/directory, so routing xdg-open through it shows an app chooser for every other type regardless of mimeapps

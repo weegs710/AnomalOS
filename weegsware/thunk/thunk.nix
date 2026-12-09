@@ -5,24 +5,14 @@
   rocmGpuTargets ? ["gfx1030"],
   ...
 }: let
-  # rocmSupport and cudaSupport are nixpkgs-wide switches, so the GPU build comes from its own instance and the rest of the system stays on the plain one
-  gpuPkgs = flag:
-    import pkgs.path {
-      inherit (pkgs.stdenv.hostPlatform) system;
-      config = {
-        allowUnfree = true;
-        ${flag} = true;
-      };
-    };
-
   # gfx1032 has no kernels in nixpkgs' ROCm builds, so the targets are the gfx1030 family it runs on via HSA_OVERRIDE_GFX_VERSION
   sd =
     {
-      rocm = (gpuPkgs "rocmSupport").stable-diffusion-cpp.override {
+      rocm = pkgs.stable-diffusion-cpp.override {
         rocmSupport = true;
         inherit rocmGpuTargets;
       };
-      cuda = (gpuPkgs "cudaSupport").stable-diffusion-cpp.override {cudaSupport = true;};
+      cuda = pkgs.stable-diffusion-cpp.override {cudaSupport = true;};
       vulkan = pkgs.stable-diffusion-cpp.override {vulkanSupport = true;};
     }
     .${
