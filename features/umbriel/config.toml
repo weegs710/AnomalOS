@@ -1,6 +1,6 @@
 # Colors come from noctalia's umbriel template; keys set here would override the include and freeze the palette.
 [include.optional]
-# host.toml carries this machine's outputs and devices, deployed from its modules/hosts dir
+# host.toml carries this machine's outputs and devices, deployed from its hosts dir
 files = ["noctalia.toml", "host.toml", "noctalia-shaders.toml"]
 
 [include]

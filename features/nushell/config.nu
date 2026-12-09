@@ -157,25 +157,25 @@ def noct-r [] {
 
 # promote noctalia gui changes (state overlay, umbriel-shaders plugin) into the declared repo config so they survive rebuilds + get vcs history
 def noct-s [] {
-    noctalia config export merged | complete | get stdout | save --force ~/repo/public/anomalos/modules/user-level/desktop/noctalia/config.toml
-    open --raw ~/.config/umbriel/noctalia-shaders.toml | save --force ~/repo/public/anomalos/modules/user-level/desktop/umbriel/noctalia-shaders.toml
-    open --raw ~/.local/state/noctalia/plugins/data/barrulus/umbriel-shaders/selection.json | save --force ~/repo/public/anomalos/modules/user-level/desktop/noctalia/umbriel-shaders-selection.json
+    noctalia config export merged | complete | get stdout | save --force ~/repo/public/anomalos/features/noctalia/config.toml
+    open --raw ~/.config/umbriel/noctalia-shaders.toml | save --force ~/repo/public/anomalos/features/umbriel/noctalia-shaders.toml
+    open --raw ~/.local/state/noctalia/plugins/data/barrulus/umbriel-shaders/selection.json | save --force ~/repo/public/anomalos/features/noctalia/umbriel-shaders-selection.json
 }
 
 # pull gui-edited zed settings back into the repo (reverse of the copy-type rebuild); --raw keeps jsonc comments verbatim
 def zed-s [] {
-    open --raw ~/.config/zed/settings.json | save --force ~/repo/public/anomalos/modules/user-level/desktop/zed/settings.json
+    open --raw ~/.config/zed/settings.json | save --force ~/repo/public/anomalos/features/zed/settings.json
 }
 
 # pull gui-edited vesktop + vencord settings back into the repo (reverse of the copy-type rebuild)
 def vesk-s [] {
-    open --raw ~/.config/vesktop/settings.json | save --force ~/repo/public/anomalos/modules/user-level/comms/vesktop/settings.json
-    open --raw ~/.config/vesktop/settings/settings.json | save --force ~/repo/public/anomalos/modules/user-level/comms/vesktop/vencord-settings.json
+    open --raw ~/.config/vesktop/settings.json | save --force ~/repo/public/anomalos/features/vesktop/settings.json
+    open --raw ~/.config/vesktop/settings/settings.json | save --force ~/repo/public/anomalos/features/vesktop/vencord-settings.json
 }
 
 # pull gui-edited peepers settings back into the repo (reverse of the copy-type rebuild)
 def peep-s [] {
-    open --raw ~/.config/peepers/settings.toml | save --force ~/repo/public/anomalos/modules/user-level/peepers/settings.toml
+    open --raw ~/.config/peepers/settings.toml | save --force ~/repo/public/anomalos/features/peepers/settings.toml
 }
 
 # pull ui-edited adguard blocklists back into the repo (reverse of the declarative rebuild)
@@ -184,12 +184,12 @@ def block-s [] {
     http get -u weegs -p $pw http://100.81.141.83:3000/control/filtering/status
     | get filters
     | select id name url enabled
-    | save --force ~/repo/public/anomalos/modules/system-level/security/adguard/filters.json
+    | save --force ~/repo/public/anomalos/features/adguard/filters.json
 }
 
 # pull edited rummage config back into the repo (reverse of the copy-type rebuild)
 def rum-s [] {
-    open --raw ~/.config/rummage/config.toml | save --force ~/repo/public/anomalos/modules/user-level/rummage/config.toml
+    open --raw ~/.config/rummage/config.toml | save --force ~/repo/public/anomalos/features/rummage/config.toml
 }
 
 def space [] {
@@ -201,11 +201,8 @@ def room [] {
 }
 
 alias repl = nix repl --expr 'import ~/repo/public/anomalos/repl.nix {}'
-alias ccl = claude-launcher
-alias hex = claude-launcher hex
 alias l = ls -alh
 alias ll = ls -l
-alias gparted = gparted-safe
 alias jj-fetch = jj git fetch --all-remotes
 alias p6a = ssh -p 8022 u0_a267@100.121.71.20
 alias p11 = ssh -p 8022 u0_a388@100.107.18.16

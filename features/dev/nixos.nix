@@ -27,5 +27,11 @@
     environment.shellAliases = {
       ccl = "claude-launcher";
     };
+
+    mySystem.nushell.extraConfig = ''
+
+      alias ccl = claude-launcher
+      alias hex = claude-launcher hex
+    '';
   };
 }

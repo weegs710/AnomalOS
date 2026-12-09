@@ -63,6 +63,11 @@ in
         gparted = "gparted-safe";
       };
 
+      mySystem.nushell.extraConfig = ''
+
+        alias gparted = gparted-safe
+      '';
+
       fonts.packages = with pkgs.nerd-fonts;
         [
           dejavu-sans-mono
