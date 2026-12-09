@@ -17,7 +17,7 @@ in
         wantedBy = ["default.target"];
 
         serviceConfig = {
-          ExecStart = "${pkgs.miniserve}/bin/miniserve -i 127.0.0.1 --port 1111 --index index.html /home/${username}/repo/private/weegs.dev";
+          ExecStart = "${pkgs.miniserve}/bin/miniserve -i 127.0.0.1 --port 1111 --index index.html ${config.users.users.${username}.home}/repo/private/weegs.dev";
           Restart = "on-failure";
           RestartSec = 5;
         };

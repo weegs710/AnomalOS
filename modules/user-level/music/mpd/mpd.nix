@@ -6,6 +6,7 @@
   ...
 }: let
   username = config.mySystem.user.name;
+  homeDir = config.users.users.${username}.home;
 in
   only.gate {tags = ["desktop"];} {
     # mpd-mpris stays out of the profile: its XDG autostart entry dials :6600 while mpd listens only on the socket, so it fails every login
@@ -32,7 +33,7 @@ in
 
         serviceConfig = {
           Type = "notify";
-          ExecStart = "${pkgs.mpd}/bin/mpd --no-daemon /home/${username}/.config/mpd/mpd.conf";
+          ExecStart = "${pkgs.mpd}/bin/mpd --no-daemon ${homeDir}/.config/mpd/mpd.conf";
           Restart = "on-failure";
           RestartSec = 5;
           ProtectSystem = true;
@@ -48,7 +49,7 @@ in
         after = ["mpd.service"];
         wantedBy = ["default.target"];
         environment = {
-          MPD_HOST = "/home/${username}/.config/mpd/socket";
+          MPD_HOST = "${homeDir}/.config/mpd/socket";
         };
         serviceConfig = {
           ExecStart = "${pkgs.mpd-mpris}/bin/mpd-mpris";
@@ -59,7 +60,7 @@ in
     };
 
     systemd.tmpfiles.rules = [
-      "d /home/${username}/.local/share/mpd 0755 ${username} users -"
+      "d ${homeDir}/.local/share/mpd 0755 ${username} users -"
     ];
 
     preservation.preserveAt."/persist".users.${username}.directories = [

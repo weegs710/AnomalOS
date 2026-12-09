@@ -34,7 +34,7 @@
 
       "rummage/config.toml" = {
         type = "copy";
-        source = ~/repo/public/anomalos/modules/user-level/rummage/config.toml;
+        source = ./config.toml;
       };
     };
 

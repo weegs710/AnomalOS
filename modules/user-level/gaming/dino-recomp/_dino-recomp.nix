@@ -1,19 +1,10 @@
 {
   config,
   pkgs,
+  sources,
   ...
 }: let
   username = config.mySystem.user.name;
-
-  sources = import ../../../../_sources/generated.nix {
-    inherit
-      (pkgs)
-      fetchgit
-      fetchurl
-      fetchFromGitHub
-      dockerTools
-      ;
-  };
 
   fhs = pkgs.appimageTools.wrapType2 {
     pname = "dino-recomp-fhs";

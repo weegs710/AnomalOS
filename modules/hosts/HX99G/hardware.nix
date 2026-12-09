@@ -112,7 +112,7 @@
     description = "Set ZFS compression properties on datasets";
     after = ["local-fs.target"];
     wantedBy = ["multi-user.target"];
-    path = [pkgs.zfs];
+    path = [config.boot.zfs.package];
     serviceConfig = {
       Type = "oneshot";
       ExecStart = pkgs.writeShellScript "set-zfs-compression" ''

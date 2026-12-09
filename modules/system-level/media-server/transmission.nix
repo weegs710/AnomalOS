@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }: let
@@ -8,7 +9,7 @@
   transmissionAdd = pkgs.makeDesktopItem {
     name = "transmission-add";
     desktopName = "Add to Transmission";
-    exec = "${pkgs.transmission_4}/bin/transmission-remote --add %u";
+    exec = "${lib.getExe' config.services.transmission.package "transmission-remote"} --add %u";
     mimeTypes = [
       "application/x-bittorrent"
       "x-scheme-handler/magnet"

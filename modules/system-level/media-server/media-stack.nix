@@ -157,24 +157,20 @@ in {
 
   age.secrets.radarr-api-key = {
     file = ../../../secrets/radarr-api-key.age;
-    mode = "0400";
     owner = "recyclarr";
   };
 
   age.secrets.sonarr-api-key = {
     file = ../../../secrets/sonarr-api-key.age;
-    mode = "0400";
     owner = "recyclarr";
   };
 
   age.secrets.radarr-env = {
     file = ../../../secrets/radarr-env.age;
-    mode = "0400";
   };
 
   age.secrets.sonarr-env = {
     file = ../../../secrets/sonarr-env.age;
-    mode = "0400";
   };
 
   preservation.preserveAt."/persist".directories = [

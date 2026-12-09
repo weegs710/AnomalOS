@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  sources,
   ...
 }: let
   username = config.mySystem.user.name;
@@ -59,16 +60,6 @@
       np2kai
       fuse
     ];
-  };
-
-  sources = import ../../../../_sources/generated.nix {
-    inherit
-      (pkgs)
-      fetchgit
-      fetchurl
-      fetchFromGitHub
-      dockerTools
-      ;
   };
 
   esde = pkgs.appimageTools.wrapType2 {

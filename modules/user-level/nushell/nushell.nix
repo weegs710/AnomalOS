@@ -5,8 +5,6 @@
   weegsware,
   ...
 }: let
-  wrappedNushell = weegsware.nushell;
-
   nushellPlugins = with pkgs.nushellPlugins; [
     formats
     gstat
@@ -246,49 +244,47 @@
     };
   };
 in {
-  config = {
-    programs.fish.enable = true;
+  programs.fish.enable = true;
 
-    # fish forces the runtime man cache, which copies every man page into /var/cache/man on the 256M root tmpfs
-    preservation.preserveAt."/cache".directories = [
-      {
-        directory = "/var/cache/man";
-        user = "mandb";
-        group = "mandb";
-        mode = "0755";
-      }
-    ];
+  # fish forces the runtime man cache, which copies every man page into /var/cache/man on the 256M root tmpfs
+  preservation.preserveAt."/cache".directories = [
+    {
+      directory = "/var/cache/man";
+      user = "mandb";
+      group = "mandb";
+      mode = "0755";
+    }
+  ];
 
-    users.users.${config.mySystem.user.name}.packages = [
-      pkgs.atuin
-      pkgs.fzf
-      pkgs.oh-my-posh
-      pkgs.tldr
-      pkgs.zoxide
-      wrappedNushell
-    ];
+  users.users.${config.mySystem.user.name}.packages = [
+    pkgs.atuin
+    pkgs.fzf
+    pkgs.oh-my-posh
+    pkgs.tldr
+    pkgs.zoxide
+    weegsware.nushell
+  ];
 
-    hjem.users.${config.mySystem.user.name}.xdg.config.files = {
-      "oh-my-posh/config.json".text = ompConfig;
+  hjem.users.${config.mySystem.user.name}.xdg.config.files = {
+    "oh-my-posh/config.json".text = ompConfig;
 
-      "nushell/plugin.msgpackz".source = "${pluginRegistry}/plugin.msgpackz";
-      "nushell/atuin-init.nu".source = "${atuin-init}/init.nu";
+    "nushell/plugin.msgpackz".source = "${pluginRegistry}/plugin.msgpackz";
+    "nushell/atuin-init.nu".source = "${atuin-init}/init.nu";
 
-      "nushell/env.nu".source = ./env.nu;
+    "nushell/env.nu".source = ./env.nu;
 
-      "nushell/config.nu".text = builtins.readFile ./config.nu + config.mySystem.nushell.extraConfig;
+    "nushell/config.nu".text = builtins.readFile ./config.nu + config.mySystem.nushell.extraConfig;
 
-      # Empty by design - all initialization in env.nu for consistency
-      "nushell/login.nu".text = "";
-    };
-
-    preservation.preserveAt."/persist".users.${config.mySystem.user.name}.directories = [
-      ".config/nushell"
-      ".config/atuin"
-      ".config/carapace"
-      ".local/share/atuin"
-      ".local/share/nushell"
-      ".local/share/zoxide"
-    ];
+    # Empty by design - all initialization in env.nu for consistency
+    "nushell/login.nu".text = "";
   };
+
+  preservation.preserveAt."/persist".users.${config.mySystem.user.name}.directories = [
+    ".config/nushell"
+    ".config/atuin"
+    ".config/carapace"
+    ".local/share/atuin"
+    ".local/share/nushell"
+    ".local/share/zoxide"
+  ];
 }

@@ -2,11 +2,10 @@
   config,
   pkgs,
   lib,
+  sources,
   ...
 }: let
   username = config.mySystem.user.name;
-
-  sources = import ../../../../_sources/generated.nix {inherit (pkgs) fetchgit fetchurl fetchFromGitHub dockerTools;};
 
   # MXL's Fog.dll stack-overflows on wine 10/11; nixpkgs ships 11, so wrap Kron4ek proton-8.0-2 (wine-staging 8.0) in an FHS env that supplies the 32-bit loader + freetype a bare run lacks
   wineKron = pkgs.stdenvNoCC.mkDerivation {
@@ -59,8 +58,6 @@
     runScript = "${wineKron}/bin/wine";
   };
 
-  zenity = pkgs.zenity;
-
   runtimeDeps = [
     pkgs.unzip
     pkgs.zip
@@ -104,8 +101,8 @@
       substituteInPlace $out/bin/d2launcher \
         --replace-fail '#!/usr/bin/env bash' '#!/usr/bin/env bash
       export PATH=${lib.makeBinPath runtimeDeps}:$PATH' \
-        --replace-fail 'command -v /bin/zenity' 'command -v ${zenity}/bin/zenity' \
-        --replace-fail '/usr/bin/zenity' '${zenity}/bin/zenity' \
+        --replace-fail 'command -v /bin/zenity' 'command -v ${pkgs.zenity}/bin/zenity' \
+        --replace-fail '/usr/bin/zenity' '${pkgs.zenity}/bin/zenity' \
         --replace-fail '/bin/notify-send' 'notify-send' \
         --replace-fail 'SCRIPT_RES_DIR="$WORKING_DIR/res"' 'SCRIPT_RES_DIR="'$out'/share/d2launcher/res"' \
         --replace-fail 'wine_default="$WINE_NATIVE_BIN"' 'wine_default="${wine}/bin/wine"' \

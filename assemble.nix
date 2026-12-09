@@ -5,24 +5,32 @@ sprinkles.new {
   inputs = {tack}: {inherit tack;};
   outputs = {tack}: let
     inputs = tack;
-    lib = inputs.nixpkgs.lib;
+    inherit (inputs.nixpkgs) lib;
     inherit (lib.fileset) toList fileFilter;
 
     systems = ["x86_64-linux"];
     forSys = lib.genAttrs systems;
 
-    pkgsFor = system:
+    # one instance per system, shared by packages, devShells and apps
+    pkgsBySystem = forSys (system:
       import inputs.nixpkgs {
         inherit system;
         config.allowUnfree = true;
-      };
+      });
 
-    weegswareWith = pkgs:
-      lib.foldl' (acc: f: acc // import f {inherit pkgs lib inputs;}) {} (
-        toList (fileFilter (f: f.hasExt "nix" && !(lib.hasPrefix "_" f.name)) ./weegsware)
+    sourcesWith = pkgs: import ./_sources/generated.nix {inherit (pkgs) fetchgit fetchurl fetchFromGitHub dockerTools;};
+
+    weegswareWith = pkgs: sources:
+      lib.mergeAttrsList (
+        map (f: import f {inherit pkgs lib inputs sources;}) (
+          toList (fileFilter (f: f.hasExt "nix" && !(lib.hasPrefix "_" f.name)) ./weegsware)
+        )
       );
 
-    weegswareFor = system: weegswareWith (pkgsFor system);
+    weegswareBySystem = forSys (system: let
+      pkgs = pkgsBySystem.${system};
+    in
+      weegswareWith pkgs (sourcesWith pkgs));
 
     moduleBundles = map (b: import b {inherit inputs;}) (
       toList (fileFilter (f: f.name == "bundle.nix") ./modules)
@@ -130,8 +138,8 @@ sprinkles.new {
       name,
       system,
       hostId,
-      tags ? [],
-      modules ? [],
+      tags,
+      modules,
       ...
     }: let
       host = {inherit name tags system;};
@@ -142,11 +150,10 @@ sprinkles.new {
         environment.variables.NH_ATTRP = "nixosConfigurations.${attr}";
       };
     in
-      inputs.nixpkgs.lib.nixosSystem {
+      lib.nixosSystem {
         inherit system;
         specialArgs = {
-          inputs = inputs;
-          inherit host;
+          inherit inputs host;
           only = mkOnly host;
         };
         modules =
@@ -155,7 +162,14 @@ sprinkles.new {
           ++ [
             identity
             # built on the host's own pkgs so weegsware and the system share one nixpkgs instance
-            ({pkgs, ...}: {_module.args.weegsware = weegswareWith pkgs;})
+            ({pkgs, ...}: let
+              sources = sourcesWith pkgs;
+            in {
+              _module.args = {
+                inherit sources;
+                weegsware = weegswareWith pkgs sources;
+              };
+            })
           ];
       };
 
@@ -166,17 +180,18 @@ sprinkles.new {
         ${name} = {
           type = "app";
           program = lib.getExe pkg;
+          meta.description = pkg.meta.description or name;
         };
       };
   in {
     inherit nixosConfigurations validTags;
 
-    packages = forSys weegswareFor;
+    packages = weegswareBySystem;
 
     devShells = forSys (system: {
       default = import ./devshell.nix {
-        pkgs = pkgsFor system;
-        weegsware = weegswareFor system;
+        pkgs = pkgsBySystem.${system};
+        weegsware = weegswareBySystem.${system};
       };
     });
 
@@ -198,6 +213,6 @@ sprinkles.new {
           )
     );
 
-    apps = forSys (system: lib.concatMapAttrs mkApp (weegswareFor system));
+    apps = lib.mapAttrs (_: lib.concatMapAttrs mkApp) weegswareBySystem;
   };
 }

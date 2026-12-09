@@ -15,7 +15,7 @@
   gajimBootstrap = pkgs.writeText "gajim-bootstrap.nu" ''
     let data_dir = "/persist/home/${username}/.local/share/gajim"
     let settings_db = ($data_dir | path join "settings.db")
-    let password = (open --raw /run/agenix/disroot-xmpp-password | str trim)
+    let password = (open --raw ${config.age.secrets.disroot-xmpp-password.path} | str trim)
     let account_json = ({active: true, resource: "hex", savepass: true, password: $password} | to json)
 
     if not ($settings_db | path exists) {

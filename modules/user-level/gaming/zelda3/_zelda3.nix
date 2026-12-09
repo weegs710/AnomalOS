@@ -1,21 +1,13 @@
 {
   config,
   pkgs,
+  sources,
   ...
 }: let
   username = config.mySystem.user.name;
 
   dataDir = ".local/share/zelda3";
 
-  sources = import ../../../../_sources/generated.nix {
-    inherit
-      (pkgs)
-      fetchgit
-      fetchurl
-      fetchFromGitHub
-      dockerTools
-      ;
-  };
   inherit (sources.zelda3) src;
 
   glslShadersSrc = pkgs.fetchFromGitHub {

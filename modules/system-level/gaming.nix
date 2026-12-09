@@ -6,8 +6,6 @@
   only,
   ...
 }: let
-  wrappedSteam = weegsware.steam;
-
   dmemcg-booster = pkgs.rustPlatform.buildRustPackage {
     pname = "dmemcg-booster";
     version = "0.1.3";
@@ -58,10 +56,10 @@ in
     };
 
     users.users.${config.mySystem.user.name}.packages = with pkgs; [
-      (openraPackages.engines.bleed.overrideAttrs (_old: {
+      (openraPackages.engines.bleed.overrideAttrs {
         postPatch = "";
-      }))
-      wrappedSteam
+      })
+      weegsware.steam
     ];
 
     preservation.preserveAt."/persist".users.${config.mySystem.user.name} = {

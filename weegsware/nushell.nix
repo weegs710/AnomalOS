@@ -1,4 +1,8 @@
-{pkgs, ...}: let
+{
+  pkgs,
+  lib,
+  ...
+}: let
   nushellTools = with pkgs; [
     bat
     eza
@@ -22,7 +26,7 @@
     nativeBuildInputs = [pkgs.makeWrapper];
     postBuild = ''
       wrapProgram $out/bin/nu \
-        --suffix PATH : ${pkgs.lib.makeBinPath nushellTools}
+        --suffix PATH : ${lib.makeBinPath nushellTools}
     '';
 
     meta = {

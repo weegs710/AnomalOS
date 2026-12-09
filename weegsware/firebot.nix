@@ -1,14 +1,9 @@
-{pkgs, ...}: let
-  sources = import ../_sources/generated.nix {
-    inherit
-      (pkgs)
-      fetchgit
-      fetchurl
-      fetchFromGitHub
-      dockerTools
-      ;
-  };
-
+{
+  pkgs,
+  lib,
+  sources,
+  ...
+}: let
   desktopItem = pkgs.makeDesktopItem {
     name = "firebot";
     desktopName = "Firebot";
@@ -23,7 +18,7 @@
 
   firebot = pkgs.stdenv.mkDerivation {
     pname = "firebot";
-    version = pkgs.lib.removePrefix "v" sources.firebot.version;
+    version = lib.removePrefix "v" sources.firebot.version;
 
     inherit (sources.firebot) src;
 
@@ -80,7 +75,7 @@
       # libnut.node is packed inside app.asar, out of autoPatchelf's reach, and dlopens these at startup
       makeWrapper "$out/opt/firebot/Firebot v5" $out/bin/firebot \
         --prefix LD_LIBRARY_PATH : ${
-        pkgs.lib.makeLibraryPath [
+        lib.makeLibraryPath [
           pkgs.libx11
           pkgs.libxtst
           pkgs.stdenv.cc.cc.lib
@@ -99,7 +94,7 @@
     meta = {
       description = "Twitch chat bot with alerts and an OBS browser-source overlay";
       homepage = "https://firebot.app";
-      license = pkgs.lib.licenses.gpl3Only;
+      license = lib.licenses.gpl3Only;
       mainProgram = "firebot";
       platforms = ["x86_64-linux"];
     };

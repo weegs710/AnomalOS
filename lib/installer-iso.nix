@@ -1,7 +1,7 @@
 # `nix build -f lib/installer-iso.nix config.system.build.isoImage` -- the recovery and install image for the Ventoy drive.
 let
   np = (import ../.tack).nixpkgs;
-  lib = np.lib or (import "${np}/lib");
+  inherit (np) lib;
 
   root = ../.;
   rootStr = toString root;

@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   only,
   ...
@@ -8,7 +9,7 @@
   ns = pkgs.runCommand "ns" {nativeBuildInputs = [pkgs.makeWrapper];} ''
     install -Dm755 ${pkgs.nix-search-tv.src}/nixpkgs.sh $out/bin/ns
     patchShebangs $out/bin/ns
-    wrapProgram $out/bin/ns --prefix PATH : ${pkgs.lib.makeBinPath [pkgs.nix-search-tv]}
+    wrapProgram $out/bin/ns --prefix PATH : ${lib.makeBinPath [pkgs.nix-search-tv]}
   '';
   dprintConfig = pkgs.writeText "dprint.json" (
     builtins.toJSON {

@@ -1,4 +1,4 @@
-{...}: {
+{
   services.sanoid.datasets = {
     "zroot/persist" = {
       useTemplate = ["desktop"];

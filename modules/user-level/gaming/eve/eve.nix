@@ -1,19 +1,10 @@
 {
   config,
   pkgs,
+  sources,
   ...
 }: let
   username = config.mySystem.user.name;
-
-  sources = import ../../../../_sources/generated.nix {
-    inherit
-      (pkgs)
-      fetchgit
-      fetchurl
-      fetchFromGitHub
-      dockerTools
-      ;
-  };
 
   # .NET FailFasts at startup when no ICU is present in the FHS rootfs
   evelens = pkgs.appimageTools.wrapType2 {

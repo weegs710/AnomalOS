@@ -21,11 +21,11 @@
       cp -r $src/* $out/share/icons/phinger-cursors-dark-hyprcursor/
     '';
 
-    meta = with lib; {
+    meta = {
       description = "Phinger cursors dark variant in hyprcursor format";
       homepage = "https://github.com/phisch/phinger-cursors";
-      license = licenses.cc-by-sa-40;
-      platforms = platforms.linux;
+      license = lib.licenses.cc-by-sa-40;
+      platforms = lib.platforms.linux;
     };
   };
 in
@@ -38,7 +38,6 @@ in
 
     environment.sessionVariables = {
       EDITOR = "zeditor --wait";
-      NIXOS_OZONE_WL = "1";
       TERMINAL = "kitty";
       VISUAL = "zeditor --wait";
       XDG_TERMINAL_EDITOR = "kitty";

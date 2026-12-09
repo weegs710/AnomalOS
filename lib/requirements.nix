@@ -11,12 +11,13 @@ host: let
   pools = lib.unique (map (d: builtins.head (lib.splitString "/" d)) datasets);
 
   byLabel = builtins.filter (fs: lib.hasPrefix "/dev/disk/by-label/" fs.device) fsList;
-  # shallow paths first, so mounting in list order never buries a deeper mount
-  mountOrder = a: b: (builtins.length (lib.splitString "/" a.mountPoint)) < (builtins.length (lib.splitString "/" b.mountPoint));
 in {
   inherit datasets pools;
-  mountPoints = lib.sort (a: b: a < b) (map (fs: fs.mountPoint) fsList);
-  zfsMounts = map (fs: {inherit (fs) mountPoint device neededForBoot;}) (lib.sort mountOrder zfsMounts);
+  mountPoints = lib.sort lib.lessThan (map (fs: fs.mountPoint) fsList);
+  # shallow paths first, so mounting in list order never buries a deeper mount
+  zfsMounts = map (fs: {inherit (fs) mountPoint device neededForBoot;}) (
+    lib.sortOn (fs: builtins.length (lib.splitString "/" fs.mountPoint)) zfsMounts
+  );
   hostId = cfg.networking.hostId;
   devNodes = cfg.boot.zfs.devNodes;
   # the installer only knows cache.nixos.org, so without these every package from a private cache is rebuilt from source

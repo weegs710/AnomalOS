@@ -52,7 +52,7 @@ lib: validTags: hostNames: host: let
     };
   in
     if builtins.isFunction mod
-    then lib.setFunctionArgs (args: mod args // loc) (lib.functionArgs mod)
+    then lib.mirrorFunctionArgs mod (args: mod args // loc)
     else mod // loc;
 in {
   gate = spec: config: lib.mkIf (matches spec) config;

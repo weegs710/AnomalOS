@@ -1,17 +1,17 @@
-{pkgs, ...}: let
-  sources = import ../_sources/generated.nix {inherit (pkgs) fetchgit fetchurl fetchFromGitHub dockerTools;};
-
+{
+  pkgs,
+  sources,
+  ...
+}: let
   widevineConfig = pkgs.writeText "latest-component-updated-widevine-cdm" (
     builtins.toJSON {
       Path = "${pkgs.widevine-cdm}/share/google/chrome/WidevineCdm";
     }
   );
 
-  heliumPkg = pkgs.stdenv.mkDerivation rec {
+  heliumPkg = pkgs.stdenv.mkDerivation (finalAttrs: {
     pname = "helium";
-    version = sources.helium.version;
-
-    src = sources.helium.src;
+    inherit (sources.helium) version src;
 
     nativeBuildInputs = with pkgs; [
       makeWrapper
@@ -48,7 +48,7 @@
       "libQt6Widgets.so.6"
     ];
 
-    sourceRoot = "helium-${version}-x86_64_linux";
+    sourceRoot = "helium-${finalAttrs.version}-x86_64_linux";
 
     installPhase = ''
       mkdir -p $out/opt/helium $out/bin
@@ -75,7 +75,7 @@
       homepage = "https://helium.computer/";
       platforms = ["x86_64-linux"];
     };
-  };
+  });
 
   # --policy-dir and user-flags only fire once those config paths exist
   heliumWrapper = pkgs.writeShellScript "helium-wrapper" ''

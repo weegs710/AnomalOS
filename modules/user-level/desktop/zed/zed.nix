@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   only,
   ...
@@ -27,7 +28,7 @@
       patchelf --set-rpath "$(patchelf --print-rpath $bin | sed 's|${pkgs.livekit-libwebrtc.dev}/lib|${pkgs.livekit-libwebrtc.out}/lib|')" $bin
       rm $out/libexec/zed-editor
       makeWrapper $bin $out/libexec/zed-editor --inherit-argv0 --suffix PATH : ${
-        pkgs.lib.makeBinPath [
+        lib.makeBinPath [
           pkgs.nodejs
           pkgs.bubblewrap
         ]

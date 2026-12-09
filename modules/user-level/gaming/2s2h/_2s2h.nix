@@ -1,21 +1,13 @@
 {
   config,
   pkgs,
+  sources,
   ...
 }: let
   username = config.mySystem.user.name;
 
   shipHome = ".local/share/2ship2harkinian";
 
-  sources = import ../../../../_sources/generated.nix {
-    inherit
-      (pkgs)
-      fetchgit
-      fetchurl
-      fetchFromGitHub
-      dockerTools
-      ;
-  };
   # nvfetcher's version is "<tag>/<asset>", see nvfetcher.toml
   version = builtins.head (pkgs.lib.splitString "/" sources."2s2h".version);
 

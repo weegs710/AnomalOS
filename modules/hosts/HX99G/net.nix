@@ -1,6 +1,6 @@
 {
+  config,
   lib,
-  pkgs,
   ...
 }: {
   # wifi alongside ethernet gives a second default route that breaks tailscale; it is switched on by hand when wanted
@@ -12,7 +12,7 @@
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
-      ExecStart = "${pkgs.networkmanager}/bin/nmcli radio wifi off";
+      ExecStart = "${lib.getExe' config.networking.networkmanager.package "nmcli"} radio wifi off";
     };
   };
 

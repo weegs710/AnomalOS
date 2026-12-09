@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   only,
   ...
 }: let
@@ -149,7 +148,7 @@ in {
       wantedBy = lib.mkForce [];
       serviceConfig.ExecStartPost =
         # -: ignore failure if suricata isn't running; +: elevated to signal another service
-        "-+${pkgs.systemd}/bin/systemctl kill --signal=USR2 suricata.service";
+        "-+${lib.getExe' config.systemd.package "systemctl"} kill --signal=USR2 suricata.service";
     };
 
     systemd.timers.suricata-update = {

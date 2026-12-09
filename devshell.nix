@@ -5,7 +5,12 @@
       system = "x86_64-linux";
       config.allowUnfree = true;
     },
-  weegsware ? (import ./assemble.nix {}).packages."x86_64-linux",
+  # only the nushell wrapper is used, built on this pkgs so a bare nix-shell evaluates one nixpkgs
+  weegsware ?
+    import ./weegsware/nushell.nix {
+      inherit pkgs;
+      inherit (pkgs) lib;
+    },
 }:
 pkgs.mkShell {
   # wrapped nu so editor terminals loading this devshell keep atuin/zoxide/etc on PATH; bare pkgs.nushell shadows it and breaks the atuin hooks

@@ -42,7 +42,6 @@ in
 
     age.secrets.obs-websocket-password = {
       file = ../../../secrets/obs-websocket-password.age;
-      mode = "0400";
       owner = username;
     };
 

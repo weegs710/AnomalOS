@@ -6,32 +6,29 @@
   inputs = import ./.tack;
   inherit (inputs.nixpkgs) lib;
   hosts = (import ./assemble.nix {}).nixosConfigurations;
+  c = hosts.${host}.config;
 
   # Build attrs for each host: <name> = config, <name>Opts = mySystem
-  hostAttrs = lib.mergeAttrsList (
-    map (
-      name: let
-        cfg = hosts.${name}.config;
-      in {
-        "${name}" = cfg;
-        "${name}Opts" = cfg.mySystem;
-      }
-    ) (lib.attrNames hosts)
-  );
+  hostAttrs =
+    lib.concatMapAttrs (name: h: {
+      ${name} = h.config;
+      "${name}Opts" = h.config.mySystem;
+    })
+    hosts;
 in
   hostAttrs
-  // rec {
+  // {
     inherit
       lib
       inputs
       host
       hosts
+      c
       ;
     user = "weegs";
 
     # default host shortcuts
     inherit (hosts.${host}) pkgs;
-    c = hosts.${host}.config;
     config = c;
     opts = c.mySystem;
   }
