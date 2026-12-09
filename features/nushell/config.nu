@@ -55,18 +55,6 @@ def closure [] {
     nix path-info -Sh /run/current-system
 }
 
-def --wrapped snag [...args: string] {
-    nu ~/.config/snag/snag.nu ...$args
-}
-
-def --wrapped yoink [...args: string] {
-    nu ~/.config/yoink/yoink.nu ...$args
-}
-
-def --wrapped sync-music [...args: string] {
-    nu ~/.config/sync-music/sync-music.nu ...$args
-}
-
 def --wrapped gb [...args: string] {
     nu ~/repo/private/weegs.dev/moderate.nu ...$args
 }

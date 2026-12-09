@@ -1,4 +1,3 @@
-#!@NUSHELL@/bin/nu
 def main [] {
     let lrc_file = $env.LRC_FILE? | default ""
     if $lrc_file == "" { return }

@@ -6,34 +6,7 @@
 }: let
   homes = lib.filterAttrs (_: home: home.enable) config.hjem.users;
 
-  gajimBootstrap = home:
-    pkgs.writeText "gajim-bootstrap.nu" ''
-      let data_dir = "/persist${home.directory}/.local/share/gajim"
-      let settings_db = ($data_dir | path join "settings.db")
-      let password = (open --raw ${config.age.secrets.disroot-xmpp-password.path} | str trim)
-      let account_json = ({active: true, resource: "hex", savepass: true, password: $password} | to json)
-
-      if not ($settings_db | path exists) {
-          stor open | query db "CREATE TABLE settings (name TEXT UNIQUE, settings TEXT)"
-          stor open | query db "CREATE TABLE account_settings (account TEXT UNIQUE, settings TEXT)"
-          for name in [app soundevents proxies plugins workspaces window_sizes] {
-              stor open | query db "INSERT INTO settings(name, settings) VALUES (?, ?)" --params [$name "{}"]
-          }
-          stor open | query db "INSERT INTO account_settings(account, settings) VALUES (?, ?)" --params ["weegs@disroot.org" $account_json]
-          stor export --file-name $settings_db
-      } else {
-          let exists = (
-              try {
-                  open $settings_db | query db "SELECT COUNT(*) AS cnt FROM account_settings WHERE account = ?" --params ["weegs@disroot.org"] | get cnt.0
-              } catch {
-                  0
-              }
-          )
-          if $exists == 0 {
-              open $settings_db | query db "INSERT INTO account_settings(account, settings) VALUES (?, ?)" --params ["weegs@disroot.org" $account_json]
-          }
-      }
-    '';
+  gajimBootstrap = pkgs.writers.writeNuBin "gajim-bootstrap" (builtins.readFile ./bootstrap.nu);
 in {
   options.mySystem.gajim.enable = lib.mkEnableOption "gajim";
   config = lib.mkIf config.mySystem.gajim.enable {
@@ -50,7 +23,7 @@ in {
           mkdir -p "$data_dir"
           chown ${name}: "$data_dir"
           chmod 700 "$data_dir"
-          ${pkgs.nushell}/bin/nu ${gajimBootstrap home}
+          ${lib.getExe gajimBootstrap} "$data_dir" ${config.age.secrets.disroot-xmpp-password.path}
           chown ${name}: "$data_dir/settings.db" 2>/dev/null || true
         '')
         homes

@@ -5,21 +5,8 @@
   pkgs,
   ...
 }: let
-  rmpcOpenScript = pkgs.writeTextFile {
-    name = "rmpc-open";
-    executable = true;
-    destination = "/bin/rmpc-open";
-    text = lib.replaceStrings ["@NUSHELL@"] ["${pkgs.nushell}"] (builtins.readFile ./rmpc-open.nu);
-  };
-
-  lyricsScript = pkgs.writeTextFile {
-    name = "rmpc-lyrics";
-    executable = true;
-    destination = "/bin/rmpc-lyrics";
-    text = lib.replaceStrings ["@NUSHELL@"] ["${pkgs.nushell}"] (
-      builtins.readFile ./rmpc-lyrics.nu
-    );
-  };
+  rmpcOpenScript = pkgs.writers.writeNuBin "rmpc-open" (builtins.readFile ./rmpc-open.nu);
+  lyricsScript = pkgs.writers.writeNuBin "rmpc-lyrics" (builtins.readFile ./rmpc-lyrics.nu);
 in {
   config = lib.mkIf osConfig.mySystem.rmpc.enable {
     packages = [
