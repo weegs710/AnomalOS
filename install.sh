@@ -950,10 +950,10 @@ ask_restore() {
 
 	blank
 	say "The /persist dataset holds everything this machine keeps between reboots,"
-	say "including the SSH host key its encrypted secrets are tied to. Restoring it"
-	say "from a snapshot keeps those secrets working. Creating it empty means the"
-	say "machine generates a new host key, and secrets encrypted to the old one"
-	say "will need to be re-encrypted before they work again."
+	say "including the age key its encrypted secrets are tied to. Restoring it from"
+	say "a snapshot keeps those secrets working. Creating it empty leaves the machine"
+	say "with no age key at all, so it boots without its secrets until you make one,"
+	say "add it as a recipient and re-encrypt them."
 	blank
 	ask_yes_no "Restore $ds from a snapshot file?" || return 0
 

@@ -61,7 +61,7 @@ The driver creates fresh qcow2 images on every run, so a scenario cannot inherit
 | `install-hx99g`     | the destructive half of `install.sh` against throwaway virtio disks                                                |
 | `hardware-branches` | every branch of `handle_hardware_config`, re-wiping the disks between cases                                        |
 | `broken-hardware`   | an existing `hardware.nix` with no `/boot`, kept rather than regenerated, so the bootability check has to catch it |
-| `persist-restore`   | a canary file and a fake host key survive a full wipe and reinstall, while `/nix` comes back fresh                 |
+| `persist-restore`   | a canary file and a fake age key survive a full wipe and reinstall, while `/nix` comes back fresh                  |
 | `new-host`          | a host the repo has never seen: `install.sh` creates it, then plans and partitions it with `--no-install`          |
 | `end-to-end`        | a real install, left bootable, so `--reboot` can prove the machine comes up                                        |
 

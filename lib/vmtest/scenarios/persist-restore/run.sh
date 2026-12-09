@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# /persist carries the SSH host key that agenix secrets are encrypted to, so restoring it is what keeps them working across a reinstall.
+# /persist carries the age key that agenix secrets are encrypted to, so restoring it is what keeps them working across a reinstall.
 set -o nounset
 set -o pipefail
 fail=0
@@ -29,8 +29,8 @@ echo "  plan exit: $?"
 echo "  first run exit: $?"
 chk "/mnt/persist is mounted" "mountpoint -q /mnt/persist"
 
-mkdir -p /mnt/persist/etc/ssh
-echo "PRETEND-HOST-KEY-abc123" > /mnt/persist/etc/ssh/ssh_host_ed25519_key
+mkdir -p /mnt/persist/etc/age
+echo "PRETEND-HOST-KEY-abc123" > /mnt/persist/etc/age/host.key
 echo "canary" > /mnt/persist/CANARY
 sync
 chk "marker written" "test -f /mnt/persist/CANARY"
@@ -55,11 +55,11 @@ echo "-- reinstall, answering yes to the restore prompt --"
 printf 'y\ny\n/root/persist.snap\n' | ./install.sh --plan /root/plan.json --no-passwords --no-install --keep-hardware > /root/restore.log 2>&1
 echo "  exit: $?"
 chk "it offered the restore"        "grep -q 'holds everything this machine keeps' /root/restore.log"
-chk "it explained the host key"     "grep -q 'SSH host key' /root/restore.log"
+chk "it explained the age key"      "grep -q 'including the age key' /root/restore.log"
 chk "it said it was restoring"      "grep -q 'Restoring zroot/persist' /root/restore.log"
 chk "/mnt/persist mounted again"    "mountpoint -q /mnt/persist"
 chk "CANARY survived the reinstall" "test -f /mnt/persist/CANARY"
-chk "host key survived"             "grep -q PRETEND-HOST-KEY /mnt/persist/etc/ssh/ssh_host_ed25519_key"
+chk "age key survived"              "grep -q PRETEND-HOST-KEY /mnt/persist/etc/age/host.key"
 chk "other datasets are fresh"      "test ! -f /mnt/nix/CANARY"
 echo "  restored /persist contents:"; ls -a /mnt/persist 2>/dev/null | head -6 | sed 's/^/     /'
 
