@@ -6,21 +6,11 @@ let
   root = ../.;
   rootStr = toString root;
 
-  # history and the VM harness are dead weight on a recovery stick, and a stripped .git would only ever report phantom deletions
-  source = builtins.path {
+  # cleanSource already drops history and result links, and a stripped .git would only ever report phantom deletions; the VM harness and direnv state are dead weight on a recovery stick
+  source = lib.cleanSourceWith {
     name = "anomalos-source";
-    path = root;
-    filter = path: _type: let
-      rel = lib.removePrefix "${rootStr}/" (toString path);
-      drop = [
-        ".git"
-        ".jj"
-        ".direnv"
-        "lib/vmtest"
-        "result"
-      ];
-    in
-      !(builtins.any (d: rel == d || lib.hasPrefix "${d}/" rel) drop);
+    src = lib.cleanSource root;
+    filter = path: _type: !(builtins.elem (lib.removePrefix "${rootStr}/" (toString path)) [".direnv" "lib/vmtest"]);
   };
 
   cfg = import "${np}/nixos/lib/eval-config.nix" {
