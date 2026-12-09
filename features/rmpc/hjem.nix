@@ -31,17 +31,13 @@ in {
 
     xdg.data.files."applications/rmpc-open.desktop".source = ./rmpc-open.desktop;
 
-    xdg.config.files."rmpc/config.ron".text =
-      lib.replaceStrings
-      ["@USER@" "@LYRICS_BIN@" "@SOURCE@"]
-      [
-        config.user
-        "${lyricsScript}/bin/rmpc-lyrics"
-        (lib.optionalString (
-          osConfig.mySystem.audio.monitorSource != null
-        ) ''source: "${osConfig.mySystem.audio.monitorSource}",'')
-      ]
-      (builtins.readFile ./config.ron);
+    xdg.config.files."rmpc/config.ron".source = pkgs.replaceVars ./config.ron {
+      USER = config.user;
+      LYRICS_BIN = "${lyricsScript}/bin/rmpc-lyrics";
+      SOURCE = lib.optionalString (
+        osConfig.mySystem.audio.monitorSource != null
+      ) ''source: "${osConfig.mySystem.audio.monitorSource}",'';
+    };
 
     xdg.config.files."rmpc/themes/triglavian.ron".source = ./triglavian.ron;
 

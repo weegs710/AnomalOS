@@ -2,13 +2,12 @@
   config,
   lib,
   osConfig,
+  pkgs,
   ...
 }: {
   config = lib.mkIf osConfig.mySystem.dcss.enable {
     persist."/persist".directories = [".crawl"];
 
-    files.".crawl/init.txt".text = lib.replaceStrings ["@USER@"] [config.user] (
-      builtins.readFile ./init.txt
-    );
+    files.".crawl/init.txt".source = pkgs.replaceVars ./init.txt {USER = config.user;};
   };
 }

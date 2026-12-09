@@ -89,9 +89,8 @@ in {
 
     files = {
       "ES-DE/custom_systems/es_systems.xml".source = ./custom_systems/es_systems.xml;
-      "ES-DE/custom_systems/es_find_rules.xml".text = lib.replaceStrings ["@USER@"] [config.user] (
-        builtins.readFile ./custom_systems/es_find_rules.xml
-      );
+      "ES-DE/custom_systems/es_find_rules.xml".source =
+        pkgs.replaceVars ./custom_systems/es_find_rules.xml {USER = config.user;};
 
       ".mame/mame.ini".text = ''
         video                bgfx

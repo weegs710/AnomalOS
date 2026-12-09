@@ -12,9 +12,8 @@ in {
   config = lib.mkIf osConfig.mySystem.mpv.enable {
     packages = [mpv];
 
-    xdg.config.files."mpv/mpv.conf".text =
-      lib.replaceStrings ["@REFRESH@"] [(toString osConfig.mySystem.display.refresh)]
-      (builtins.readFile ./mpv.conf);
+    xdg.config.files."mpv/mpv.conf".source =
+      pkgs.replaceVars ./mpv.conf {REFRESH = toString osConfig.mySystem.display.refresh;};
 
     persist."/persist".directories = [
       ".config/mpv"

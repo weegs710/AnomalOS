@@ -35,18 +35,11 @@ in {
     };
 
     # hooks are read from any *.toml here, so they stay out of the config.toml noctalia writes back to
-    xdg.config.files."noctalia/hooks.toml".text = lib.replaceStrings ["@UMBRIEL@"] [umbrielBin] (
-      builtins.readFile ./hooks.toml
-    );
+    xdg.config.files."noctalia/hooks.toml".source = pkgs.replaceVars ./hooks.toml {UMBRIEL = umbrielBin;};
 
     # user templates load from any *.toml here, same as hooks; the hook needs the script's store path
-    xdg.config.files."noctalia/zed-icons.toml".text =
-      lib.replaceStrings
-      ["@ZED_ICONS@"]
-      [
-        "${zedIcons}/bin/zed-icons"
-      ]
-      (builtins.readFile ./zed-icons.toml);
+    xdg.config.files."noctalia/zed-icons.toml".source =
+      pkgs.replaceVars ./zed-icons.toml {ZED_ICONS = "${zedIcons}/bin/zed-icons";};
     xdg.config.files."noctalia/templates/zed-icon-colors.json".source =
       ./templates/zed-icon-colors.json;
     xdg.config.files."noctalia/claude-code.toml".source = ./claude-code.toml;

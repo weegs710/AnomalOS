@@ -1,6 +1,7 @@
 {
   lib,
   osConfig,
+  pkgs,
   ...
 }: let
   effects = "${osConfig.programs.umbriel.package}/share/umbriel/effects";
@@ -15,9 +16,7 @@ in
     };
 
     # the effect presets ship inside the umbriel package, so their path is only known at build time
-    xdg.config.files."umbriel/shaders.toml".text = lib.replaceStrings ["@EFFECTS@"] [effects] (
-      builtins.readFile ./shaders.toml
-    );
+    xdg.config.files."umbriel/shaders.toml".source = pkgs.replaceVars ./shaders.toml {EFFECTS = effects;};
 
     # the umbriel-shaders plugin rewrites this, noct-s pulls it back
     xdg.config.files."umbriel/noctalia-shaders.toml" = {

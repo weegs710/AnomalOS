@@ -11,9 +11,7 @@
       pkgs.mpd
     ];
 
-    xdg.config.files."mpd/mpd.conf".text = lib.replaceStrings ["@USER@"] [config.user] (
-      builtins.readFile ./mpd.conf
-    );
+    xdg.config.files."mpd/mpd.conf".source = pkgs.replaceVars ./mpd.conf {USER = config.user;};
 
     systemd.services.mpd = {
       description = "Music Player Daemon";
