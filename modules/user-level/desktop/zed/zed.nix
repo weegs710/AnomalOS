@@ -40,7 +40,7 @@ only.gate { tags = [ "desktop" ]; } {
     zedEditor
     # zed resolves servers/formatters from PATH (which() lookup); nu LSP is nushell itself, marksman self-downloads via its extension
     pkgs.nixd
-    pkgs.nixfmt
+    pkgs.alejandra
     pkgs.nufmt
     pkgs.prettier
     pkgs.typescript-language-server

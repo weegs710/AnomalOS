@@ -10,7 +10,7 @@ where I modified it.
 - **Upstream terms:** `MIT OR Apache-2.0`, copyright "Contributors to the sprinkles project"
 - **Taken under:** MIT. Full text in [`MIT-sprinkles.txt`](MIT-sprinkles.txt).
 - **Modified:** yes. Upstream ships the engine as two files (`default.nix` and `lib/default.nix`);
-  this is both flattened into one, reformatted with nixfmt, with the upstream doc comments removed
+  this is both flattened into one, reformatted with alejandra, with the upstream doc comments removed
   and one internal binding renamed. Behaviour is unchanged.
 
 ## `modules/user-level/desktop/xdg/phinger-cursors-dark-hyprcursor/`

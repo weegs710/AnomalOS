@@ -155,7 +155,7 @@
   "languages": {
     "Nix": {
       "language_servers": ["nixd", "nil", "..."],
-      "formatter": { "external": { "command": "nixfmt", "arguments": [] } },
+      "formatter": { "external": { "command": "alejandra", "arguments": ["-q"] } },
     },
     "Nu": {
       "formatter": {

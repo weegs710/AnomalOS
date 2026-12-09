@@ -93,7 +93,7 @@ Boot is `systemd-boot`, keeping 10 generations.
 ## Development -- `dev`
 
 - zed, the primary editor, gated by `desktop` with the rest of `user-level/desktop/`. It resolves language servers off `PATH`, so its own module ships `nixd`, the formatters and the css/html/ts servers. Config in `modules/user-level/desktop/zed/`.
-- devshell: `nix-shell devshell.nix`, or `cd` in and let direnv load it. Drops into the wrapped nushell with nixd, nil, nixfmt, nufmt, basedpyright, ruff, marksman, biome, dprint, clippy, rust-analyzer, rustfmt, typescript-language-server, vscode-langservers-extracted, nvfetcher, pciutils and git.
+- devshell: `nix-shell devshell.nix`, or `cd` in and let direnv load it. Drops into the wrapped nushell with nixd, nil, alejandra, nufmt, basedpyright, ruff, marksman, biome, dprint, clippy, rust-analyzer, rustfmt, typescript-language-server, vscode-langservers-extracted, nvfetcher, pciutils and git.
 - toolchains: rust (cargo, rustc, clippy, rustfmt, rust-analyzer), python (python3, uv, ruff), node (nodejs, typescript).
 - Claude Code, `ccl` launches `claude-launcher` which picks a project first.
 - nix-search-tv, `ns` for fzf-driven package search.

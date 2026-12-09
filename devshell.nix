@@ -19,7 +19,7 @@ pkgs.mkShell {
     marksman
     nil
     nixd
-    nixfmt
+    alejandra
     nufmt
     nvfetcher
     weegsware.nushell
