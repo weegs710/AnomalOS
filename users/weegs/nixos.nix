@@ -8,7 +8,6 @@
   config = lib.mkIf config.mySystem.users.weegs.enable {
     users.users.weegs = {
       isNormalUser = true;
-      initialPassword = "password";
       hashedPasswordFile = "/persist/etc/shadow/weegs";
       description = "weegs";
       extraGroups =

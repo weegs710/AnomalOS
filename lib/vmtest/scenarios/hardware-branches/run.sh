@@ -29,7 +29,7 @@ chk "plan built" "test -s /root/plan.json"
 echo
 echo "--- case 1: --keep-hardware leaves it alone ---"
 reset_disks
-./install.sh --plan /root/plan.json --yes --no-install --keep-hardware > /root/c1.log 2>&1
+./install.sh --plan /root/plan.json --no-passwords --yes --no-install --keep-hardware > /root/c1.log 2>&1
 echo "  exit: $?"
 chk "hardware.nix unchanged"        "cmp -s /root/hardware.original $HW"
 chk "no .replaced backup made"      "! test -e $HW.replaced"
@@ -38,7 +38,7 @@ chk "said it kept it"               "grep -q 'Keeping the existing hardware.nix'
 echo
 echo "--- case 2: interactive, answer n ---"
 reset_disks
-printf 'n\n' | ./install.sh --plan /root/plan.json --yes --no-install > /root/c2.log 2>&1
+printf 'n\n' | ./install.sh --plan /root/plan.json --no-passwords --yes --no-install > /root/c2.log 2>&1
 echo "  exit: $?"
 chk "hardware.nix unchanged"        "cmp -s /root/hardware.original $HW"
 chk "no .replaced backup made"      "! test -e $HW.replaced"
@@ -47,7 +47,7 @@ chk "it explained before deciding"  "grep -q 'already has a hardware.nix' /root/
 echo
 echo "--- case 3: interactive, answer y ---"
 reset_disks
-printf 'y\n' | ./install.sh --plan /root/plan.json --yes --no-install > /root/c3.log 2>&1
+printf 'y\n' | ./install.sh --plan /root/plan.json --no-passwords --yes --no-install > /root/c3.log 2>&1
 echo "  exit: $?"
 chk "hardware.nix was replaced"     "! cmp -s /root/hardware.original $HW"
 chk "generated content has virtio"  "grep -q virtio $HW"
@@ -67,7 +67,7 @@ chk "VMFRESH is discovered by assemble" "nix eval --raw --file ./assemble.nix ni
 rm -f $NEW/hardware.nix
 printf 'VMFRESH\n1\n2\nn\n' | ./install.sh --save-plan /root/plan2.json > /root/c4a.log 2>&1
 echo "  plan-for-fresh-host exit: $?"
-./install.sh --plan /root/plan2.json --yes --no-install > /root/c4.log 2>&1
+./install.sh --plan /root/plan2.json --no-passwords --yes --no-install > /root/c4.log 2>&1
 echo "  exit: $?"
 echo "  ---- apply output ----"; sed 's/^/    /' /root/c4.log | tail -20
 chk "hardware.nix was created"      "test -f $NEW/hardware.nix"

@@ -31,7 +31,7 @@ fi
 echo
 
 echo "== STEP 2: carry out the plan, stop before installing =="
-./install.sh --plan /root/plan.json --yes --no-install --regenerate
+./install.sh --plan /root/plan.json --no-passwords --yes --no-install --regenerate
 step2=$?
 echo "  step 2 exit: $step2"
 echo

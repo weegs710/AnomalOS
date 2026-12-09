@@ -54,7 +54,7 @@ chk "plan written" "test -s /root/plan.json"
 
 echo
 echo "-- install for real (this is the long part) --"
-./install.sh --plan /root/plan.json --yes --keep-hardware 2>&1 | tee /root/install.out
+./install.sh --plan /root/plan.json --no-passwords --yes --keep-hardware 2>&1 | tee /root/install.out
 inst=${PIPESTATUS[0]}
 echo "  install exit: $inst"
 chk "install.sh reported success" "test $inst -eq 0"

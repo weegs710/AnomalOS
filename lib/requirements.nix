@@ -33,5 +33,13 @@ in {
     inherit (fs) mountPoint options;
   }) (builtins.filter (fs: fs.fsType == "tmpfs") fsList);
   neededForBoot = map (fs: fs.mountPoint) (builtins.filter (fs: fs.neededForBoot) fsList);
+  # the installer writes each hash here, so a machine never installs with a password anyone knows
+  accounts =
+    cfg.users.users
+    |> lib.filterAttrs (_: u: u.hashedPasswordFile != null)
+    |> lib.mapAttrsToList (name: u: {
+      inherit name;
+      file = u.hashedPasswordFile;
+    });
   swap = map (s: s.device) cfg.swapDevices;
 }

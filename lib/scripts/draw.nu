@@ -525,13 +525,13 @@ def generate-diagram [d: record] {
     let lcx  = $lgx + (($gw / 2) | into int)
     let rcx  = $rgx + (($gw / 2) | into int)
 
-    let hosts_col  = (diag-bundle-column $lgx $mod_top $gw 2 "hosts" "modules/hosts" $d.hosts_files $d.file_inputs $pin_hues "file" $d.host_meta)
+    let hosts_col  = (diag-bundle-column $lgx $mod_top $gw 2 "hosts" "hosts" $d.hosts_files $d.file_inputs $pin_hues "file" $d.host_meta)
     let user_top   = ($hosts_col.bottom + 40)
-    let user_col   = (diag-bundle-column $lgx $user_top $gw 2 "user-level" "modules/user-level" $d.user_files $d.file_inputs $pin_hues "file")
+    let user_col   = (diag-bundle-column $lgx $user_top $gw 2 "features" "features" $d.features_files $d.file_inputs $pin_hues "file")
 
-    let weegs_col  = (diag-bundle-column $rgx $mod_top $gw 1 "weegsware" "./weegsware" $d.weegsware_pkgs {} $pin_hues "pkg")
+    let weegs_col  = (diag-bundle-column $rgx $mod_top $gw 1 "packages" "features/*/package.nix" $d.weegsware_pkgs {} $pin_hues "pkg")
     let system_top = ($weegs_col.bottom + 40)
-    let system_col = (diag-bundle-column $rgx $system_top $gw 2 "system-level" "modules/system-level" $d.system_files $d.file_inputs $pin_hues "file")
+    let system_col = (diag-bundle-column $rgx $system_top $gw 2 "presets and users" "." $d.preset_files {} $pin_hues "file")
 
     let col_elems  = ([$hosts_col.elems $user_col.elems $weegs_col.elems $system_col.elems] | flatten)
     let max_bottom = ([$user_col.bottom $system_col.bottom] | math max)
@@ -627,7 +627,7 @@ def find-input-consumers [dotfiles: string input_names: list<string>] {
     for name in $input_names {
         let files = (
             try {
-                ^rg -l $"inputs\\.($name)[^\\w-]" $"($dotfiles)/modules/" --type nix
+                ^rg -l $"inputs\\.($name)[^\\w-]" $"($dotfiles)/features" $"($dotfiles)/presets" $"($dotfiles)/users" $"($dotfiles)/hosts" --type nix
                 | lines
                 | each {|f|
                     $f | path relative-to $"($dotfiles)"
@@ -653,36 +653,35 @@ def main [] {
 
     print "→ Collecting repo data..."
 
-    let user_files = (
-        glob $"($dotfiles)/modules/user-level/**/*.nix"
-        | each { $in | path relative-to $"($dotfiles)/modules/user-level" }
-        | sort
-    )
-    let system_files = (
-        glob $"($dotfiles)/modules/system-level/**/*.nix"
-        | each { $in | path relative-to $"($dotfiles)/modules/system-level" }
+    let features_files = (
+        glob $"($dotfiles)/features/**/*.nix"
+        | each { $in | path relative-to $"($dotfiles)/features" }
         | sort
     )
     let hosts_files = (
-        glob $"($dotfiles)/modules/hosts/**/*.nix"
-        | each { $in | path relative-to $"($dotfiles)/modules/hosts" }
+        glob $"($dotfiles)/hosts/**/*.nix"
+        | each { $in | path relative-to $"($dotfiles)/hosts" }
+        | sort
+    )
+    let preset_files = (
+        [(glob $"($dotfiles)/presets/**/*.nix") (glob $"($dotfiles)/users/**/*.nix")]
+        | flatten
+        | each { $in | path relative-to $dotfiles }
         | sort
     )
     # metadata.nix is a bare attrset, so it evals without a full system eval
     let host_meta = (
-        glob $"($dotfiles)/modules/hosts/*/metadata.nix"
+        glob $"($dotfiles)/hosts/*/metadata.nix"
         | reduce --fold {} {|f, acc|
             let name = ($f | path dirname | path basename)
             let m = (try { ^nix eval --json --file $f | from json } catch { {} })
-            let sys = ($m | get -o system | default "?")
-            let tags = ($m | get -o tags | default [] | str join ", ")
-            $acc | insert $name (if ($tags | is-empty) { $sys } else { $"($sys)  ·  ($tags)" })
+            $acc | insert $name ($m | get -o system | default "?")
         }
     )
-    let user_count         = ($user_files | length)
-    let system_count       = ($system_files | length)
+    let features_count     = ($features_files | length)
+    let preset_count       = ($preset_files | length)
     let hosts_count        = ($hosts_files | length)
-    let total_files        = $user_count + $system_count + $hosts_count
+    let total_files        = $features_count + $preset_count + $hosts_count
 
     print "→ Classifying tack pins..."
     let pins        = (open $"($dotfiles)/.tack/pins.toml")
@@ -783,18 +782,19 @@ def main [] {
     let system = {
         dm:         $dm
         bootloader: (if (nix-eval-bool $assemble "nixosConfigurations.HX99G.config.boot.loader.systemd-boot.enable") { "systemd-boot" } else if (nix-eval-bool $assemble "nixosConfigurations.HX99G.config.boot.loader.grub.enable") { "grub" } else { "?" })
-        user:       (nix-eval-raw $assemble "nixosConfigurations.HX99G.config.mySystem.user.name")
+        user:       (try { ^nix eval --impure --raw -f $assemble nixosConfigurations.HX99G.config.hjem.users --apply 'u: builtins.head (builtins.attrNames u)' } catch { "?" })
         optimise:   (if (nix-eval-bool $assemble "nixosConfigurations.HX99G.config.nix.optimise.automatic") { "daily" } else { "off" })
         gc:         (if (nix-eval-bool $assemble "nixosConfigurations.HX99G.config.nix.gc.automatic") { (if ($gc_days | is-empty) { "daily" } else { $"daily (char -u '00b7') ($gc_days)" }) } else { "off" })
     }
 
     let weegsware_pkgs = (try { ^nix eval --impure --json -f $assemble packages.x86_64-linux --apply 'builtins.attrNames' | from json } catch { [] } | sort)
 
-    # gaming modules are a mix of gaming/<name>/<name>.nix dirs + gaming/*.nix files -- catch both
+    # the gaming preset names every game it turns on
     let gmods = (
-        glob $"($dotfiles)/modules/user-level/gaming/*"
-        | each {|p| if ($p | path type) == "dir" { $p | path basename } else { $p | path parse | get stem } }
-        | where $it != "bundle"
+        open --raw $"($dotfiles)/presets/gaming/nixos.nix"
+        | parse --regex 'mySystem\.(?<name>[a-z0-9-]+)\.enable'
+        | get name
+        | where $it != "gaming"
         | uniq | sort
     )
     mut gaming = $gmods
@@ -822,8 +822,8 @@ def main [] {
         input_count:        $input_count
         pins:               $pin_list
         file_inputs:        $file_inputs
-        user_files:         $user_files
-        system_files:       $system_files
+        features_files:     $features_files
+        preset_files:       $preset_files
         hosts_files:        $hosts_files
         host_meta:          $host_meta
     }

@@ -50,7 +50,7 @@ chk "nothing written to disk yet"       "! zpool list zroot"
 echo
 
 echo "== STEP 2: carry out the plan, stop before installing =="
-./install.sh --plan /root/plan.json --yes --no-install </dev/null 2>&1 | tee /root/step2.out
+./install.sh --plan /root/plan.json --no-passwords --yes --no-install </dev/null 2>&1 | tee /root/step2.out
 echo "  step 2 exit: $?"
 echo
 

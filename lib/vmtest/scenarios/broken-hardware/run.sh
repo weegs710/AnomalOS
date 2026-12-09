@@ -37,7 +37,7 @@ chk "plan was written" "test -s /root/plan.json"
 
 echo
 echo "-- carry it out with --keep-hardware: the recheck must refuse --"
-./install.sh --plan /root/plan.json --yes --no-install --keep-hardware > /root/run.log 2>&1
+./install.sh --plan /root/plan.json --no-passwords --yes --no-install --keep-hardware > /root/run.log 2>&1
 rc=$?
 echo "  exit: $rc"
 chk "refused to proceed"            "test $rc -ne 0"
@@ -52,7 +52,7 @@ echo
 echo "-- same disks, --regenerate: hardware.nix gets fixed, recheck passes --"
 umount -R /mnt/boot /mnt 2>/dev/null; swapoff -a 2>/dev/null
 zpool destroy zroot 2>/dev/null; zpool destroy zgames 2>/dev/null
-./install.sh --plan /root/plan.json --yes --no-install --regenerate > /root/regen.log 2>&1
+./install.sh --plan /root/plan.json --no-passwords --yes --no-install --regenerate > /root/regen.log 2>&1
 rc=$?
 echo "  exit: $rc"
 chk "proceeded"                     "test $rc -eq 0"

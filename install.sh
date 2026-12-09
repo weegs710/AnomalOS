@@ -29,6 +29,7 @@ ASSUME_YES=0
 NO_INSTALL=0
 REGENERATE="ask"
 NEW_HOST=0
+NO_PASSWORDS=0
 
 say() { printf '   %s\n' "$*"; }
 blank() { printf '\n'; }
@@ -61,6 +62,8 @@ Options:
                      automated runs; it still refuses a plan that fails checks.
   --no-install       Partition the disks, create the filesystems and mount
                      them, then stop without building or installing anything.
+  --no-passwords     Do not ask for account passwords. Accounts without a
+                     password file cannot log in. Intended for automated runs.
   -h, --help         Show this message.
 
 With no options the script asks questions, shows you the resulting plan, and
@@ -94,6 +97,10 @@ while [[ $# -gt 0 ]]; do
 		;;
 	--no-install)
 		NO_INSTALL=1
+		shift
+		;;
+	--no-passwords)
+		NO_PASSWORDS=1
 		shift
 		;;
 	-h | --help)
@@ -132,7 +139,7 @@ require_install_tools() {
 	# discovering this mid-write leaves partly-erased disks, so it has to fail before anything is touched
 	((EUID == 0)) || die "Partitioning disks needs root. Run this script again with sudo."
 	check_tools "partition disks and install" \
-		sgdisk zpool zfs mkfs.fat mkswap blkdiscard nixos-install nixos-generate-config
+		sgdisk zpool zfs mkfs.fat mkswap blkdiscard nixos-install nixos-generate-config mkpasswd
 }
 
 # ------------------------------------------------------------------------ hosts
@@ -156,15 +163,72 @@ host_exists() {
 	return 1
 }
 
-valid_tags() {
-	nix eval --json --file "$ASSEMBLE" --apply "f: (f { }).validTags" \
-		--extra-experimental-features "$NIX_FEATURES" 2>/dev/null | jq -r '.[]' 2>/dev/null || true
+list_presets() {
+	local d
+	for d in "$SCRIPT_DIR"/presets/*/; do
+		[[ -d "$d" ]] && basename "$d"
+	done
+}
+
+# a user is a module of its own, so a name this repository has not seen needs one before a host can enable it
+create_user() {
+	local user="$1" dir="$SCRIPT_DIR/users/$1"
+	if [[ -d "$dir" ]]; then
+		say "Using the existing user module users/$user."
+		return 0
+	fi
+	mkdir -p "$dir"
+	cat >"$dir/nixos.nix" <<EOF
+{
+  config,
+  lib,
+  ...
+}:
+{
+  options.mySystem.users.$user.enable = lib.mkEnableOption "the $user user";
+
+  config = lib.mkIf config.mySystem.users.$user.enable {
+    users.users.$user = {
+      isNormalUser = true;
+      hashedPasswordFile = "/persist/etc/shadow/$user";
+      description = "$user";
+      extraGroups = [
+        "networkmanager"
+        "wheel"
+      ];
+    };
+
+    hjem.users.$user.imports = [ ./hjem.nix ];
+
+    services.openssh.settings.AllowUsers = [ "$user" ];
+    nix.settings.trusted-users = [ "$user" ];
+
+    # nh reads NH_FILE instead of NH_FLAKE; NH_ATTRP is derived from the host directory name
+    environment.variables.NH_FILE = "/home/$user/anomalos/assemble.nix";
+  };
+}
+EOF
+	cat >"$dir/hjem.nix" <<'EOF'
+{
+  persist."/persist".directories = [
+    ".ssh"
+    "Documents"
+    "Downloads"
+    "Music"
+    "Pictures"
+    "Videos"
+    "Desktop"
+    "repo"
+  ];
+}
+EOF
+	say "Wrote users/$user with a wheel account and its persisted home directories."
 }
 
 # a machine this repository has never seen has no directory to select, so one is written before anything else runs
 create_host() {
-	local name tags system user hostid answer tag valid
-	mapfile -t valid < <(valid_tags)
+	local name presets system user hostid answer preset valid
+	mapfile -t valid < <(list_presets)
 
 	while true; do
 		read -rp "Name for this machine: " name || die "No answer received. This script has to be run from a terminal."
@@ -180,23 +244,19 @@ create_host() {
 	done
 
 	blank
-	if ((${#valid[@]} > 0)); then
-		say "Tags decide which parts of the configuration this machine gets."
-		say "Available: ${valid[*]}"
-	else
-		say "Tags decide which parts of the configuration this machine gets."
-	fi
+	say "Presets decide which parts of the configuration this machine gets."
+	say "Available: ${valid[*]}"
 	while true; do
-		read -rp "Tags for $name, separated by spaces (enter for none): " answer || die "No answer received. This script has to be run from a terminal."
-		tags=""
+		read -rp "Presets for $name, separated by spaces (enter for none): " answer || die "No answer received. This script has to be run from a terminal."
+		presets=""
 		local ok=1
-		for tag in $answer; do
-			if ((${#valid[@]} > 0)) && ! printf '%s\n' "${valid[@]}" | grep -qx "$tag"; then
-				say "\"$tag\" is not one of: ${valid[*]}"
+		for preset in $answer; do
+			if ! printf '%s\n' "${valid[@]}" | grep -qx "$preset"; then
+				say "\"$preset\" is not one of: ${valid[*]}"
 				ok=0
 				break
 			fi
-			tags+="    \"$tag\""$'\n'
+			presets+="      $preset.enable = true;"$'\n'
 		done
 		((ok == 1)) && break
 	done
@@ -218,30 +278,22 @@ create_host() {
   system = "$system";
   # ZFS reads this from /etc/hostid to refuse importing a pool owned by another machine, so it must differ per host
   hostId = "$hostid";
-  tags = [
-$tags  ];
 }
 EOF
 	cat >"$HOSTS_DIR/$name/host.nix" <<EOF
 { ... }:
 {
-  mySystem.user = {
-    name = "$user";
-    description = "$user";
-    extraGroups = [
-      "networkmanager"
-      "wheel"
-    ];
-  };
+  mySystem = {
+    users.$user.enable = true;
 
-  # nh reads NH_FILE instead of NH_FLAKE; NH_ATTRP is derived from the host directory name
-  environment.variables = {
-    NH_FILE = "/home/$user/anomalos/assemble.nix";
+    presets = {
+$presets    };
   };
 
   system.stateVersion = "24.11";
 }
 EOF
+	create_user "$user"
 
 	# the plan is checked against the filesystems the configuration declares, so a machine with none cannot be planned for
 	cat >"$HOSTS_DIR/$name/hardware.nix" <<'EOF'
@@ -265,7 +317,6 @@ EOF
   };
 
   networking.useDHCP = lib.mkDefault true;
-  nixpkgs.hostPlatform = lib.mkDefault "@SYSTEM@";
   hardware.enableRedistributableFirmware = lib.mkDefault true;
 
   fileSystems."/" = {
@@ -312,7 +363,6 @@ EOF
   };
 }
 EOF
-	sed -i "s|@SYSTEM@|$system|" "$HOSTS_DIR/$name/hardware.nix"
 
 	blank
 	say "Created $HOSTS_DIR/$name with identifier $hostid."
@@ -337,7 +387,7 @@ choose_host() {
 			local detail=""
 			if [[ -r "$meta" ]]; then
 				detail="$(nix eval --json --file "$meta" --extra-experimental-features "$NIX_FEATURES" 2>/dev/null |
-					jq -r '"\(.system)  \(.tags | join(", "))"' 2>/dev/null || true)"
+					jq -r '.system' 2>/dev/null || true)"
 			fi
 			printf '  %d) %-16s %s\n' "$((i + 1))" "${hosts[i]}" "$detail"
 		done
@@ -839,6 +889,39 @@ apply_plan() {
 	done < <(jq -r '.mounts[] | "\(.device) \(.mountPoint)"' "$PLAN")
 }
 
+# each account's hash goes where its configuration reads it from, inside the new persist dataset
+set_passwords() {
+	if ((NO_PASSWORDS == 1)); then
+		say "Skipping the account passwords as asked. Those accounts cannot log in."
+		return 0
+	fi
+	local accounts entry name file target pw pw2
+	# read into an array first, because the prompts below need the terminal rather than jq's output
+	mapfile -t accounts < <(jq -r '.accounts[] | "\(.name)\t\(.file)"' "$REQS")
+	blank
+	section "Account passwords"
+	for entry in "${accounts[@]}"; do
+		IFS=$'\t' read -r name file <<<"$entry"
+		target="/mnt$file"
+		if [[ -e "$target" ]]; then
+			say "$name already has a password at $file. Keeping it."
+			continue
+		fi
+		while true; do
+			read -rsp "Password for $name: " pw || die "No answer received. This script has to be run from a terminal."
+			blank
+			read -rsp "Again: " pw2 || die "No answer received. This script has to be run from a terminal."
+			blank
+			[[ -n "$pw" && "$pw" == "$pw2" ]] && break
+			say "Those did not match, or were empty. Try again."
+		done
+		mkdir -p "$(dirname "$target")"
+		(umask 077 && printf '%s' "$pw" | mkpasswd -s >"$target") ||
+			die "Could not write the password for $name. The disks are set up, but nothing was installed."
+		ok "Wrote the password hash for $name to $file."
+	done
+}
+
 # asked before the dataset loop, whose stdin is the plan rather than the terminal
 ask_restore() {
 	local ds="$1" path
@@ -874,6 +957,9 @@ handle_hardware_config() {
 	say "Recording the disk layout that was just created."
 	nixos-generate-config --root /mnt --dir "$generated" >/dev/null 2>&1 ||
 		die "nixos-generate-config failed. The disks are set up; nothing has been installed."
+
+	# the system comes from the host's metadata, and the shared pkgs makes nixpkgs.hostPlatform read-only
+	sed -i '/nixpkgs\.hostPlatform/d' "$generated/hardware-configuration.nix"
 
 	# nixos-generate-config resolves by-uuid before by-label, and a uuid does not survive moving the disk
 	local gen="$generated/hardware-configuration.nix" mp lbl
@@ -1008,6 +1094,7 @@ fi
 
 require_install_tools
 apply_plan
+set_passwords
 handle_hardware_config
 
 blank
