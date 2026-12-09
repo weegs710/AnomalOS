@@ -1,12 +1,13 @@
 {
+  lib,
   config,
   pkgs,
-  only,
   ...
 }: let
   username = config.mySystem.user.name;
-in
-  only.gate {tags = ["dev"];} {
+in {
+  options.mySystem.servers.enable = lib.mkEnableOption "servers";
+  config = lib.mkIf config.mySystem.servers.enable {
     users.users.${username}.packages = [pkgs.miniserve];
 
     # per-user units: a global systemd.user.services also runs in the greeter's manager, where /home/${username} is unreadable
@@ -23,4 +24,5 @@ in
         };
       };
     };
-  }
+  };
+}

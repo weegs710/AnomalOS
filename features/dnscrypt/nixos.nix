@@ -1,7 +1,11 @@
-{only, ...}: let
+{
+  config,
+  lib,
+  ...
+}: let
   dnsDir = "/var/lib/dnscrypt-proxy";
 in {
-  config = only.gate {tags = ["server"];} {
+  config = lib.mkIf config.services.dnscrypt-proxy.enable {
     networking.nameservers = [
       "127.0.0.1"
       "::1"
@@ -12,7 +16,6 @@ in {
       unbound.enable = false;
 
       dnscrypt-proxy = {
-        enable = true;
         settings = {
           # AdGuard Home owns :53 on every bind
           listen_addresses = [

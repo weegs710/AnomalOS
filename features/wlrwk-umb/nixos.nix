@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  only,
   ...
 }: let
   username = config.mySystem.user.name;
@@ -218,8 +217,9 @@
         ];
       };
   };
-in
-  only.gate {tags = ["desktop"];} {
+in {
+  options.mySystem.wlrwk-umb.enable = lib.mkEnableOption "wlrwk-umb";
+  config = lib.mkIf config.mySystem.wlrwk-umb.enable {
     users.users.${username}.packages = [
       pkgs.wlr-which-key
     ];
@@ -232,4 +232,5 @@ in
           }
       )
       menus;
-  }
+  };
+}

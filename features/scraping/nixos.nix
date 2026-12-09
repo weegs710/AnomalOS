@@ -1,7 +1,7 @@
 {
+  lib,
   config,
   pkgs,
-  only,
   ...
 }: let
   scrapingLib = ''
@@ -633,8 +633,9 @@
         }
     }
   '';
-in
-  only.gate {tags = ["desktop"];} {
+in {
+  options.mySystem.scraping.enable = lib.mkEnableOption "scraping";
+  config = lib.mkIf config.mySystem.scraping.enable {
     users.users.${config.mySystem.user.name}.packages = [pkgs.yt-dlp];
 
     environment.shellAliases = {
@@ -654,4 +655,5 @@ in
       ".config/yoink"
       ".config/snag"
     ];
-  }
+  };
+}

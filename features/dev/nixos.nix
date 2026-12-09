@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  only,
   ...
 }: let
   # installed at build time: an eval-time readFile of the src is an IFD, and evaltime (no substituters) cannot fetch it after a bump
@@ -55,54 +54,57 @@
   '';
 in
   # gated so a host without the dev tag skips this bundle instead of carrying the toolchain
-  only.gate {tags = ["dev"];} {
-    programs = {
-      tmux.enable = true;
-      wireshark = {
-        enable = true;
-        package = pkgs.wireshark;
+  {
+    options.mySystem.dev.enable = lib.mkEnableOption "dev";
+    config = lib.mkIf config.mySystem.dev.enable {
+      programs = {
+        tmux.enable = true;
+        wireshark = {
+          enable = true;
+          package = pkgs.wireshark;
+        };
+        direnv = {
+          enable = true;
+          silent = true;
+          direnvrcExtra = ''
+            warn_timeout=0
+            hide_env_diff=true
+          '';
+        };
       };
-      direnv = {
-        enable = true;
-        silent = true;
-        direnvrcExtra = ''
-          warn_timeout=0
-          hide_env_diff=true
-        '';
-      };
-    };
 
-    users.users.${config.mySystem.user.name}.packages = with pkgs; [
-      cargo
-      clippy
-      gh
-      hyperfine
-      jq
-      nodejs
-      python3
-      ripgrep
-      rust-analyzer
-      rustc
-      rustfmt
-      dprintmd
-      typescript
-      claude-code
-      claudeLauncher
-      ns
-    ];
-
-    environment.shellAliases = {
-      ccl = "claude-launcher";
-    };
-
-    preservation.preserveAt."/persist".users.${config.mySystem.user.name} = {
-      directories = [
-        ".claude"
-        ".config/gh"
-        ".local/share/direnv"
+      users.users.${config.mySystem.user.name}.packages = with pkgs; [
+        cargo
+        clippy
+        gh
+        hyperfine
+        jq
+        nodejs
+        python3
+        ripgrep
+        rust-analyzer
+        rustc
+        rustfmt
+        dprintmd
+        typescript
+        claude-code
+        claudeLauncher
+        ns
       ];
-      files = [".claude.json"];
-    };
 
-    preservation.preserveAt."/cache".users.${config.mySystem.user.name}.directories = [".cargo"];
+      environment.shellAliases = {
+        ccl = "claude-launcher";
+      };
+
+      preservation.preserveAt."/persist".users.${config.mySystem.user.name} = {
+        directories = [
+          ".claude"
+          ".config/gh"
+          ".local/share/direnv"
+        ];
+        files = [".claude.json"];
+      };
+
+      preservation.preserveAt."/cache".users.${config.mySystem.user.name}.directories = [".cargo"];
+    };
   }

@@ -1,14 +1,12 @@
 {
   config,
   lib,
-  only,
   ...
 }: let
   dnscrypt = "127.0.0.1:5300";
 in
-  only.gate {tags = ["server"];} {
+  lib.mkIf config.services.adguardhome.enable {
     services.adguardhome = {
-      enable = true;
       mutableSettings = true;
 
       settings = {

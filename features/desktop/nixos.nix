@@ -1,7 +1,7 @@
 {
+  lib,
   config,
   pkgs,
-  only,
   ...
 }: let
   gpartedWithTools = pkgs.gparted.override {withAllTools = true;};
@@ -72,127 +72,130 @@
     '';
 in
   # gated so a headless host skips the whole desktop bundle rather than pulling GUI packages it never starts
-  only.gate {tags = ["desktop"];} {
-    users.users.${config.mySystem.user.name}.packages = with pkgs; [
-      adwaita-icon-theme
-      cachix
-      tutaNoKeyring
-      zathura
-      file-roller
-      gpartedWithTools
-      gpartedSafe
-      libGL
-      libnotify
-      libportal
-      libx11
-      libxcursor
-      libxi
-      libxinerama
-      libxrandr
-      libxxf86vm
-      lm_sensors
-      mesa
-      qview
-      tremc
-      ueberzugppNoFits
-      unzipNLS
-      xdg-dbus-proxy
-      ffmpeg
-    ];
-
-    # an app listed here never writes its own launcher, which would shadow the system one and pin a path gc removes
-    hjem.users.${config.mySystem.user.name}.xdg.config.files."tuta_integration/no_integration" = {
-      text = "${tutaUnpacked}/tutanota-desktop\n";
-      # tuta ignores a list it cannot write, so a store link will not do
-      type = "copy";
-      permissions = "0644";
-    };
-
-    programs.appimage = {
-      enable = true;
-      binfmt = true;
-    };
-
-    environment.shellAliases = {
-      gparted = "gparted-safe";
-    };
-
-    fonts.packages = with pkgs.nerd-fonts;
-      [
-        dejavu-sans-mono
-        jetbrains-mono
-        fira-code
-        terminess-ttf
-        hack
-        iosevka
-      ]
-      ++ [
-        pkgs.noto-fonts-color-emoji
-        spaceGroteskNerd
-        spaceMonoLigatures
+  {
+    options.mySystem.desktop.enable = lib.mkEnableOption "desktop";
+    config = lib.mkIf config.mySystem.desktop.enable {
+      users.users.${config.mySystem.user.name}.packages = with pkgs; [
+        adwaita-icon-theme
+        cachix
+        tutaNoKeyring
+        zathura
+        file-roller
+        gpartedWithTools
+        gpartedSafe
+        libGL
+        libnotify
+        libportal
+        libx11
+        libxcursor
+        libxi
+        libxinerama
+        libxrandr
+        libxxf86vm
+        lm_sensors
+        mesa
+        qview
+        tremc
+        ueberzugppNoFits
+        unzipNLS
+        xdg-dbus-proxy
+        ffmpeg
       ];
 
-    fonts.fontconfig.defaultFonts = {
-      sansSerif = ["SpaceGrotesk Nerd Font Propo"];
-      monospace = ["SpaceMono Nerd Font Mono"];
-    };
-
-    preservation.preserveAt."/persist".users.${config.mySystem.user.name}.directories = [
-      ".config/qView"
-      ".config/zathura"
-      ".config/cachix"
-      ".local/share/zathura"
-      ".local/share/bluetui"
-    ];
-
-    programs.gpu-screen-recorder.enable = true;
-    programs.gnome-disks.enable = true;
-
-    hardware.bluetooth.enable = true;
-    hardware.bluetooth.settings.General.Experimental = true;
-
-    services.blueman.enable = true;
-    services.upower.enable = true;
-    services.udisks2.enable = true;
-    services.gvfs.enable = true;
-    services.locate = {
-      enable = true;
-      # the db is ~60M; plocate reads a compiled-in /var/cache/locatedb, so that path links to disk
-      output = "/cache/var/cache/locatedb";
-    };
-    systemd.tmpfiles.rules = ["L+ /var/cache/locatedb - - - - /cache/var/cache/locatedb"];
-    services.speechd.enable = false; # pulled in as a gnome dependency, not needed
-
-    services.displayManager = {
-      defaultSession = "umbriel";
-      noctalia-greeter = {
-        enable = true;
-        # Stock greeter answers the first PAM prompt with an empty submit, which starves pam_unix's fallback behind the u2f cue.
-        # See: https://github.com/noctalia-dev/noctalia-greeter/issues/90
-        package = pkgs.noctalia-greeter.overrideAttrs (old: {
-          patches = (old.patches or []) ++ [./noctalia-greeter-empty-submit-patch];
-        });
-        settings = {
-          session.default = "Umbriel";
-          auth.allow_empty_password = true;
-        };
-        # noctalia auto-syncs on every wallpaper rotation, which would otherwise demand auth each time
-        passwordlessSyncUsers = [config.mySystem.user.name];
+      # an app listed here never writes its own launcher, which would shadow the system one and pin a path gc removes
+      hjem.users.${config.mySystem.user.name}.xdg.config.files."tuta_integration/no_integration" = {
+        text = "${tutaUnpacked}/tutanota-desktop\n";
+        # tuta ignores a list it cannot write, so a store link will not do
+        type = "copy";
+        permissions = "0644";
       };
+
+      programs.appimage = {
+        enable = true;
+        binfmt = true;
+      };
+
+      environment.shellAliases = {
+        gparted = "gparted-safe";
+      };
+
+      fonts.packages = with pkgs.nerd-fonts;
+        [
+          dejavu-sans-mono
+          jetbrains-mono
+          fira-code
+          terminess-ttf
+          hack
+          iosevka
+        ]
+        ++ [
+          pkgs.noto-fonts-color-emoji
+          spaceGroteskNerd
+          spaceMonoLigatures
+        ];
+
+      fonts.fontconfig.defaultFonts = {
+        sansSerif = ["SpaceGrotesk Nerd Font Propo"];
+        monospace = ["SpaceMono Nerd Font Mono"];
+      };
+
+      preservation.preserveAt."/persist".users.${config.mySystem.user.name}.directories = [
+        ".config/qView"
+        ".config/zathura"
+        ".config/cachix"
+        ".local/share/zathura"
+        ".local/share/bluetui"
+      ];
+
+      programs.gpu-screen-recorder.enable = true;
+      programs.gnome-disks.enable = true;
+
+      hardware.bluetooth.enable = true;
+      hardware.bluetooth.settings.General.Experimental = true;
+
+      services.blueman.enable = true;
+      services.upower.enable = true;
+      services.udisks2.enable = true;
+      services.gvfs.enable = true;
+      services.locate = {
+        enable = true;
+        # the db is ~60M; plocate reads a compiled-in /var/cache/locatedb, so that path links to disk
+        output = "/cache/var/cache/locatedb";
+      };
+      systemd.tmpfiles.rules = ["L+ /var/cache/locatedb - - - - /cache/var/cache/locatedb"];
+      services.speechd.enable = false; # pulled in as a gnome dependency, not needed
+
+      services.displayManager = {
+        defaultSession = "umbriel";
+        noctalia-greeter = {
+          enable = true;
+          # Stock greeter answers the first PAM prompt with an empty submit, which starves pam_unix's fallback behind the u2f cue.
+          # See: https://github.com/noctalia-dev/noctalia-greeter/issues/90
+          package = pkgs.noctalia-greeter.overrideAttrs (old: {
+            patches = (old.patches or []) ++ [./noctalia-greeter-empty-submit-patch];
+          });
+          settings = {
+            session.default = "Umbriel";
+            auth.allow_empty_password = true;
+          };
+          # noctalia auto-syncs on every wallpaper rotation, which would otherwise demand auth each time
+          passwordlessSyncUsers = [config.mySystem.user.name];
+        };
+      };
+
+      # ids pinned for users owning persisted state so allocation order can never reassign them
+      users.users.greeter.uid = 984;
+      users.groups.greeter.gid = 979;
+
+      preservation.preserveAt."/persist".directories = [
+        # sync.toml + wallpaper copies, so the greeter boots wearing the last synced look
+        {
+          directory = "/var/lib/noctalia-greeter";
+          user = "greeter";
+          group = "greeter";
+          mode = "0750";
+        }
+        "/var/lib/bluetooth"
+      ];
     };
-
-    # ids pinned for users owning persisted state so allocation order can never reassign them
-    users.users.greeter.uid = 984;
-    users.groups.greeter.gid = 979;
-
-    preservation.preserveAt."/persist".directories = [
-      # sync.toml + wallpaper copies, so the greeter boots wearing the last synced look
-      {
-        directory = "/var/lib/noctalia-greeter";
-        user = "greeter";
-        group = "greeter";
-        mode = "0750";
-      }
-      "/var/lib/bluetooth"
-    ];
   }

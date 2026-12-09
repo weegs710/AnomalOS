@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  only,
   ...
 }: let
   orderedTabs = pkgs.writeText "searx-categories-as-tabs.yml" ''
@@ -19,10 +18,9 @@
       translate: {}
   '';
 in
-  only.gate {tags = ["server"];}
+  lib.mkIf config.services.searx.enable
   {
     services.searx = {
-      enable = true;
       # the built-in server logs every query
       configureUwsgi = true;
       environmentFile = config.age.secrets.searx-secret-key.path;

@@ -3,7 +3,6 @@
   lib,
   pkgs,
   inputs,
-  only,
   ...
 }: let
   username = config.mySystem.user.name;
@@ -28,8 +27,9 @@
       platforms = lib.platforms.linux;
     };
   };
-in
-  only.gate {tags = ["desktop"];} {
+in {
+  options.mySystem.xdg.enable = lib.mkEnableOption "xdg";
+  config = lib.mkIf config.mySystem.xdg.enable {
     users.users.${username}.packages = [
       pkgs.phinger-cursors
       pkgs.adw-gtk3
@@ -78,4 +78,5 @@ in
         "icons/default/index.theme".source = ./index.theme;
       };
     };
-  }
+  };
+}

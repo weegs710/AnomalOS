@@ -1,16 +1,13 @@
 {
-  only = {
-    tags = ["desktop"];
-  };
-  module = {
-    config,
-    inputs,
-    pkgs,
-    ...
-  }: {
-    imports = [inputs.umbriel.nixosModules.default];
+  config,
+  lib,
+  inputs,
+  pkgs,
+  ...
+}: {
+  imports = [inputs.umbriel.nixosModules.default];
 
-    programs.umbriel.enable = true;
+  config = lib.mkIf config.programs.umbriel.enable {
     # dpms-reconnect-hold: the HKC drops HDMI hotplug detect ~11s into dpms-off, and the rebuilt output would otherwise power straight back on.
     # scratchpad-open-fade: a window mapping into a scratchpad had its show fade overwritten by windows_in's duration.
     programs.umbriel.package =

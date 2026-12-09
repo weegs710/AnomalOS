@@ -1,6 +1,6 @@
 {
+  lib,
   config,
-  only,
   pkgs,
   ...
 }: let
@@ -30,9 +30,8 @@
     '';
   };
 in
-  only.gate {tags = ["desktop"];} {
+  lib.mkIf config.programs.obs-studio.enable {
     programs.obs-studio = {
-      enable = true;
       plugins = [
         pkgs.obs-studio-plugins.obs-composite-blur
         # per-application audio, so game sound is captured and local music is not

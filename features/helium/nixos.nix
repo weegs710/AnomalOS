@@ -1,12 +1,13 @@
 {
+  lib,
   config,
   pkgs,
-  only,
   ...
 }: let
   username = config.mySystem.user.name;
-in
-  only.gate {tags = ["desktop"];} {
+in {
+  options.mySystem.helium.enable = lib.mkEnableOption "helium";
+  config = lib.mkIf config.mySystem.helium.enable {
     users.users.${username}.packages = [pkgs.weegsware.helium];
 
     # basename is hard-patched to the reverse-DNS id in chrome_paths_linux.cc, not "helium"; whole dir persisted so future subdirs are auto-covered
@@ -14,4 +15,5 @@ in
     preservation.preserveAt."/persist".users.${username}.directories = [
       ".config/net.imput.helium"
     ];
-  }
+  };
+}

@@ -1,9 +1,9 @@
-# k8s.nix declares mySystem.k8sLab, so disabling it while this file is live breaks eval
 {
-  only = {
-    tags = ["lab"];
-  };
-  module = {
+  config,
+  lib,
+  ...
+}: {
+  config = lib.mkIf config.mySystem.k8sLab.enable {
     mySystem.k8sLab.nodes = {
       cp2 = {
         role = "control-plane";

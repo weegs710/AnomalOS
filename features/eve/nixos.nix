@@ -1,4 +1,5 @@
 {
+  lib,
   config,
   pkgs,
   sources,
@@ -32,22 +33,25 @@
       '';
   });
 in {
-  users.users.${username}.packages = [
-    evelens
-    pyfa
-  ];
+  options.mySystem.eve.enable = lib.mkEnableOption "eve";
+  config = lib.mkIf config.mySystem.eve.enable {
+    users.users.${username}.packages = [
+      evelens
+      pyfa
+    ];
 
-  # config.nu resolves the bare filename relative to itself, so this has to land beside it
-  hjem.users.${username}.xdg.config.files."nushell/eve.nu".source = ./eve.nu;
+    # config.nu resolves the bare filename relative to itself, so this has to land beside it
+    hjem.users.${username}.xdg.config.files."nushell/eve.nu".source = ./eve.nu;
 
-  mySystem.nushell.extraConfig = ''
+    mySystem.nushell.extraConfig = ''
 
-    use eve.nu *
-  '';
+      use eve.nu *
+    '';
 
-  # ESI tokens and the cached SDE are runtime-written, so no module can own them declaratively
-  preservation.preserveAt."/persist".users.${username}.directories = [
-    ".config/EveLens"
-    ".pyfa"
-  ];
+    # ESI tokens and the cached SDE are runtime-written, so no module can own them declaratively
+    preservation.preserveAt."/persist".users.${username}.directories = [
+      ".config/EveLens"
+      ".pyfa"
+    ];
+  };
 }

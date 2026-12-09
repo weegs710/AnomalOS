@@ -1,7 +1,7 @@
 {
+  lib,
   config,
   pkgs,
-  only,
   ...
 }: let
   guard = pkgs.writeShellApplication {
@@ -14,7 +14,7 @@
     text = builtins.readFile ./scratchpad-guard.sh;
   };
 in
-  only.gate {tags = ["desktop"];} {
+  lib.mkIf config.programs.umbriel.enable {
     hjem.users.${config.mySystem.user.name}.systemd.services.umbriel-scratchpad-guard = {
       description = "Put umbriel scratchpad windows back where they were after a monitor reconnect";
       partOf = ["graphical-session.target"];

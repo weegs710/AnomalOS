@@ -4,6 +4,14 @@
   ...
 }: {
   mySystem = {
+    presets = {
+      desktop.enable = true;
+      dev.enable = true;
+      gaming.enable = true;
+      lab.enable = true;
+      server.enable = true;
+    };
+
     user = {
       name = "weegs";
       description = "weegs";

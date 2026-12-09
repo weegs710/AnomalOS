@@ -2,7 +2,6 @@
   config,
   pkgs,
   lib,
-  only,
   ...
 }: let
   username = config.mySystem.user.name;
@@ -24,8 +23,9 @@
       builtins.readFile ./rmpc-lyrics.nu
     );
   };
-in
-  only.gate {tags = ["desktop"];} {
+in {
+  options.mySystem.rmpc.enable = lib.mkEnableOption "rmpc";
+  config = lib.mkIf config.mySystem.rmpc.enable {
     users.users.${username}.packages = [
       pkgs.rmpc
       pkgs.cava
@@ -58,4 +58,5 @@ in
     preservation.preserveAt."/persist".users.${username}.directories = [
       ".local/share/rmpc"
     ];
-  }
+  };
+}

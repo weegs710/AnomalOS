@@ -120,10 +120,13 @@
     };
   };
 in {
-  users.users.${username}.packages = [d2launcher];
+  options.mySystem.d2launcher.enable = lib.mkEnableOption "d2launcher";
+  config = lib.mkIf config.mySystem.d2launcher.enable {
+    users.users.${username}.packages = [d2launcher];
 
-  # wiped every boot under impermanence otherwise; holds the install, wineprefix, and saves
-  preservation.preserveAt."/persist".users.${username}.directories = [
-    ".d2launcher"
-  ];
+    # wiped every boot under impermanence otherwise; holds the install, wineprefix, and saves
+    preservation.preserveAt."/persist".users.${username}.directories = [
+      ".d2launcher"
+    ];
+  };
 }

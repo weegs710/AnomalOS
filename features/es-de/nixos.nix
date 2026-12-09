@@ -77,81 +77,84 @@
       ${pkgs.mame}/opt/mame/bgfx/chains/crt-geom.json > $out/chains/crt-geom.json
   '';
 in {
-  users.users.${username}.packages = [
-    wrappedRetroArch
-    esde
-    pkgs.mame
-    pkgs.azahar
-    # ES-DE's RYUJINX rule searches PATH for a binary named Ryujinx, which is ryubing's
-    pkgs.ryubing
-  ];
+  options.mySystem.es-de.enable = lib.mkEnableOption "es-de";
+  config = lib.mkIf config.mySystem.es-de.enable {
+    users.users.${username}.packages = [
+      wrappedRetroArch
+      esde
+      pkgs.mame
+      pkgs.azahar
+      # ES-DE's RYUJINX rule searches PATH for a binary named Ryujinx, which is ryubing's
+      pkgs.ryubing
+    ];
 
-  hjem.users.${username} = {
-    files = {
-      "ES-DE/custom_systems/es_systems.xml".source = ./custom_systems/es_systems.xml;
-      "ES-DE/custom_systems/es_find_rules.xml".text = lib.replaceStrings ["@USER@"] [username] (
-        builtins.readFile ./custom_systems/es_find_rules.xml
-      );
+    hjem.users.${username} = {
+      files = {
+        "ES-DE/custom_systems/es_systems.xml".source = ./custom_systems/es_systems.xml;
+        "ES-DE/custom_systems/es_find_rules.xml".text = lib.replaceStrings ["@USER@"] [username] (
+          builtins.readFile ./custom_systems/es_find_rules.xml
+        );
 
-      ".mame/mame.ini".text = ''
-        video                bgfx
-        bgfx_screen_chains   crt-geom
-        bgfx_path            ${mameBgfxFlat}
-        mouse                1
-        lightgun             1
-        lightgun_device      mouse
-      '';
+        ".mame/mame.ini".text = ''
+          video                bgfx
+          bgfx_screen_chains   crt-geom
+          bgfx_path            ${mameBgfxFlat}
+          mouse                1
+          lightgun             1
+          lightgun_device      mouse
+        '';
+      };
+
+      xdg.config.files = {
+        # FCEUmm (NES) - docs: https://docs.libretro.com/library/fceumm/
+        "retroarch/config/FCEUmm/FCEUmm.opt".source = ./opts/fceumm.opt;
+
+        # Snes9x (SNES) - docs: https://docs.libretro.com/library/snes9x/
+        "retroarch/config/Snes9x/Snes9x.opt".source = ./opts/snes9x.opt;
+
+        # Mupen64Plus-Next (N64) - docs: https://docs.libretro.com/library/mupen64plus/
+        "retroarch/config/Mupen64Plus-Next/Mupen64Plus-Next.opt".source = ./opts/mupen64plus-next.opt;
+
+        # Gambatte (Game Boy/Color) - docs: https://docs.libretro.com/library/gambatte/
+        "retroarch/config/Gambatte/Gambatte.opt".source = ./opts/gambatte.opt;
+
+        # mGBA (Game Boy Advance) - docs: https://docs.libretro.com/library/mgba/
+        "retroarch/config/mGBA/mGBA.opt".source = ./opts/mgba.opt;
+
+        # melonDS (Nintendo DS / DSi) - docs: https://docs.libretro.com/library/melonds/
+        "retroarch/config/melonDS/melonDS.opt".source = ./opts/melonds.opt;
+
+        # Genesis Plus GX (Genesis/CD/32X) - docs: https://docs.libretro.com/library/genesis_plus_gx/
+        "retroarch/config/Genesis Plus GX/Genesis Plus GX.opt".source = ./opts/genesis-plus-gx.opt;
+
+        # Stella (Atari 2600) - docs: https://docs.libretro.com/library/stella/
+        "retroarch/config/Stella/Stella.opt".source = ./opts/stella.opt;
+
+        # Beetle PCE Fast (TurboGrafx-16) - docs: https://docs.libretro.com/library/beetle_pce_fast/
+        "retroarch/config/Beetle PCE Fast/Beetle PCE Fast.opt".source = ./opts/beetle-pce-fast.opt;
+      };
     };
 
-    xdg.config.files = {
-      # FCEUmm (NES) - docs: https://docs.libretro.com/library/fceumm/
-      "retroarch/config/FCEUmm/FCEUmm.opt".source = ./opts/fceumm.opt;
+    preservation.preserveAt."/persist".users.${username}.directories = [
+      ".config/retroarch"
+      "ES-DE/settings"
+      "ES-DE/gamelists"
+      "ES-DE/downloaded_media"
+      "ES-DE/collections"
+      "ES-DE/themes"
+      "ES-DE/controllers"
+      ".mame"
+      ".config/azahar-emu"
+      ".config/Ryujinx"
+      # azahar keys save paths on program id, not install state, so rom-booted titles save here too
+      ".local/share/azahar-emu"
+    ];
 
-      # Snes9x (SNES) - docs: https://docs.libretro.com/library/snes9x/
-      "retroarch/config/Snes9x/Snes9x.opt".source = ./opts/snes9x.opt;
-
-      # Mupen64Plus-Next (N64) - docs: https://docs.libretro.com/library/mupen64plus/
-      "retroarch/config/Mupen64Plus-Next/Mupen64Plus-Next.opt".source = ./opts/mupen64plus-next.opt;
-
-      # Gambatte (Game Boy/Color) - docs: https://docs.libretro.com/library/gambatte/
-      "retroarch/config/Gambatte/Gambatte.opt".source = ./opts/gambatte.opt;
-
-      # mGBA (Game Boy Advance) - docs: https://docs.libretro.com/library/mgba/
-      "retroarch/config/mGBA/mGBA.opt".source = ./opts/mgba.opt;
-
-      # melonDS (Nintendo DS / DSi) - docs: https://docs.libretro.com/library/melonds/
-      "retroarch/config/melonDS/melonDS.opt".source = ./opts/melonds.opt;
-
-      # Genesis Plus GX (Genesis/CD/32X) - docs: https://docs.libretro.com/library/genesis_plus_gx/
-      "retroarch/config/Genesis Plus GX/Genesis Plus GX.opt".source = ./opts/genesis-plus-gx.opt;
-
-      # Stella (Atari 2600) - docs: https://docs.libretro.com/library/stella/
-      "retroarch/config/Stella/Stella.opt".source = ./opts/stella.opt;
-
-      # Beetle PCE Fast (TurboGrafx-16) - docs: https://docs.libretro.com/library/beetle_pce_fast/
-      "retroarch/config/Beetle PCE Fast/Beetle PCE Fast.opt".source = ./opts/beetle-pce-fast.opt;
-    };
+    # ES-DE's default rom dir is ~/ROMs; symlink it to the collection so es_settings stays ES-DE-owned
+    systemd.user.tmpfiles.users.${username}.rules = [
+      "L+ %h/ROMs - - - - ${config.mySystem.paths.games}/1g1r/ROMs"
+      # --set-shader paths resolve relative to the shader dir, so the slang pack lives here
+      "L+ %h/.config/retroarch/shaders/shaders_slang - - - - ${pkgs.libretro-shaders-slang}/share/libretro/shaders/shaders_slang"
+    ];
   };
-
-  preservation.preserveAt."/persist".users.${username}.directories = [
-    ".config/retroarch"
-    "ES-DE/settings"
-    "ES-DE/gamelists"
-    "ES-DE/downloaded_media"
-    "ES-DE/collections"
-    "ES-DE/themes"
-    "ES-DE/controllers"
-    ".mame"
-    ".config/azahar-emu"
-    ".config/Ryujinx"
-    # azahar keys save paths on program id, not install state, so rom-booted titles save here too
-    ".local/share/azahar-emu"
-  ];
-
-  # ES-DE's default rom dir is ~/ROMs; symlink it to the collection so es_settings stays ES-DE-owned
-  systemd.user.tmpfiles.users.${username}.rules = [
-    "L+ %h/ROMs - - - - ${config.mySystem.paths.games}/1g1r/ROMs"
-    # --set-shader paths resolve relative to the shader dir, so the slang pack lives here
-    "L+ %h/.config/retroarch/shaders/shaders_slang - - - - ${pkgs.libretro-shaders-slang}/share/libretro/shaders/shaders_slang"
-  ];
 }

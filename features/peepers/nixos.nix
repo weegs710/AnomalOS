@@ -1,7 +1,7 @@
 {
+  lib,
   config,
   inputs,
-  only,
   pkgs,
   ...
 }: let
@@ -14,8 +14,9 @@
       sleep 0.5
     done
   '';
-in
-  only.gate {tags = ["desktop"];} {
+in {
+  options.mySystem.peepers.enable = lib.mkEnableOption "peepers";
+  config = lib.mkIf config.mySystem.peepers.enable {
     users.users.${username}.packages = [peepers];
 
     # settings and benchmark history
@@ -72,4 +73,5 @@ in
         '';
       };
     };
-  }
+  };
+}

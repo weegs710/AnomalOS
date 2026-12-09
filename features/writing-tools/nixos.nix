@@ -1,12 +1,14 @@
 {
+  lib,
   config,
-  only,
   ...
 }: let
   username = config.mySystem.user.name;
-in
-  only.gate {tags = ["dev"];} {
+in {
+  options.mySystem.writing-tools.enable = lib.mkEnableOption "writing-tools";
+  config = lib.mkIf config.mySystem.writing-tools.enable {
     hjem.users.${username} = {
       xdg.data.files."pandoc/defaults/defaults.yaml".source = ./pandoc-defaults.yaml;
     };
-  }
+  };
+}

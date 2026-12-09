@@ -2,13 +2,13 @@
   config,
   pkgs,
   lib,
-  only,
   ...
 }: let
   username = config.mySystem.user.name;
   homeDir = config.users.users.${username}.home;
-in
-  only.gate {tags = ["desktop"];} {
+in {
+  options.mySystem.mpd.enable = lib.mkEnableOption "mpd";
+  config = lib.mkIf config.mySystem.mpd.enable {
     # mpd-mpris stays out of the profile: its XDG autostart entry dials :6600 while mpd listens only on the socket, so it fails every login
     users.users.${username}.packages = [
       pkgs.mpd
@@ -66,4 +66,5 @@ in
     preservation.preserveAt."/persist".users.${username}.directories = [
       ".local/share/mpd"
     ];
-  }
+  };
+}

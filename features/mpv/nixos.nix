@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  only,
   ...
 }: let
   username = config.mySystem.user.name;
@@ -10,8 +9,9 @@
   mpv = pkgs.mpv.override {
     mpv-unwrapped = pkgs.mpv-unwrapped.override {lua5_2_compat = pkgs.luajit;};
   };
-in
-  only.gate {tags = ["desktop"];} {
+in {
+  options.mySystem.mpv.enable = lib.mkEnableOption "mpv";
+  config = lib.mkIf config.mySystem.mpv.enable {
     users.users.${username}.packages = [mpv];
 
     hjem.users.${username}.xdg.config.files."mpv/mpv.conf".text =
@@ -22,4 +22,5 @@ in
       ".config/mpv"
       ".local/state/mpv"
     ];
-  }
+  };
+}

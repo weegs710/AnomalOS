@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  only,
   ...
 }: let
   username = config.mySystem.user.name;
@@ -39,8 +38,9 @@
         }
     }
   '';
-in
-  only.gate {tags = ["desktop"];} {
+in {
+  options.mySystem.gajim.enable = lib.mkEnableOption "gajim";
+  config = lib.mkIf config.mySystem.gajim.enable {
     users.users.${username}.packages = [
       gajim
     ];
@@ -63,4 +63,5 @@ in
       ${pkgs.nushell}/bin/nu ${gajimBootstrap}
       chown ${username}: "$data_dir/settings.db" 2>/dev/null || true
     '';
-  }
+  };
+}

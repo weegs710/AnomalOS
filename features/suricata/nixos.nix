@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  only,
   ...
 }: let
   # the VM bridges are no longer firewall-trusted but must stay outside the inline IPS
@@ -9,9 +8,8 @@
     config.networking.firewall.trustedInterfaces ++ lib.attrNames config.networking.firewall.interfaces
   );
 in {
-  config = only.gate {tags = ["server"];} {
+  config = lib.mkIf config.services.suricata.enable {
     services.suricata = {
-      enable = true;
       disabledRules = [
         "2210020"
         "2210029"

@@ -1,19 +1,16 @@
 {
-  only = {
-    tags = ["desktop"];
-  };
-  module = {
-    config,
-    inputs,
-    pkgs,
-    ...
-  }: let
-    username = config.mySystem.user.name;
-  in {
-    imports = [inputs.rummage.nixosModules.default];
+  config,
+  lib,
+  inputs,
+  pkgs,
+  ...
+}: let
+  username = config.mySystem.user.name;
+in {
+  imports = [inputs.rummage.nixosModules.default];
 
+  config = lib.mkIf config.programs.rummage.enable {
     programs.rummage = {
-      enable = true;
       package = pkgs.callPackage "${inputs.rummage}/nix/package.nix" {};
       filePicker.enable = true;
     };

@@ -3,7 +3,6 @@
   inputs,
   lib,
   pkgs,
-  only,
   ...
 }: let
   username = config.mySystem.user.name;
@@ -23,8 +22,9 @@
     "white"
   ];
   hex = lib.removePrefix "#";
-in
-  only.gate {tags = ["desktop"];} {
+in {
+  options.mySystem.noctalia.enable = lib.mkEnableOption "noctalia";
+  config = lib.mkIf config.mySystem.noctalia.enable {
     hjem.extraModules = [inputs.noctalia.hjemModules.default];
 
     # the VT background is slot 0, so it takes kitty's background (pure black under pure_black_dark) to match the terminal
@@ -108,4 +108,5 @@ in
         ./palettes/alliance-tournament-xxi-48-vib.json;
       xdg.config.files."noctalia/palettes/Triglavian.json".source = ./palettes/Triglavian.json;
     };
-  }
+  };
+}

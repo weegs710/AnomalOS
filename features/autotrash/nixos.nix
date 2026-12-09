@@ -1,12 +1,13 @@
 {
+  lib,
   config,
   pkgs,
-  only,
   ...
 }: let
   username = config.mySystem.user.name;
-in
-  only.gate {tags = ["desktop"];} {
+in {
+  options.mySystem.autotrash.enable = lib.mkEnableOption "autotrash";
+  config = lib.mkIf config.mySystem.autotrash.enable {
     users.users.${username}.packages = [
       pkgs.autotrash
       pkgs.udiskie
@@ -50,4 +51,5 @@ in
         };
       };
     };
-  }
+  };
+}

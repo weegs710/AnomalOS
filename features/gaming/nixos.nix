@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  only,
   ...
 }: let
   dmemcg-booster = pkgs.rustPlatform.buildRustPackage {
@@ -30,8 +29,9 @@
     rev = "32b6c127aab294c6f7c79ba7d3a12c717cc67227";
     hash = "sha256-3IQAZNsKXMpBu1ecMdJzoU1EvIW19fS1yOR2MbNUlZw=";
   };
-in
-  only.gate {tags = ["gaming"];} {
+in {
+  options.mySystem.gaming.enable = lib.mkEnableOption "gaming";
+  config = lib.mkIf config.mySystem.gaming.enable {
     programs.nix-ld.enable = true;
 
     hardware.graphics.enable32Bit = true;
@@ -124,4 +124,5 @@ in
       wantedBy = ["default.target"];
       serviceConfig.ExecStart = "${dmemcg-booster}/bin/dmemcg-booster";
     };
-  }
+  };
+}

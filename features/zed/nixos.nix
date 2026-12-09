@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  only,
   ...
 }: let
   username = config.mySystem.user.name;
@@ -34,8 +33,9 @@
         ]
       }
     '';
-in
-  only.gate {tags = ["desktop"];} {
+in {
+  options.mySystem.zed.enable = lib.mkEnableOption "zed";
+  config = lib.mkIf config.mySystem.zed.enable {
     users.users.${username}.packages = [
       zedEditor
       # zed resolves servers/formatters from PATH (which() lookup); nu LSP is nushell itself, marksman self-downloads via its extension
@@ -59,4 +59,5 @@ in
       ".config/zed"
       ".local/share/zed"
     ];
-  }
+  };
+}

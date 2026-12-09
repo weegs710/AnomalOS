@@ -1,7 +1,7 @@
 {
+  lib,
   config,
   pkgs,
-  only,
   ...
 }: let
   # umbriel's XWM mirrors X -> Wayland but never the reverse, so Xwayland clients see no desktop copy
@@ -15,8 +15,9 @@
       printf %s "$new" | ${pkgs.xclip}/bin/xclip -selection clipboard -i
     '
   '';
-in
-  only.gate {tags = ["desktop"];} {
+in {
+  options.mySystem.clipboard-bridge.enable = lib.mkEnableOption "clipboard-bridge";
+  config = lib.mkIf config.mySystem.clipboard-bridge.enable {
     hjem.users.${config.mySystem.user.name}.systemd.services.wl-to-x-clipboard = {
       description = "Mirror the Wayland clipboard onto X11 for Xwayland clients";
       partOf = ["graphical-session.target"];
@@ -35,4 +36,5 @@ in
         RestartSec = 2;
       };
     };
-  }
+  };
+}
