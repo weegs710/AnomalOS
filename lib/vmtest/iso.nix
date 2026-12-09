@@ -18,6 +18,7 @@ let
           nix.settings.experimental-features = [
             "nix-command"
             "flakes"
+            "pipe-operators"
           ];
 
           # headless, so output exists only if it reaches the serial console

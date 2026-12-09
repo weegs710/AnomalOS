@@ -63,7 +63,7 @@ sed 's/fff29759/0000beef/' /root/anomalos/modules/hosts/HX99G/metadata.nix > $NE
 cp /root/anomalos/modules/hosts/HX99G/host.nix $NEW/host.nix
 cp /root/anomalos/modules/hosts/HX99G/zfs.nix $NEW/zfs.nix
 cp /root/hardware.original $NEW/hardware.nix
-chk "VMFRESH is discovered by assemble" "nix eval --raw --file ./assemble.nix nixosConfigurations.VMFRESH.config.networking.hostName --extra-experimental-features 'nix-command flakes' | grep -q VMFRESH"
+chk "VMFRESH is discovered by assemble" "nix eval --raw --file ./assemble.nix nixosConfigurations.VMFRESH.config.networking.hostName --extra-experimental-features 'nix-command flakes pipe-operators' | grep -q VMFRESH"
 rm -f $NEW/hardware.nix
 printf 'VMFRESH\n1\n2\nn\n' | ./install.sh --save-plan /root/plan2.json > /root/c4a.log 2>&1
 echo "  plan-for-fresh-host exit: $?"

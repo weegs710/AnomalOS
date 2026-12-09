@@ -29,7 +29,7 @@ done
 echo "-- can nix evaluate the config from the share? --"
 if out=$(nix eval --raw --file /mnt/repo/assemble.nix \
       nixosConfigurations.HX99G.config.networking.hostName \
-      --extra-experimental-features "nix-command flakes" 2>&1); then
+      --extra-experimental-features "nix-command flakes pipe-operators" 2>&1); then
   echo "  OK   nix eval -> $out"
 else
   echo "  FAIL nix eval"

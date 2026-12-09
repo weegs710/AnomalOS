@@ -114,6 +114,7 @@ let
           nix.settings.experimental-features = [
             "nix-command"
             "flakes"
+            "pipe-operators"
           ];
 
           # graphical-gnome sets this without mkDefault, so extending the dash means restating its entries

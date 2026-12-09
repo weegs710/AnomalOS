@@ -44,7 +44,7 @@ cat > $NEW/host.nix <<'NIX'
 }
 NIX
 
-chk "VMTEST is discovered"  "nix eval --raw --file ./assemble.nix nixosConfigurations.VMTEST.config.networking.hostName --extra-experimental-features 'nix-command flakes' | grep -q VMTEST"
+chk "VMTEST is discovered"  "nix eval --raw --file ./assemble.nix nixosConfigurations.VMTEST.config.networking.hostName --extra-experimental-features 'nix-command flakes pipe-operators' | grep -q VMTEST"
 
 echo
 echo "-- plan --"

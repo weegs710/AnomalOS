@@ -27,7 +27,7 @@ sed 's/"nvme"/"nvme" "virtio_blk" "virtio_pci" "virtio_scsi"/' modules/hosts/HX9
 chk "hardware.nix exists"        "test -f $NEW/hardware.nix"
 chk "and it has no /boot"        "! grep -q 'fileSystems\..\"/boot\"' $NEW/hardware.nix"
 echo "  mounts it declares:"
-nix eval --json --file ./lib/requirements.nix --apply 'f: (f "NOBOOT").mountPoints' --extra-experimental-features 'nix-command flakes' 2>&1 | tail -1 | sed 's/^/     /'
+nix eval --json --file ./lib/requirements.nix --apply 'f: (f "NOBOOT").mountPoints' --extra-experimental-features 'nix-command flakes pipe-operators' 2>&1 | tail -1 | sed 's/^/     /'
 
 echo
 echo "-- plan --"
