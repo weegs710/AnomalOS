@@ -32,7 +32,6 @@
         MaxAuthTries = 3;
         ClientAliveInterval = 300;
         ClientAliveCountMax = 2;
-        AllowUsers = [config.mySystem.user.name];
         X11Forwarding = false;
         PrintMotd = false;
         PermitEmptyPasswords = false;

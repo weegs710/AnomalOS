@@ -14,7 +14,6 @@
     settings = {
       jobserver = true;
       warn-dirty = false;
-      trusted-users = [config.mySystem.user.name];
       experimental-features = [
         "nix-command"
         "flakes"
@@ -68,13 +67,4 @@
   };
 
   environment.systemPackages = [pkgs.git];
-
-  users.users.${config.mySystem.user.name}.packages = with pkgs; [
-    nh
-    wget
-  ];
-
-  preservation.preserveAt."/persist".users.${config.mySystem.user.name}.directories = [
-    ".local/state/nix-output-monitor"
-  ];
 }

@@ -1,18 +1,18 @@
 {
-  config,
+  osConfig,
   pkgs,
   ...
 }: {
-  users.users.${config.mySystem.user.name}.packages =
+  packages =
     [
-      config.mySystem.btopPackage
+      osConfig.mySystem.btopPackage
     ]
     ++ (with pkgs; [
       pulsemixer
       libqalculate
     ]);
 
-  preservation.preserveAt."/persist".users.${config.mySystem.user.name}.directories = [
+  persist."/persist".directories = [
     ".config/btop"
     ".config/qalculate"
     ".local/share/qalculate"

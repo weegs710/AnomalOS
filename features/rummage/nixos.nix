@@ -4,9 +4,7 @@
   inputs,
   pkgs,
   ...
-}: let
-  username = config.mySystem.user.name;
-in {
+}: {
   imports = [inputs.rummage.nixosModules.default];
 
   config = lib.mkIf config.programs.rummage.enable {
@@ -14,31 +12,5 @@ in {
       package = pkgs.callPackage "${inputs.rummage}/nix/package.nix" {};
       filePicker.enable = true;
     };
-
-    # rummage finds extractors on PATH; plain _7zz lacks the rar codec, and file-roller refuses encrypted 7z and rar
-    users.users.${username}.packages = [pkgs._7zz-rar];
-
-    hjem.users.${username}.xdg.config.files = {
-      # read from the package so the template moves with every bump; ~ because output_path does not expand $HOME
-      "noctalia/rummage.toml" = {
-        type = "copy";
-        source = pkgs.writeText "noctalia-rummage.toml" ''
-          [theme.templates.user.rummage]
-          input_path  = "${config.programs.rummage.package}/share/rummage/noctalia/rummage"
-          output_path = "~/.config/rummage/colors.toml"
-        '';
-      };
-
-      "rummage/config.toml" = {
-        type = "copy";
-        source = ./config.toml;
-      };
-    };
-
-    # noctalia writes colors.toml beside the linked config
-    preservation.preserveAt."/persist".users.${username}.directories = [
-      ".config/rummage"
-      ".local/state/rummage"
-    ];
   };
 }

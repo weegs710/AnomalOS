@@ -2,35 +2,41 @@
   config,
   lib,
   ...
-}: let
-  inherit (lib) filter hasInfix mkOption;
-in {
-  options = {
-    warnings = mkOption {
-      apply = filter (w: !(hasInfix "If multiple of these password options are set at the same time" w));
+}: {
+  options.mySystem.users.weegs.enable = lib.mkEnableOption "the weegs user and his hjem home";
+
+  config = lib.mkIf config.mySystem.users.weegs.enable {
+    users.users.weegs = {
+      isNormalUser = true;
+      initialPassword = "password";
+      hashedPasswordFile = "/persist/etc/shadow/weegs";
+      description = "weegs";
+      extraGroups =
+        [
+          "networkmanager"
+          "wheel"
+          "wireshark"
+        ]
+        ++ lib.optional config.mySystem.media-stack.enable "media";
     };
-  };
 
-  config = {
-    users = {
-      mutableUsers = false;
-      # Keep bash as login shell (POSIX-compliant, proper env setup)
-      # Auto-exec into nushell for interactive sessions (see programs.bash below)
+    hjem.users.weegs.imports = [./hjem.nix];
 
-      users = {
-        root = {
-          initialPassword = "password";
-          hashedPasswordFile = "/persist/etc/shadow/root";
-        };
+    services.openssh.settings.AllowUsers = ["weegs"];
+    nix.settings.trusted-users = ["weegs"];
+    programs.shop.clone = "${config.users.users.weegs.home}/repo/nixpkgs.git";
 
-        ${config.mySystem.user.name} = {
-          isNormalUser = true;
-          initialPassword = "password";
-          hashedPasswordFile = "/persist/etc/shadow/${config.mySystem.user.name}";
-          description = config.mySystem.user.description;
-          extraGroups = config.mySystem.user.extraGroups;
-        };
-      };
+    age.secrets = {
+      disroot-xmpp-password.owner = "weegs";
+      github-token.owner = "weegs";
     };
+
+    mySystem = {
+      paths.music = "/persist/home/weegs/Music";
+      win11Vm.kiosk.user = "weegs";
+    };
+
+    # Pure-tack: nh reads NH_FILE instead of NH_FLAKE; NH_ATTRP is derived from the host directory name
+    environment.variables.NH_FILE = "${config.users.users.weegs.home}/repo/public/anomalos/assemble.nix";
   };
 }

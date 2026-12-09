@@ -1,8 +1,4 @@
-{
-  config,
-  pkgs,
-  ...
-}: let
+{pkgs, ...}: let
   logo = ../../assets/weegs710.webp;
   configFile = pkgs.writeText "fastfetch-config.jsonc" ''
         {
@@ -151,5 +147,5 @@
     meta.mainProgram = "fastfetch";
   };
 in {
-  users.users.${config.mySystem.user.name}.packages = [wrappedFastfetch];
+  packages = [wrappedFastfetch];
 }

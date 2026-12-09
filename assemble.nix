@@ -102,6 +102,7 @@ sprinkles.new {
             {
               nixpkgs.pkgs = pkgs;
               _module.args.sources = pkgs.weegsware.sources;
+              hjem.extraModules = lib.attrValues features.hjemModules;
             }
           ];
       };

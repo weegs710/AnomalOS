@@ -1,8 +1,4 @@
-{
-  config,
-  pkgs,
-  ...
-}: {
+{pkgs, ...}: {
   security.pam.u2f = {
     enable = true;
     settings = {
@@ -27,10 +23,4 @@
     };
     pcscd.enable = true;
   };
-
-  users.users.${config.mySystem.user.name}.packages = [pkgs.yubikey-manager];
-
-  preservation.preserveAt."/persist".users.${config.mySystem.user.name}.directories = [
-    ".config/Yubico"
-  ];
 }

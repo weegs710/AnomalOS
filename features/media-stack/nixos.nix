@@ -2,14 +2,11 @@
   config,
   lib,
   ...
-}: let
-  username = config.mySystem.user.name;
-in {
+}: {
   options.mySystem.media-stack.enable = lib.mkEnableOption "media-stack";
   config = lib.mkIf config.mySystem.media-stack.enable {
     # ids pinned for users owning persisted state so allocation order can never reassign them
     users.groups.media.gid = 996;
-    users.users.${username}.extraGroups = ["media"];
 
     # setgid bits ensure new files inherit media group across services
     systemd.tmpfiles.rules = [

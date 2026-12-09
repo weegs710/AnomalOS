@@ -4,31 +4,7 @@
   pkgs,
   ...
 }: let
-  username = config.mySystem.user.name;
-  secret = config.age.secrets.obs-websocket-password.path;
-
-  # obs rewrites this file itself, so only the server keys are set and everything else is left to it;
-  # --rawfile keeps the password out of the jq command line
-  seedWebsocket = pkgs.writeShellApplication {
-    name = "obs-websocket-seed";
-    runtimeInputs = [pkgs.jq];
-    text = ''
-      cfg="$HOME/.config/obs-studio/plugin_config/obs-websocket/config.json"
-      mkdir -p "$(dirname "$cfg")"
-      [ -s "$cfg" ] || echo '{}' > "$cfg"
-      tmp=$(mktemp "$cfg.XXXXXX")
-      jq --rawfile pw ${secret} '. + {
-        first_load: false,
-        server_enabled: true,
-        server_port: 4455,
-        alerts_enabled: false,
-        auth_required: true,
-        server_password: ($pw | rtrimstr("\n"))
-      }' "$cfg" > "$tmp"
-      chmod 600 "$tmp"
-      mv "$tmp" "$cfg"
-    '';
-  };
+  homes = lib.filterAttrs (_: home: home.enable) config.hjem.users;
 in
   lib.mkIf config.programs.obs-studio.enable {
     programs.obs-studio = {
@@ -41,18 +17,7 @@ in
 
     age.secrets.obs-websocket-password = {
       file = ../../secrets/obs-websocket-password.age;
-      owner = username;
-    };
-
-    # scene collections, profiles and the websocket config; the root is a tmpfs
-    preservation.preserveAt."/persist".users.${username}.directories = [".config/obs-studio"];
-
-    hjem.users.${username}.systemd.services.obs-websocket-seed = {
-      description = "point obs-websocket at the agenix password";
-      wantedBy = ["graphical-session.target"];
-      serviceConfig = {
-        Type = "oneshot";
-        ExecStart = "${seedWebsocket}/bin/obs-websocket-seed";
-      };
+      # the seed unit runs as the home's user, so the secret must be readable by it
+      owner = lib.mkMerge (lib.mapAttrsToList (name: _: name) homes);
     };
   }

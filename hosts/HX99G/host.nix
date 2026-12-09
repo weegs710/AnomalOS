@@ -1,25 +1,13 @@
-{
-  config,
-  pkgs,
-  ...
-}: {
+{pkgs, ...}: {
   mySystem = {
+    users.weegs.enable = true;
+
     presets = {
       desktop.enable = true;
       dev.enable = true;
       gaming.enable = true;
       lab.enable = true;
       server.enable = true;
-    };
-
-    user = {
-      name = "weegs";
-      description = "weegs";
-      extraGroups = [
-        "networkmanager"
-        "wheel"
-        "wireshark"
-      ];
     };
 
     display = {
@@ -47,11 +35,6 @@
       };
       kiosk.enable = true;
     };
-  };
-
-  # Pure-tack: nh reads NH_FILE instead of NH_FLAKE; NH_ATTRP is derived from the host directory name
-  environment.variables = {
-    NH_FILE = "${config.users.users.${config.mySystem.user.name}.home}/repo/public/anomalos/assemble.nix";
   };
 
   system.stateVersion = "24.11";

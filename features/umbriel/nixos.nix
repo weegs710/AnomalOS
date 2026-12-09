@@ -40,12 +40,6 @@
       ];
     };
 
-    users.users.${config.mySystem.user.name}.packages = with pkgs; [
-      wl-clipboard
-      grim
-      satty
-    ];
-
     environment.sessionVariables = {
       NIXOS_OZONE_WL = "1";
       # GTK3 apps bypass xdg-portal for file dialogs without this

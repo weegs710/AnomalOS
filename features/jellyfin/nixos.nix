@@ -58,7 +58,7 @@ in
 
     # the 700 home dir blocks jellyfin from reaching ~/Music directly
     fileSystems."/mnt/media/music" = {
-      device = "/persist/home/${config.mySystem.user.name}/Music";
+      device = config.mySystem.paths.music;
       fsType = "none";
       options = [
         "bind"

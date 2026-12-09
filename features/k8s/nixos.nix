@@ -436,18 +436,5 @@ in {
       labReset
       labUp
     ];
-
-    users.users.${config.mySystem.user.name}.packages = with pkgs; [
-      cloud-utils
-      cri-tools
-      etcd
-      k9s
-      kubectl
-      kubectx
-      kubernetes-helm
-      kustomize
-      stern
-      yq-go
-    ];
   };
 }

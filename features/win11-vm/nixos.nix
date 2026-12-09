@@ -6,7 +6,6 @@
   ...
 }: let
   cfg = config.mySystem.win11Vm;
-  user = config.mySystem.user.name;
 
   diskPath = "${cfg.stateDir}/${cfg.name}.qcow2";
 
@@ -188,6 +187,11 @@ in {
     kiosk = {
       enable = lib.mkEnableOption "a fullscreen viewer for the VM on its own VT, started at boot and waiting for the VM to run";
 
+      user = lib.mkOption {
+        type = lib.types.str;
+        description = "User whose kiosk session may manage the VM without a polkit prompt.";
+      };
+
       vt = lib.mkOption {
         type = lib.types.ints.between 7 12;
         default = 7;
@@ -214,7 +218,7 @@ in {
     # the kiosk has no polkit agent, so only its own logind session skips the libvirt auth prompt
     security.polkit.extraConfig = lib.mkIf cfg.kiosk.enable ''
       polkit.addRule(function(action, subject) {
-        if (action.id != "org.libvirt.unix.manage" || subject.user != "${user}" || !subject.session) {
+        if (action.id != "org.libvirt.unix.manage" || subject.user != "${cfg.kiosk.user}" || !subject.session) {
           return polkit.Result.NOT_HANDLED;
         }
         try {
@@ -254,7 +258,7 @@ in {
       };
       serviceConfig = {
         ExecStart = lib.getExe kioskRun;
-        User = user;
+        User = cfg.kiosk.user;
         Restart = "always";
         RestartSec = 2;
         IgnoreSIGPIPE = "no";
