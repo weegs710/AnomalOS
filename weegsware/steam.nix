@@ -1,8 +1,10 @@
-{ pkgs, inputs, ... }:
-let
-  millennium = inputs.millennium.packages.${pkgs.stdenv.hostPlatform.system}.millennium;
-in
 {
+  pkgs,
+  inputs,
+  ...
+}: let
+  millennium = inputs.millennium.packages.${pkgs.stdenv.hostPlatform.system}.millennium;
+in {
   steam = pkgs.steam.override {
     extraArgs = "-nobigpicture";
 

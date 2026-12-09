@@ -2,11 +2,9 @@
   config,
   pkgs,
   ...
-}:
-let
+}: let
   username = config.mySystem.user.name;
-in
-{
+in {
   services.navidrome = {
     enable = true;
     settings = {
@@ -25,5 +23,5 @@ in
   users.users.navidrome.uid = 995;
   users.groups.navidrome.gid = 995;
 
-  preservation.preserveAt."/persist".directories = [ "/var/lib/navidrome" ];
+  preservation.preserveAt."/persist".directories = ["/var/lib/navidrome"];
 }

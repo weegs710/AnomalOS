@@ -2,14 +2,12 @@
   config,
   lib,
   ...
-}:
-let
+}: let
   username = config.mySystem.user.name;
-in
-{
+in {
   # ids pinned for users owning persisted state so allocation order can never reassign them
   users.groups.media.gid = 996;
-  users.users.${username}.extraGroups = [ "media" ];
+  users.users.${username}.extraGroups = ["media"];
 
   # setgid bits ensure new files inherit media group across services
   systemd.tmpfiles.rules = [
@@ -28,13 +26,13 @@ in
   services.radarr = {
     enable = true;
     group = "media";
-    environmentFiles = [ config.age.secrets.radarr-env.path ];
+    environmentFiles = [config.age.secrets.radarr-env.path];
   };
 
   services.sonarr = {
     enable = true;
     group = "media";
-    environmentFiles = [ config.age.secrets.sonarr-env.path ];
+    environmentFiles = [config.age.secrets.sonarr-env.path];
   };
 
   services.prowlarr.enable = true;
@@ -105,7 +103,7 @@ in
           ];
           custom_formats = [
             {
-              trash_ids = [ "4a3b087eea2ce012fcc1ce319259a3be" ]; # Anime Dual Audio
+              trash_ids = ["4a3b087eea2ce012fcc1ce319259a3be"]; # Anime Dual Audio
               assign_scores_to = [
                 {
                   name = "HD Bluray + WEB";
@@ -143,7 +141,7 @@ in
           ];
           custom_formats = [
             {
-              trash_ids = [ "418f50b10f1907201b6cfdf881f467b7" ]; # Anime Dual Audio
+              trash_ids = ["418f50b10f1907201b6cfdf881f467b7"]; # Anime Dual Audio
               assign_scores_to = [
                 {
                   name = "WEB-1080p";

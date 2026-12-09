@@ -1,10 +1,11 @@
 # Plain devshell (was a flake-parts perSystem). Enter with: nix-shell devshell.nix
 {
-  pkgs ? import (import ./.tack).nixpkgs {
-    system = "x86_64-linux";
-    config.allowUnfree = true;
-  },
-  weegsware ? (import ./assemble.nix { }).packages."x86_64-linux",
+  pkgs ?
+    import (import ./.tack).nixpkgs {
+      system = "x86_64-linux";
+      config.allowUnfree = true;
+    },
+  weegsware ? (import ./assemble.nix {}).packages."x86_64-linux",
 }:
 pkgs.mkShell {
   # wrapped nu so editor terminals loading this devshell keep atuin/zoxide/etc on PATH; bare pkgs.nushell shadows it and breaks the atuin hooks

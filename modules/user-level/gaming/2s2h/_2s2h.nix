@@ -2,14 +2,14 @@
   config,
   pkgs,
   ...
-}:
-let
+}: let
   username = config.mySystem.user.name;
 
   shipHome = ".local/share/2ship2harkinian";
 
   sources = import ../../../../_sources/generated.nix {
-    inherit (pkgs)
+    inherit
+      (pkgs)
       fetchgit
       fetchurl
       fetchFromGitHub
@@ -20,7 +20,7 @@ let
   version = builtins.head (pkgs.lib.splitString "/" sources."2s2h".version);
 
   # the linux release is a zip'd appimage, but wrapType2 wants the bare appimage file
-  appimage = pkgs.runCommand "2ship-${version}.appimage" { nativeBuildInputs = [ pkgs.unzip ]; } ''
+  appimage = pkgs.runCommand "2ship-${version}.appimage" {nativeBuildInputs = [pkgs.unzip];} ''
     unzip -p ${sources."2s2h".src} 2ship.appimage > $out
   '';
 
@@ -36,9 +36,8 @@ let
     mkdir -p "$SHIP_HOME"
     exec ${fhs}/bin/2ship-fhs "$@"
   '';
-in
-{
-  users.users.${username}.packages = [ s2h ];
+in {
+  users.users.${username}.packages = [s2h];
 
   hjem.users.${username}.xdg.data.files."2ship2harkinian/2ship2harkinian.json".source = ./2ship2harkinian.json;
 

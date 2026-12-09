@@ -3,13 +3,11 @@
   pkgs,
   inputs,
   ...
-}:
-let
+}: let
   username = config.mySystem.user.name;
   dusklight = inputs.dusklight.packages.${pkgs.stdenv.hostPlatform.system}.default;
-in
-{
-  users.users.${username}.packages = [ dusklight ];
+in {
+  users.users.${username}.packages = [dusklight];
 
   hjem.users.${username}.xdg.data.files."TwilitRealm/Dusklight/config.json".source = ./config.json;
 

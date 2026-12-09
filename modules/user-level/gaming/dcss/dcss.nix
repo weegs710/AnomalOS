@@ -2,14 +2,12 @@
   config,
   lib,
   ...
-}:
-let
+}: let
   username = config.mySystem.user.name;
-in
-{
-  preservation.preserveAt."/persist".users.${username}.directories = [ ".crawl" ];
+in {
+  preservation.preserveAt."/persist".users.${username}.directories = [".crawl"];
 
-  hjem.users.${username}.files.".crawl/init.txt".text = lib.replaceStrings [ "@USER@" ] [ username ] (
+  hjem.users.${username}.files.".crawl/init.txt".text = lib.replaceStrings ["@USER@"] [username] (
     builtins.readFile ./init.txt
   );
 }

@@ -3,8 +3,7 @@
   pkgs,
   only,
   ...
-}:
-let
+}: let
   # umbriel's XWM mirrors X -> Wayland but never the reverse, so Xwayland clients see no desktop copy
   bridge = pkgs.writeShellScript "wl-to-x-clipboard" ''
     exec ${pkgs.wl-clipboard}/bin/wl-paste --type text --watch ${pkgs.runtimeShell} -c '
@@ -17,23 +16,23 @@ let
     '
   '';
 in
-only.gate { tags = [ "desktop" ]; } {
-  hjem.users.${config.mySystem.user.name}.systemd.services.wl-to-x-clipboard = {
-    description = "Mirror the Wayland clipboard onto X11 for Xwayland clients";
-    partOf = [ "graphical-session.target" ];
-    after = [ "graphical-session.target" ];
-    wantedBy = [ "graphical-session.target" ];
+  only.gate {tags = ["desktop"];} {
+    hjem.users.${config.mySystem.user.name}.systemd.services.wl-to-x-clipboard = {
+      description = "Mirror the Wayland clipboard onto X11 for Xwayland clients";
+      partOf = ["graphical-session.target"];
+      after = ["graphical-session.target"];
+      wantedBy = ["graphical-session.target"];
 
-    # umbriel publishes the session environment after the target activates, so the unit inherits neither
-    environment = {
-      WAYLAND_DISPLAY = "wayland-0";
-      DISPLAY = ":0";
-    };
+      # umbriel publishes the session environment after the target activates, so the unit inherits neither
+      environment = {
+        WAYLAND_DISPLAY = "wayland-0";
+        DISPLAY = ":0";
+      };
 
-    serviceConfig = {
-      ExecStart = bridge;
-      Restart = "always";
-      RestartSec = 2;
+      serviceConfig = {
+        ExecStart = bridge;
+        Restart = "always";
+        RestartSec = 2;
+      };
     };
-  };
-}
+  }

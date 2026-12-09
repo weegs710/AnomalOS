@@ -3,8 +3,7 @@
   lib,
   pkgs,
   ...
-}:
-{
+}: {
   boot = {
     initrd.availableKernelModules = [
       "nvme"
@@ -111,9 +110,9 @@
   # Apply ZFS compression properties declaratively on activation/boot.
   systemd.services.zfs-compression = {
     description = "Set ZFS compression properties on datasets";
-    after = [ "local-fs.target" ];
-    wantedBy = [ "multi-user.target" ];
-    path = [ pkgs.zfs ];
+    after = ["local-fs.target"];
+    wantedBy = ["multi-user.target"];
+    path = [pkgs.zfs];
     serviceConfig = {
       Type = "oneshot";
       ExecStart = pkgs.writeShellScript "set-zfs-compression" ''
@@ -129,7 +128,7 @@
     };
   };
 
-  swapDevices = [ { device = "/dev/disk/by-label/SWAP"; } ];
+  swapDevices = [{device = "/dev/disk/by-label/SWAP";}];
 
   boot.zswap = {
     enable = true;

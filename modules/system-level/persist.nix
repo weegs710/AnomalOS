@@ -4,8 +4,7 @@
   pkgs,
   inputs,
   ...
-}:
-let
+}: let
   username = config.mySystem.user.name;
 
   showTmpfs = pkgs.writeShellScriptBin "show-tmpfs" ''
@@ -33,9 +32,8 @@ let
           else printf "%8dB  %s\n", size, $2;
         }'
   '';
-in
-{
-  imports = [ inputs.preservation.nixosModules.default ];
+in {
+  imports = [inputs.preservation.nixosModules.default];
 
   fileSystems."/" = lib.mkForce {
     device = "tmpfs";
@@ -51,7 +49,7 @@ in
 
   preservation.preserveAt = {
     "/persist" = {
-      commonMountOptions = [ "x-gvfs-hide" ];
+      commonMountOptions = ["x-gvfs-hide"];
       directories = [
         "/var/log"
         # uid/gid maps must exist before initrd activation creates users, or ids get reallocated alphabetically
@@ -111,8 +109,8 @@ in
     };
 
     "/cache" = {
-      commonMountOptions = [ "x-gvfs-hide" ];
-      users.${username}.directories = [ ".cache" ];
+      commonMountOptions = ["x-gvfs-hide"];
+      users.${username}.directories = [".cache"];
     };
   };
 
@@ -123,8 +121,8 @@ in
   };
 
   # Prevents machine-id-commit from replacing the preserved symlink with a plain file
-  boot.initrd.systemd.suppressedUnits = [ "systemd-machine-id-commit.service" ];
+  boot.initrd.systemd.suppressedUnits = ["systemd-machine-id-commit.service"];
   systemd.services.systemd-machine-id-commit.unitConfig.ConditionFirstBoot = true;
 
-  users.users.${username}.packages = [ showTmpfs ];
+  users.users.${username}.packages = [showTmpfs];
 }

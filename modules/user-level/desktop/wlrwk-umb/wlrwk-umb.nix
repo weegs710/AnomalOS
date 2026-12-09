@@ -4,18 +4,17 @@
   pkgs,
   only,
   ...
-}:
-let
+}: let
   username = config.mySystem.user.name;
-  yamlFormat = pkgs.formats.yaml { };
+  yamlFormat = pkgs.formats.yaml {};
 
   # one-line entry builders so the tree reads as a table
-  run = key: desc: cmd: { inherit key desc cmd; };
+  run = key: desc: cmd: {inherit key desc cmd;};
   hold = key: desc: cmd: {
     inherit key desc cmd;
     keep_open = true;
   };
-  sub = key: desc: submenu: { inherit key desc submenu; };
+  sub = key: desc: submenu: {inherit key desc submenu;};
 
   # Placement is declarative here, so every command is bare and the matching rule lives in umbriel's config.toml.
   runPause = "${./run-pause.nu}";
@@ -44,8 +43,7 @@ let
   svcRestart = unit: "kitty --title=svc-auth nu ${svcAuth} ${unit}";
   svcUserRestart = units: "nu ${svcUser} ${units}";
   svcStatus = unit: "kitty --title=svc-status nu ${runPause} systemctl --no-pager status ${unit}";
-  svcUserStatus =
-    units: "kitty --title=svc-status nu ${runPause} systemctl --user --no-pager status ${units}";
+  svcUserStatus = units: "kitty --title=svc-status nu ${runPause} systemctl --user --no-pager status ${units}";
 
   systemUnits = [
     {
@@ -127,107 +125,111 @@ let
   };
 
   menus = {
-    config = commonSettings // {
-      rows_per_column = 9;
-      menu = [
-        # hot path
-        (run "Return" "kitty" terminalCmd)
-        (run "space" "launcher" (noct "panel-toggle launcher"))
-        (run "h" "helium" "helium")
-        (run "e" "zed" "zeditor")
-        (run "r" "rmpc" rmpcCmd)
-        (run "x" "Median XL" "d2launcher")
-        # categories
-        (sub "c" "comms" [
-          (run "g" "gajim" gajimCmd)
-          (run "d" "discord" discordCmd)
-        ])
-        (sub "g" "games" [
-          (run "s" "steam" "steam")
-          (run "h" "heroic" (shopped "heroic" "heroic"))
-          (run "c" "Dungeon Crawl Stone Soup" (shopped "crawlTiles" "crawl-tiles"))
-          (run "e" "ES-DE" "es-de")
-          (run "M" "AM2R" "am2r")
-          (run "z" "Dusklight" "dusklight")
-          (run "m" "2Ship2Harkinian" "2s2h")
-          (run "l" "zelda3" "zelda3")
-          (run "d" "Dinosaur Planet" "dino-recomp")
-          (run "x" "renegade x" "steam steam://rungameid/14947236508015263744")
-          (sub "o" "openra" [
-            (run "d" "Dune 2000" "openra-d2k")
-            (run "r" "Red Alert" "openra-ra")
-            (run "c" "Tiberian Dawn" "openra-cnc")
+    config =
+      commonSettings
+      // {
+        rows_per_column = 9;
+        menu = [
+          # hot path
+          (run "Return" "kitty" terminalCmd)
+          (run "space" "launcher" (noct "panel-toggle launcher"))
+          (run "h" "helium" "helium")
+          (run "e" "zed" "zeditor")
+          (run "r" "rmpc" rmpcCmd)
+          (run "x" "Median XL" "d2launcher")
+          # categories
+          (sub "c" "comms" [
+            (run "g" "gajim" gajimCmd)
+            (run "d" "discord" discordCmd)
           ])
-        ])
-        (sub "m" "media" [
-          (run "i" "inkscape" "inkscape")
-          (run "g" "gimp" "gimp")
-          (run "z" "zathura" "zathura")
-        ])
-        (sub "t" "tools" [
-          (run "b" "btop" btopCmd)
-          (run "f" "rummage" fileManagerCmd)
-          (run "m" "peepers" peepersCmd)
-          (run "p" "gparted" "gparted")
-          (run "t" "protontricks" (shopped "protontricks" "protontricks --no-term --gui"))
-          (run "u" "protonup-qt" (shopped "protonup-qt" "protonup-qt"))
-          (run "x" "transmission" tremcCmd)
-          (run "z" "zennotes" (shopped "zennotes-desktop" "zennotes-desktop"))
-        ])
-        (sub "a" "audio" [
-          (hold "Left" "vol down" (noct "volume-down"))
-          (hold "Right" "vol up" (noct "volume-up"))
-          (hold "Up" "vol 100%" (noct "volume-set 100"))
-          (hold "Down" "mute" (noct "volume-mute"))
-          (hold "Prior" "prev track" (noct "media previous"))
-          (hold "Next" "next track" (noct "media next"))
-          (hold "space" "play/pause" (noct "media toggle"))
-          (hold "x" "stop" (noct "media stop"))
-          (sub "m" "mic" [
-            (hold "Left" "mic down" (noct "mic-volume-down"))
-            (hold "Right" "mic up" (noct "mic-volume-up"))
-            (hold "Up" "mic 100%" (noct "mic-volume-set 100"))
-            (hold "Down" "mic mute" (noct "mic-mute"))
+          (sub "g" "games" [
+            (run "s" "steam" "steam")
+            (run "h" "heroic" (shopped "heroic" "heroic"))
+            (run "c" "Dungeon Crawl Stone Soup" (shopped "crawlTiles" "crawl-tiles"))
+            (run "e" "ES-DE" "es-de")
+            (run "M" "AM2R" "am2r")
+            (run "z" "Dusklight" "dusklight")
+            (run "m" "2Ship2Harkinian" "2s2h")
+            (run "l" "zelda3" "zelda3")
+            (run "d" "Dinosaur Planet" "dino-recomp")
+            (run "x" "renegade x" "steam steam://rungameid/14947236508015263744")
+            (sub "o" "openra" [
+              (run "d" "Dune 2000" "openra-d2k")
+              (run "r" "Red Alert" "openra-ra")
+              (run "c" "Tiberian Dawn" "openra-cnc")
+            ])
           ])
-        ])
-        (sub "n" "notify" [
-          (hold "d" "dnd toggle" (noct "notification-dnd-toggle"))
-          (run "c" "clear active" (noct "notification-clear-active"))
-          (run "C" "clear history" (noct "notification-clear-history"))
-          (run "x" "clipboard clear" (noct "clipboard-clear"))
-        ])
-        (sub "w" "wireless" [
-          (hold "w" "wifi toggle" (noct "wifi-toggle"))
-          (hold "b" "bluetooth toggle" (noct "bluetooth-toggle"))
-        ])
-        (sub "v" "services" [
-          (sub "r" "restart" restartEntries)
-          (sub "s" "status" statusEntries)
-          (sub "m" "monitor" [
-            (run "j" "journal follow" journalCmd)
-            (run "z" "zpool status" zpoolCmd)
-            (run "t" "tailscale status" tailscaleCmd)
+          (sub "m" "media" [
+            (run "i" "inkscape" "inkscape")
+            (run "g" "gimp" "gimp")
+            (run "z" "zathura" "zathura")
           ])
-        ])
-        (sub "q" "session" [
-          (run "l" "lock" (noct "session lock; umbriel msg dpms-off"))
-          (run "o" "logout" (noct "session logout"))
-          (run "r" "reboot" (noct "session reboot"))
-          (run "s" "shutdown" (noct "session shutdown"))
-        ])
-      ];
-    };
+          (sub "t" "tools" [
+            (run "b" "btop" btopCmd)
+            (run "f" "rummage" fileManagerCmd)
+            (run "m" "peepers" peepersCmd)
+            (run "p" "gparted" "gparted")
+            (run "t" "protontricks" (shopped "protontricks" "protontricks --no-term --gui"))
+            (run "u" "protonup-qt" (shopped "protonup-qt" "protonup-qt"))
+            (run "x" "transmission" tremcCmd)
+            (run "z" "zennotes" (shopped "zennotes-desktop" "zennotes-desktop"))
+          ])
+          (sub "a" "audio" [
+            (hold "Left" "vol down" (noct "volume-down"))
+            (hold "Right" "vol up" (noct "volume-up"))
+            (hold "Up" "vol 100%" (noct "volume-set 100"))
+            (hold "Down" "mute" (noct "volume-mute"))
+            (hold "Prior" "prev track" (noct "media previous"))
+            (hold "Next" "next track" (noct "media next"))
+            (hold "space" "play/pause" (noct "media toggle"))
+            (hold "x" "stop" (noct "media stop"))
+            (sub "m" "mic" [
+              (hold "Left" "mic down" (noct "mic-volume-down"))
+              (hold "Right" "mic up" (noct "mic-volume-up"))
+              (hold "Up" "mic 100%" (noct "mic-volume-set 100"))
+              (hold "Down" "mic mute" (noct "mic-mute"))
+            ])
+          ])
+          (sub "n" "notify" [
+            (hold "d" "dnd toggle" (noct "notification-dnd-toggle"))
+            (run "c" "clear active" (noct "notification-clear-active"))
+            (run "C" "clear history" (noct "notification-clear-history"))
+            (run "x" "clipboard clear" (noct "clipboard-clear"))
+          ])
+          (sub "w" "wireless" [
+            (hold "w" "wifi toggle" (noct "wifi-toggle"))
+            (hold "b" "bluetooth toggle" (noct "bluetooth-toggle"))
+          ])
+          (sub "v" "services" [
+            (sub "r" "restart" restartEntries)
+            (sub "s" "status" statusEntries)
+            (sub "m" "monitor" [
+              (run "j" "journal follow" journalCmd)
+              (run "z" "zpool status" zpoolCmd)
+              (run "t" "tailscale status" tailscaleCmd)
+            ])
+          ])
+          (sub "q" "session" [
+            (run "l" "lock" (noct "session lock; umbriel msg dpms-off"))
+            (run "o" "logout" (noct "session logout"))
+            (run "r" "reboot" (noct "session reboot"))
+            (run "s" "shutdown" (noct "session shutdown"))
+          ])
+        ];
+      };
   };
 in
-only.gate { tags = [ "desktop" ]; } {
-  users.users.${username}.packages = [
-    pkgs.wlr-which-key
-  ];
+  only.gate {tags = ["desktop"];} {
+    users.users.${username}.packages = [
+      pkgs.wlr-which-key
+    ];
 
-  hjem.users.${username}.xdg.config.files = lib.mapAttrs' (
-    name: cfg:
-    lib.nameValuePair "wlr-which-key/${name}.yaml" {
-      source = yamlFormat.generate "${name}.yaml" cfg;
-    }
-  ) menus;
-}
+    hjem.users.${username}.xdg.config.files =
+      lib.mapAttrs' (
+        name: cfg:
+          lib.nameValuePair "wlr-which-key/${name}.yaml" {
+            source = yamlFormat.generate "${name}.yaml" cfg;
+          }
+      )
+      menus;
+  }

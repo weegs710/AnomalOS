@@ -3,8 +3,7 @@
   lib,
   pkgs,
   ...
-}:
-let
+}: let
   username = config.mySystem.user.name;
   # upstream melonds ships an executable-stack .so (GNU_STACK RWE) this host refuses to dlopen; force noexec so retroarch can load the DS core
   melondsFixed = pkgs.libretro.melonds.overrideAttrs (old: {
@@ -12,21 +11,19 @@ let
   });
   # ffmpeg here only backs retroarch's own recorder and media-player core, and ffmpeg_7 carries unfixed CVEs
   retroarchBare = pkgs.retroarch-bare.overrideAttrs (old: {
-    configureFlags = old.configureFlags ++ [ "--disable-ffmpeg" ];
+    configureFlags = old.configureFlags ++ ["--disable-ffmpeg"];
     buildInputs = lib.filter (d: (d.pname or "") != "ffmpeg") old.buildInputs;
   });
   # stock cores ship a retroarch-<core> launcher pinned to stock retroarch-bare, so only their .so is kept
-  coreOnly =
-    core:
-    pkgs.runCommand "${core.name}-core" { passthru = { inherit (core) core libretroCore; }; } ''
+  coreOnly = core:
+    pkgs.runCommand "${core.name}-core" {passthru = {inherit (core) core libretroCore;};} ''
       mkdir -p $out${core.libretroCore}
       cp ${core}${core.libretroCore}/* $out${core.libretroCore}/
     '';
   # the wrapper closes over its own retroarch-bare argument, so it is taken from an override that swaps it
-  wrapRetroArch =
-    args:
-    (pkgs.retroarch-bare.override { retroarch-bare = retroarchBare; }).wrapper (
-      args // { cores = map coreOnly args.cores; }
+  wrapRetroArch = args:
+    (pkgs.retroarch-bare.override {retroarch-bare = retroarchBare;}).wrapper (
+      args // {cores = map coreOnly args.cores;}
     );
   wrappedRetroArch = wrapRetroArch {
     cores = with pkgs.libretro; [
@@ -65,7 +62,8 @@ let
   };
 
   sources = import ../../../../_sources/generated.nix {
-    inherit (pkgs)
+    inherit
+      (pkgs)
       fetchgit
       fetchurl
       fetchFromGitHub
@@ -76,19 +74,18 @@ let
   esde = pkgs.appimageTools.wrapType2 {
     inherit (sources.es-de) pname version src;
     # nixpkgs dropped libgpg-error from the appimage defaults (3b5bba1a98) and AppRun links it
-    extraPkgs = p: [ p.libgpg-error ];
+    extraPkgs = p: [p.libgpg-error];
   };
 
   # flat display makes crt-geom's default barrel curvature read as distortion, not CRT
-  mameBgfxFlat = pkgs.runCommand "mame-bgfx-flat" { } ''
+  mameBgfxFlat = pkgs.runCommand "mame-bgfx-flat" {} ''
     cp -rs ${pkgs.mame}/opt/mame/bgfx $out
     chmod -R u+w $out
     rm $out/chains/crt-geom.json
     ${pkgs.jq}/bin/jq '(.sliders[] | select(.name == "curvature" or .name == "cornersize")).default = 0.0' \
       ${pkgs.mame}/opt/mame/bgfx/chains/crt-geom.json > $out/chains/crt-geom.json
   '';
-in
-{
+in {
   users.users.${username}.packages = [
     wrappedRetroArch
     esde
@@ -101,7 +98,7 @@ in
   hjem.users.${username} = {
     files = {
       "ES-DE/custom_systems/es_systems.xml".source = ./custom_systems/es_systems.xml;
-      "ES-DE/custom_systems/es_find_rules.xml".text = lib.replaceStrings [ "@USER@" ] [ username ] (
+      "ES-DE/custom_systems/es_find_rules.xml".text = lib.replaceStrings ["@USER@"] [username] (
         builtins.readFile ./custom_systems/es_find_rules.xml
       );
 
@@ -116,7 +113,6 @@ in
     };
 
     xdg.config.files = {
-
       # FCEUmm (NES) - docs: https://docs.libretro.com/library/fceumm/
       "retroarch/config/FCEUmm/FCEUmm.opt".source = ./opts/fceumm.opt;
 

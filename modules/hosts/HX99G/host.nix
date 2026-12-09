@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-{
+{pkgs, ...}: {
   mySystem = {
     user = {
       name = "weegs";

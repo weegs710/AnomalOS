@@ -4,8 +4,7 @@
   lib,
   weegsware,
   ...
-}:
-let
+}: let
   wrappedNushell = weegsware.nushell;
 
   nushellPlugins = with pkgs.nushellPlugins; [
@@ -16,7 +15,7 @@ let
   ];
 
   # Pre-generate plugin registry so plugins are available without manual `plugin add`
-  pluginRegistry = pkgs.runCommand "nu-plugin-registry" { } ''
+  pluginRegistry = pkgs.runCommand "nu-plugin-registry" {} ''
     mkdir -p "$out"
     ${lib.getExe pkgs.nushell} \
       --plugin-config "$out/plugin.msgpackz" \
@@ -24,7 +23,7 @@ let
   '';
 
   # atuin init tries to create ~/.config/atuin/ -- give it a writable HOME inside the sandbox
-  atuin-init = pkgs.runCommand "atuin-init" { HOME = "/tmp"; } ''
+  atuin-init = pkgs.runCommand "atuin-init" {HOME = "/tmp";} ''
     mkdir -p "$out"
     ${lib.getExe pkgs.atuin} init nu > "$out/init.nu"
     # atuin names both of its keybindings "atuin", which nushell warns on as a duplicate
@@ -114,8 +113,7 @@ let
               "fetch_worktree_count" = true;
               "disable_with_jj" = true;
             };
-            "template" =
-              " {{ .UpstreamIcon }}{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }}  {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }}<#${colors.base00}>  {{ .Staging.String }}</>{{ end }}{{ if gt .StashCount 0 }}  {{ .StashCount }}{{ end }} ";
+            "template" = " {{ .UpstreamIcon }}{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }}  {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }}<#${colors.base00}>  {{ .Staging.String }}</>{{ end }}{{ if gt .StashCount 0 }}  {{ .StashCount }}{{ end }} ";
           }
           {
             "type" = "jujutsu";
@@ -130,8 +128,7 @@ let
               "fetch_status" = true;
               "ignore_working_copy" = false;
             };
-            "template" =
-              " {{ if .ClosestBookmarks }}{{ .ClosestBookmarks }}{{ else }}{{ .ChangeID }}{{ end }}{{ if .Working.Changed }}  {{ .Working.String }}{{ end }} ";
+            "template" = " {{ if .ClosestBookmarks }}{{ .ClosestBookmarks }}{{ else }}{{ .ChangeID }}{{ end }}{{ if .Working.Changed }}  {{ .Working.String }}{{ end }} ";
           }
         ];
       }
@@ -190,8 +187,7 @@ let
             "style" = "plain";
             "foreground" = "#${colors.base04}";
             "properties" = {
-              "time_format" =
-                "<#${colors.base0E}> 15:04:05</> <#${colors.base04}>|</> <#${colors.base0E}> 2 Jan, Monday</> <#${colors.base04}>|</>";
+              "time_format" = "<#${colors.base0E}> 15:04:05</> <#${colors.base04}>|</> <#${colors.base0E}> 2 Jan, Monday</> <#${colors.base04}>|</>";
             };
             "template" = "{{ .CurrentDate | date .Format }}";
           }
@@ -249,8 +245,7 @@ let
       "template" = "╰─❯ ";
     };
   };
-in
-{
+in {
   config = {
     programs.fish.enable = true;
 

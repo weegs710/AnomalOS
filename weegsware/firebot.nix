@@ -1,7 +1,7 @@
-{ pkgs, ... }:
-let
+{pkgs, ...}: let
   sources = import ../_sources/generated.nix {
-    inherit (pkgs)
+    inherit
+      (pkgs)
       fetchgit
       fetchurl
       fetchFromGitHub
@@ -80,12 +80,12 @@ let
       # libnut.node is packed inside app.asar, out of autoPatchelf's reach, and dlopens these at startup
       makeWrapper "$out/opt/firebot/Firebot v5" $out/bin/firebot \
         --prefix LD_LIBRARY_PATH : ${
-          pkgs.lib.makeLibraryPath [
-            pkgs.libx11
-            pkgs.libxtst
-            pkgs.stdenv.cc.cc.lib
-          ]
-        }
+        pkgs.lib.makeLibraryPath [
+          pkgs.libx11
+          pkgs.libxtst
+          pkgs.stdenv.cc.cc.lib
+        ]
+      }
 
       mkdir -p $out/share/applications
       cp ${desktopItem}/share/applications/* $out/share/applications/
@@ -101,10 +101,9 @@ let
       homepage = "https://firebot.app";
       license = pkgs.lib.licenses.gpl3Only;
       mainProgram = "firebot";
-      platforms = [ "x86_64-linux" ];
+      platforms = ["x86_64-linux"];
     };
   };
-in
-{
+in {
   inherit firebot;
 }

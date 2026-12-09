@@ -1,8 +1,6 @@
-_:
-let
+_: let
   systemStore = "/etc/ssl/certs/ca-certificates.crt";
-in
-{
+in {
   # These clients ship their own root list and so ignore the eMudhra distrust in the system store.
   # See: https://emudhra.we-have-a-problem.com/
   environment.sessionVariables = {

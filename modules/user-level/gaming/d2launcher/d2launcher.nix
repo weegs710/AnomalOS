@@ -3,11 +3,10 @@
   pkgs,
   lib,
   ...
-}:
-let
+}: let
   username = config.mySystem.user.name;
 
-  sources = import ../../../../_sources/generated.nix { inherit (pkgs) fetchgit fetchurl fetchFromGitHub dockerTools; };
+  sources = import ../../../../_sources/generated.nix {inherit (pkgs) fetchgit fetchurl fetchFromGitHub dockerTools;};
 
   # MXL's Fog.dll stack-overflows on wine 10/11; nixpkgs ships 11, so wrap Kron4ek proton-8.0-2 (wine-staging 8.0) in an FHS env that supplies the 32-bit loader + freetype a bare run lacks
   wineKron = pkgs.stdenvNoCC.mkDerivation {
@@ -27,8 +26,8 @@ let
     '';
   };
 
-  wineFhsLibs =
-    p: with p; [
+  wineFhsLibs = p:
+    with p; [
       freetype
       fontconfig
       libx11
@@ -123,9 +122,8 @@ let
       platforms = lib.platforms.linux;
     };
   };
-in
-{
-  users.users.${username}.packages = [ d2launcher ];
+in {
+  users.users.${username}.packages = [d2launcher];
 
   # wiped every boot under impermanence otherwise; holds the install, wineprefix, and saves
   preservation.preserveAt."/persist".users.${username}.directories = [

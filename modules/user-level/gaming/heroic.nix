@@ -1,13 +1,8 @@
-{
-  config,
-  ...
-}:
-let
+{config, ...}: let
   username = config.mySystem.user.name;
   homeDir = config.users.users.${username}.home;
   inherit (config.mySystem) display;
-in
-{
+in {
   hjem.users.${username} = {
     # kept as a nix attrset, not an extracted json: the attrset is the source, json would just be its generated output
     xdg.config.files."heroic/config.json".text = builtins.toJSON {
@@ -25,7 +20,7 @@ in
         preferSystemLibs = false;
         checkForUpdatesOnStartup = false;
         autoUpdateGames = true;
-        customWinePaths = [ ];
+        customWinePaths = [];
         defaultInstallPath = "${config.mySystem.paths.games}/heroic";
         libraryTopSection = "disabled";
         defaultSteamPath = "${homeDir}/.steam/steam";
@@ -35,8 +30,8 @@ in
         maxWorkers = 0;
         minimizeOnLaunch = false;
         nvidiaPrime = false;
-        enviromentOptions = [ ];
-        wrapperOptions = [ ];
+        enviromentOptions = [];
+        wrapperOptions = [];
         showFps = false;
         useGameMode = false;
         wineCrossoverBottle = "Heroic";

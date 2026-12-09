@@ -1,3 +1,3 @@
 {
-  outputs = _: (import ./assemble.nix) { };
+  outputs = _: (import ./assemble.nix) {};
 }

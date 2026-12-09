@@ -2,11 +2,9 @@
   config,
   lib,
   ...
-}:
-let
+}: let
   inherit (lib) filter hasInfix mkOption;
-in
-{
+in {
   options = {
     warnings = mkOption {
       apply = filter (w: !(hasInfix "If multiple of these password options are set at the same time" w));

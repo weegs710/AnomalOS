@@ -2,8 +2,7 @@
   config,
   pkgs,
   ...
-}:
-let
+}: let
   logo = ../../assets/weegs710.webp;
   configFile = pkgs.writeText "fastfetch-config.jsonc" ''
         {
@@ -143,15 +142,14 @@ let
     }    '';
   wrappedFastfetch = pkgs.symlinkJoin {
     name = "fastfetch-wrapped";
-    paths = [ pkgs.fastfetch ];
-    nativeBuildInputs = [ pkgs.makeWrapper ];
+    paths = [pkgs.fastfetch];
+    nativeBuildInputs = [pkgs.makeWrapper];
     postBuild = ''
       wrapProgram $out/bin/fastfetch \
         --add-flags "--config ${configFile}"
     '';
     meta.mainProgram = "fastfetch";
   };
-in
-{
-  users.users.${config.mySystem.user.name}.packages = [ wrappedFastfetch ];
+in {
+  users.users.${config.mySystem.user.name}.packages = [wrappedFastfetch];
 }

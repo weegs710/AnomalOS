@@ -4,15 +4,13 @@
   pkgs,
   only,
   ...
-}:
-let
+}: let
   # the VM bridges are no longer firewall-trusted but must stay outside the inline IPS
   trustedIfaces = lib.concatMapStringsSep ", " (i: ''"${i}"'') (
     config.networking.firewall.trustedInterfaces ++ lib.attrNames config.networking.firewall.interfaces
   );
-in
-{
-  config = only.gate { tags = [ "server" ]; } {
+in {
+  config = only.gate {tags = ["server"];} {
     services.suricata = {
       enable = true;
       disabledRules = [
@@ -102,12 +100,12 @@ in
               filetype = "regular";
               filename = "/var/log/suricata/eve.json";
               types = [
-                { alert = { }; }
-                { http = { }; }
-                { dns = { }; }
-                { tls = { }; }
-                { ssh = { }; }
-                { stats = { }; }
+                {alert = {};}
+                {http = {};}
+                {dns = {};}
+                {tls = {};}
+                {ssh = {};}
+                {stats = {};}
               ];
             };
           }
@@ -123,9 +121,9 @@ in
         "network.target"
         "nftables.service"
       ];
-      wants = lib.mkForce [ ];
+      wants = lib.mkForce [];
       # multi-user.target infers After= from .wants/ symlinks; removing entry is the only way to unblock
-      wantedBy = lib.mkForce [ ];
+      wantedBy = lib.mkForce [];
       serviceConfig = {
         ProtectHome = true;
         ProtectClock = true;
@@ -144,18 +142,18 @@ in
     };
 
     # nftables sets up the NFQ queue suricata listens on; logical coupling, starts suricata in background
-    systemd.services.nftables.wants = [ "suricata.service" ];
+    systemd.services.nftables.wants = ["suricata.service"];
 
     systemd.services.suricata-update = {
       # removed from boot; timer handles periodic updates instead
-      wantedBy = lib.mkForce [ ];
+      wantedBy = lib.mkForce [];
       serviceConfig.ExecStartPost =
         # -: ignore failure if suricata isn't running; +: elevated to signal another service
         "-+${pkgs.systemd}/bin/systemctl kill --signal=USR2 suricata.service";
     };
 
     systemd.timers.suricata-update = {
-      wantedBy = [ "timers.target" ];
+      wantedBy = ["timers.target"];
       timerConfig = {
         OnBootSec = "5min";
       };

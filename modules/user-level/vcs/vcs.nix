@@ -2,17 +2,15 @@
   config,
   pkgs,
   ...
-}:
-let
+}: let
   username = config.mySystem.user.name;
-in
-{
+in {
   config = {
     users.users.${username}.packages = [
       pkgs.jujutsu
     ];
 
-    preservation.preserveAt."/persist".users.${username}.directories = [ ".config/jj" ];
+    preservation.preserveAt."/persist".users.${username}.directories = [".config/jj"];
 
     hjem.users.${username} = {
       xdg.config.files."git/config".source = ./git-config;

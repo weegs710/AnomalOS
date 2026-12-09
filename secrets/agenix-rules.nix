@@ -1,6 +1,6 @@
 let
   # the .pub files end in a newline that would otherwise become part of the recipient
-  key = name: builtins.replaceStrings [ "\n" ] [ "" ] (builtins.readFile ./recipients/${name}.pub);
+  key = name: builtins.replaceStrings ["\n"] [""] (builtins.readFile ./recipients/${name}.pub);
 
   # age refuses to mix post-quantum and classic recipients in one file, so all three are ML-KEM hybrids
   recipients = [
@@ -8,8 +8,7 @@ let
     (key "weegs-backup")
     (key "HX99G")
   ];
-in
-{
+in {
   "tailscale-authkey.age".publicKeys = recipients;
   "radarr-api-key.age".publicKeys = recipients;
   "radarr-env.age".publicKeys = recipients;

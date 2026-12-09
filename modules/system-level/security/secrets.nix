@@ -3,9 +3,8 @@
   pkgs,
   inputs,
   ...
-}:
-{
-  imports = [ inputs.agenix.nixosModules.default ];
+}: {
+  imports = [inputs.agenix.nixosModules.default];
   config = {
     users.users.${config.mySystem.user.name}.packages = [
       inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -15,7 +14,7 @@
     ];
 
     # Bind mount is removed during activation on tmpfs root; read key from persist directly.
-    age.identityPaths = [ "/persist/etc/age/host.key" ];
+    age.identityPaths = ["/persist/etc/age/host.key"];
 
     age.secrets.tailscale-authkey = {
       file = ../../../secrets/tailscale-authkey.age;

@@ -2,14 +2,14 @@
   config,
   pkgs,
   ...
-}:
-let
+}: let
   username = config.mySystem.user.name;
 
   dataDir = ".local/share/zelda3";
 
   sources = import ../../../../_sources/generated.nix {
-    inherit (pkgs)
+    inherit
+      (pkgs)
       fetchgit
       fetchurl
       fetchFromGitHub
@@ -26,7 +26,7 @@ let
   };
 
   # glslp paths resolve relative to the glslp, not the cwd
-  glslShaders = pkgs.runCommand "zelda3-glsl-shaders" { } ''
+  glslShaders = pkgs.runCommand "zelda3-glsl-shaders" {} ''
     cp -rs ${glslShadersSrc} $out
     chmod -R u+w $out
 
@@ -41,7 +41,7 @@ let
     pname = "zelda3";
     version = pkgs.lib.removePrefix "v" sources.zelda3.version;
     inherit src;
-    buildInputs = [ pkgs.SDL2 ];
+    buildInputs = [pkgs.SDL2];
     # v0.3 predates C23; gnu17 keeps empty-paren protos as unspecified-args (gcc14 defaults to gnu23 where () means (void)), and -Wno-error disarms the Makefile's -Werror
     env.NIX_CFLAGS_COMPILE = "-std=gnu17 -Wno-error";
     buildPhase = "make zelda3";
@@ -56,8 +56,7 @@ let
     cd "$d"
     exec ${zelda3}/bin/zelda3 "$@"
   '';
-in
-{
+in {
   users.users.${username}.packages = [
     zelda3-wrapped
   ];

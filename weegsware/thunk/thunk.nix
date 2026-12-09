@@ -2,13 +2,11 @@
   pkgs,
   lib,
   gpu ? "rocm",
-  rocmGpuTargets ? [ "gfx1030" ],
+  rocmGpuTargets ? ["gfx1030"],
   ...
-}:
-let
+}: let
   # rocmSupport and cudaSupport are nixpkgs-wide switches, so the GPU build comes from its own instance and the rest of the system stays on the plain one
-  gpuPkgs =
-    flag:
+  gpuPkgs = flag:
     import pkgs.path {
       inherit (pkgs.stdenv.hostPlatform) system;
       config = {
@@ -24,10 +22,12 @@ let
         rocmSupport = true;
         inherit rocmGpuTargets;
       };
-      cuda = (gpuPkgs "cudaSupport").stable-diffusion-cpp.override { cudaSupport = true; };
-      vulkan = pkgs.stable-diffusion-cpp.override { vulkanSupport = true; };
+      cuda = (gpuPkgs "cudaSupport").stable-diffusion-cpp.override {cudaSupport = true;};
+      vulkan = pkgs.stable-diffusion-cpp.override {vulkanSupport = true;};
     }
-    .${gpu};
+    .${
+      gpu
+    };
 
   # fetched at run time into ~/.local/share/thunk, never part of the system closure, so nothing here reaches a binary cache
   # roles without a group are the image models; the rewriter group is optional and fetched with `thunk models fetch rewriter`
@@ -90,27 +90,26 @@ let
     pkgs.vtracer
     pkgs.fontconfig
   ];
-in
-{
+in {
   thunk =
     pkgs.runCommand "thunk"
-      {
-        nativeBuildInputs = [ pkgs.makeWrapper ];
-        meta = {
-          description = "Local Z-Image Turbo generation with a workbench page, edit tools and a local prompt rewriter";
-          mainProgram = "thunk";
-        };
-      }
-      ''
-        makeWrapper ${unwrapped}/bin/thunk $out/bin/thunk \
-          --set THUNK_GPU ${gpu} \
-          --set THUNK_MANIFEST ${manifest} \
-          --set THUNK_SD ${lib.getExe' sd "sd-cli"} \
-          --set THUNK_SD_SERVER ${lib.getExe' sd "sd-server"} \
-          --set THUNK_LLAMA_SERVER ${lib.getExe' pkgs.llama-cpp "llama-server"} \
-          --set THUNK_PYTHON ${python}/bin/python3 \
-          --set THUNK_SERVE ${serve}/serve.py \
-          --set THUNK_ESRGAN ${lib.getExe pkgs.realesrgan-ncnn-vulkan} \
-          --suffix PATH : ${tools}
-      '';
+    {
+      nativeBuildInputs = [pkgs.makeWrapper];
+      meta = {
+        description = "Local Z-Image Turbo generation with a workbench page, edit tools and a local prompt rewriter";
+        mainProgram = "thunk";
+      };
+    }
+    ''
+      makeWrapper ${unwrapped}/bin/thunk $out/bin/thunk \
+        --set THUNK_GPU ${gpu} \
+        --set THUNK_MANIFEST ${manifest} \
+        --set THUNK_SD ${lib.getExe' sd "sd-cli"} \
+        --set THUNK_SD_SERVER ${lib.getExe' sd "sd-server"} \
+        --set THUNK_LLAMA_SERVER ${lib.getExe' pkgs.llama-cpp "llama-server"} \
+        --set THUNK_PYTHON ${python}/bin/python3 \
+        --set THUNK_SERVE ${serve}/serve.py \
+        --set THUNK_ESRGAN ${lib.getExe pkgs.realesrgan-ncnn-vulkan} \
+        --suffix PATH : ${tools}
+    '';
 }

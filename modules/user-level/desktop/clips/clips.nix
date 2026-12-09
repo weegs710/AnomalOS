@@ -5,13 +5,13 @@
   only,
   ...
 }:
-only.gate { tags = [ "desktop" ]; } {
+only.gate {tags = ["desktop"];} {
   # saves are triggered by the Mod+F binds in umbriel's config.toml
   hjem.users.${config.mySystem.user.name}.systemd.services.gsr-replay = {
     description = "gpu-screen-recorder replay buffer";
-    partOf = [ "graphical-session.target" ];
-    after = [ "graphical-session.target" ];
-    wantedBy = [ "graphical-session.target" ];
+    partOf = ["graphical-session.target"];
+    after = ["graphical-session.target"];
+    wantedBy = ["graphical-session.target"];
     serviceConfig = {
       ExecStart = lib.concatStringsSep " " [
         (lib.getExe pkgs.gpu-screen-recorder)

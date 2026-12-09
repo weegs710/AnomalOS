@@ -10,18 +10,16 @@ let
   source = builtins.path {
     name = "anomalos-source";
     path = root;
-    filter =
-      path: _type:
-      let
-        rel = lib.removePrefix "${rootStr}/" (toString path);
-        drop = [
-          ".git"
-          ".jj"
-          ".direnv"
-          "lib/vmtest"
-          "result"
-        ];
-      in
+    filter = path: _type: let
+      rel = lib.removePrefix "${rootStr}/" (toString path);
+      drop = [
+        ".git"
+        ".jj"
+        ".direnv"
+        "lib/vmtest"
+        "result"
+      ];
+    in
       !(builtins.any (d: rel == d || lib.hasPrefix "${d}/" rel) drop);
   };
 
@@ -30,8 +28,7 @@ let
     modules = [
       "${np}/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix"
       (
-        { pkgs, ... }:
-        let
+        {pkgs, ...}: let
           # install.sh writes hardware.nix and the plan back into the tree, and the copy on the image is read-only
           launcher = pkgs.writeShellScriptBin "anomalos-install" ''
             set -o errexit
@@ -59,15 +56,19 @@ let
             read -r _
           '';
 
-          entry =
-            { name, desc, args, icon }:
+          entry = {
+            name,
+            desc,
+            args,
+            icon,
+          }:
             pkgs.makeDesktopItem {
               inherit name;
               desktopName = desc;
               exec = "anomalos-install ${args}";
               inherit icon;
               terminal = true;
-              categories = [ "System" ];
+              categories = ["System"];
             };
 
           items = map entry [
@@ -96,8 +97,7 @@ let
               icon = "drive-harddisk-symbolic";
             }
           ];
-        in
-        {
+        in {
           isoImage.edition = lib.mkForce "anomalos";
           isoImage.contents = [
             {
@@ -106,10 +106,12 @@ let
             }
           ];
 
-          environment.systemPackages = [
-            launcher
-            pkgs.gnome-terminal
-          ] ++ items;
+          environment.systemPackages =
+            [
+              launcher
+              pkgs.gnome-terminal
+            ]
+            ++ items;
 
           nix.settings.experimental-features = [
             "nix-command"
@@ -127,4 +129,4 @@ let
     ];
   };
 in
-cfg
+  cfg

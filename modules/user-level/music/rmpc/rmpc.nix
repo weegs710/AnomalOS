@@ -4,8 +4,7 @@
   lib,
   only,
   ...
-}:
-let
+}: let
   username = config.mySystem.user.name;
   homeDir = config.users.users.${username}.home;
   lyricsDir = "${homeDir}/.local/share/rmpc/lyrics";
@@ -14,33 +13,32 @@ let
     name = "rmpc-open";
     executable = true;
     destination = "/bin/rmpc-open";
-    text = lib.replaceStrings [ "@NUSHELL@" ] [ "${pkgs.nushell}" ] (builtins.readFile ./rmpc-open.nu);
+    text = lib.replaceStrings ["@NUSHELL@"] ["${pkgs.nushell}"] (builtins.readFile ./rmpc-open.nu);
   };
 
   lyricsScript = pkgs.writeTextFile {
     name = "rmpc-lyrics";
     executable = true;
     destination = "/bin/rmpc-lyrics";
-    text = lib.replaceStrings [ "@NUSHELL@" ] [ "${pkgs.nushell}" ] (
+    text = lib.replaceStrings ["@NUSHELL@"] ["${pkgs.nushell}"] (
       builtins.readFile ./rmpc-lyrics.nu
     );
   };
-
 in
-only.gate { tags = [ "desktop" ]; } {
-  users.users.${username}.packages = [
-    pkgs.rmpc
-    pkgs.cava
-    lyricsScript
-    rmpcOpenScript
-  ];
+  only.gate {tags = ["desktop"];} {
+    users.users.${username}.packages = [
+      pkgs.rmpc
+      pkgs.cava
+      lyricsScript
+      rmpcOpenScript
+    ];
 
-  hjem.users.${username} = {
-    xdg.data.files."applications/rmpc-open.desktop".source = ./rmpc-open.desktop;
+    hjem.users.${username} = {
+      xdg.data.files."applications/rmpc-open.desktop".source = ./rmpc-open.desktop;
 
-    xdg.config.files."rmpc/config.ron".text =
-      lib.replaceStrings
-        [ "@USER@" "@LYRICS_BIN@" "@SOURCE@" ]
+      xdg.config.files."rmpc/config.ron".text =
+        lib.replaceStrings
+        ["@USER@" "@LYRICS_BIN@" "@SOURCE@"]
         [
           username
           "${lyricsScript}/bin/rmpc-lyrics"
@@ -50,14 +48,14 @@ only.gate { tags = [ "desktop" ]; } {
         ]
         (builtins.readFile ./config.ron);
 
-    xdg.config.files."rmpc/themes/triglavian.ron".source = ./triglavian.ron;
-  };
+      xdg.config.files."rmpc/themes/triglavian.ron".source = ./triglavian.ron;
+    };
 
-  systemd.user.tmpfiles.users.${username}.rules = [
-    "d ${lyricsDir} 0755 - - -"
-  ];
+    systemd.user.tmpfiles.users.${username}.rules = [
+      "d ${lyricsDir} 0755 - - -"
+    ];
 
-  preservation.preserveAt."/persist".users.${username}.directories = [
-    ".local/share/rmpc"
-  ];
-}
+    preservation.preserveAt."/persist".users.${username}.directories = [
+      ".local/share/rmpc"
+    ];
+  }

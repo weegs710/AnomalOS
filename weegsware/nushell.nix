@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-let
+{pkgs, ...}: let
   nushellTools = with pkgs; [
     bat
     eza
@@ -19,8 +18,8 @@ let
 
   wrappedNushell = pkgs.symlinkJoin {
     name = "nushell-wrapped";
-    paths = [ pkgs.nushell ];
-    nativeBuildInputs = [ pkgs.makeWrapper ];
+    paths = [pkgs.nushell];
+    nativeBuildInputs = [pkgs.makeWrapper];
     postBuild = ''
       wrapProgram $out/bin/nu \
         --suffix PATH : ${pkgs.lib.makeBinPath nushellTools}
@@ -31,7 +30,6 @@ let
       description = "Nushell with bundled development tools in PATH";
     };
   };
-in
-{
+in {
   nushell = wrappedNushell;
 }

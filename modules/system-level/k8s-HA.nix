@@ -1,7 +1,7 @@
 # k8s.nix declares mySystem.k8sLab, so disabling it while this file is live breaks eval
 {
   only = {
-    tags = [ "lab" ];
+    tags = ["lab"];
   };
   module = {
     mySystem.k8sLab.nodes = {

@@ -2,12 +2,12 @@
   config,
   pkgs,
   ...
-}:
-let
+}: let
   username = config.mySystem.user.name;
 
   sources = import ../../../../_sources/generated.nix {
-    inherit (pkgs)
+    inherit
+      (pkgs)
       fetchgit
       fetchurl
       fetchFromGitHub
@@ -20,7 +20,7 @@ let
     version = pkgs.lib.removePrefix "v" sources.dino-recomp.version;
     inherit (sources.dino-recomp) src;
     # RT64 is a vulkan renderer and the appimage bundles no loader, so it needs one from the host FHS
-    extraPkgs = pkgs: [ pkgs.vulkan-loader ];
+    extraPkgs = pkgs: [pkgs.vulkan-loader];
   };
 
   # without APPIMAGE set the binary can't locate its bundled assets
@@ -28,9 +28,8 @@ let
     export APPIMAGE=1
     exec ${fhs}/bin/dino-recomp-fhs "$@"
   '';
-in
-{
-  users.users.${username}.packages = [ dino-recomp ];
+in {
+  users.users.${username}.packages = [dino-recomp];
 
   hjem.users.${username}.xdg.config.files."DinoPlanetRecompiled/graphics.json".source = ./graphics.json;
 

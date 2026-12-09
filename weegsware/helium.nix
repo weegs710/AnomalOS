@@ -1,6 +1,5 @@
-{ pkgs, ... }:
-let
-  sources = import ../_sources/generated.nix { inherit (pkgs) fetchgit fetchurl fetchFromGitHub dockerTools; };
+{pkgs, ...}: let
+  sources = import ../_sources/generated.nix {inherit (pkgs) fetchgit fetchurl fetchFromGitHub dockerTools;};
 
   widevineConfig = pkgs.writeText "latest-component-updated-widevine-cdm" (
     builtins.toJSON {
@@ -74,7 +73,7 @@ let
     meta = {
       description = "Private, fast, and honest web browser";
       homepage = "https://helium.computer/";
-      platforms = [ "x86_64-linux" ];
+      platforms = ["x86_64-linux"];
     };
   };
 
@@ -138,7 +137,6 @@ let
       description = "Helium browser with Widevine DRM";
     };
   };
-in
-{
+in {
   helium = wrappedHelium;
 }

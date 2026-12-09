@@ -1,8 +1,11 @@
-{ pkgs, inputs, ... }:
 {
+  pkgs,
+  inputs,
+  ...
+}: {
   # nixpkgs ships its own services.bootvine at 0.1.3; the pin is 0.1.4 and declares the same options
-  disabledModules = [ "services/system/bootvine.nix" ];
-  imports = [ inputs.bootvine.nixosModules.default ];
+  disabledModules = ["services/system/bootvine.nix"];
+  imports = [inputs.bootvine.nixosModules.default];
 
   # boot and shutdown show pending units and failures with their journal tail instead of scrolling lines
   services.bootvine = {
@@ -54,7 +57,7 @@
   systemd.coredump.settings.Coredump.Storage = "none";
 
   boot = {
-    kernelParams = [ "quiet" ];
+    kernelParams = ["quiet"];
     # kernel errors from before bootvine takes the console still reach the screen
     consoleLogLevel = 3;
     supportedFilesystems.ntfs = true;
@@ -68,7 +71,7 @@
       };
       efi.canTouchEfiVariables = true;
     };
-    kernelModules = [ "tcp_bbr" ];
+    kernelModules = ["tcp_bbr"];
     kernel.sysctl = {
       "net.core.default_qdisc" = "fq";
       "net.ipv4.tcp_congestion_control" = "bbr";

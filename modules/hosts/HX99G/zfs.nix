@@ -1,8 +1,7 @@
-{ ... }:
-{
+{...}: {
   services.sanoid.datasets = {
     "zroot/persist" = {
-      useTemplate = [ "desktop" ];
+      useTemplate = ["desktop"];
     };
     "zgames/games/roms" = {
       hourly = 6;

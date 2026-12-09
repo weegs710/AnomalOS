@@ -4,13 +4,12 @@
   pkgs,
   only,
   ...
-}:
-let
+}: let
   username = config.mySystem.user.name;
 
   gajim = pkgs.gajim.overrideAttrs (old: {
     # gst-plugins-rs provides gtk4paintablesink -- without it the animated image pipeline fails and GIFs open twice
-    buildInputs = old.buildInputs ++ [ pkgs.gst_all_1.gst-plugins-rs ];
+    buildInputs = old.buildInputs ++ [pkgs.gst_all_1.gst-plugins-rs];
   });
 
   gajimBootstrap = pkgs.writeText "gajim-bootstrap.nu" ''
@@ -41,27 +40,27 @@ let
     }
   '';
 in
-only.gate { tags = [ "desktop" ]; } {
-  users.users.${username}.packages = [
-    gajim
-  ];
+  only.gate {tags = ["desktop"];} {
+    users.users.${username}.packages = [
+      gajim
+    ];
 
-  preservation.preserveAt."/persist".users.${username}.directories = [
-    ".local/share/gajim"
-    ".config/gajim"
-  ];
+    preservation.preserveAt."/persist".users.${username}.directories = [
+      ".local/share/gajim"
+      ".config/gajim"
+    ];
 
-  # kept as a nix attrset, not an extracted json: the attrset is the source, json would just be its generated output
-  environment.etc."gajim/app-overrides.json".text = builtins.toJSON {
-    use_keyring = false;
-  };
+    # kept as a nix attrset, not an extracted json: the attrset is the source, json would just be its generated output
+    environment.etc."gajim/app-overrides.json".text = builtins.toJSON {
+      use_keyring = false;
+    };
 
-  system.activationScripts.gajim-setup = lib.stringAfter [ "agenix" ] ''
-    data_dir="/persist/home/${username}/.local/share/gajim"
-    mkdir -p "$data_dir"
-    chown ${username}: "$data_dir"
-    chmod 700 "$data_dir"
-    ${pkgs.nushell}/bin/nu ${gajimBootstrap}
-    chown ${username}: "$data_dir/settings.db" 2>/dev/null || true
-  '';
-}
+    system.activationScripts.gajim-setup = lib.stringAfter ["agenix"] ''
+      data_dir="/persist/home/${username}/.local/share/gajim"
+      mkdir -p "$data_dir"
+      chown ${username}: "$data_dir"
+      chmod 700 "$data_dir"
+      ${pkgs.nushell}/bin/nu ${gajimBootstrap}
+      chown ${username}: "$data_dir/settings.db" 2>/dev/null || true
+    '';
+  }

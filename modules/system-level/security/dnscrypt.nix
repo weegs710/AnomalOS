@@ -1,12 +1,7 @@
-{
-  only,
-  ...
-}:
-let
+{only, ...}: let
   dnsDir = "/var/lib/dnscrypt-proxy";
-in
-{
-  config = only.gate { tags = [ "server" ]; } {
+in {
+  config = only.gate {tags = ["server"];} {
     networking.nameservers = [
       "127.0.0.1"
       "::1"
@@ -53,6 +48,6 @@ in
       };
     };
 
-    preservation.preserveAt."/cache".directories = [ "/var/lib/private/dnscrypt-proxy" ];
+    preservation.preserveAt."/cache".directories = ["/var/lib/private/dnscrypt-proxy"];
   };
 }

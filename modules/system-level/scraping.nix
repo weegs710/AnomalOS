@@ -3,8 +3,7 @@
   pkgs,
   only,
   ...
-}:
-let
+}: let
   scrapingLib = ''
     def write-log [log_file: string]: string -> nothing {
         if ($log_file | is-empty) { return }
@@ -635,24 +634,24 @@ let
     }
   '';
 in
-only.gate { tags = [ "desktop" ]; } {
-  users.users.${config.mySystem.user.name}.packages = [ pkgs.yt-dlp ];
+  only.gate {tags = ["desktop"];} {
+    users.users.${config.mySystem.user.name}.packages = [pkgs.yt-dlp];
 
-  environment.shellAliases = {
-    yoink = "nu ~/.config/yoink/yoink.nu";
-    snag = "nu ~/.config/snag/snag.nu";
-    sync-music = "nu ~/.config/sync-music/sync-music.nu";
-  };
+    environment.shellAliases = {
+      yoink = "nu ~/.config/yoink/yoink.nu";
+      snag = "nu ~/.config/snag/snag.nu";
+      sync-music = "nu ~/.config/sync-music/sync-music.nu";
+    };
 
-  hjem.users.${config.mySystem.user.name}.xdg.config.files = {
-    "snag/snag.nu".text = snagScript;
-    "yoink/yoink.nu".text = yoinkScript;
-    "sync-music/sync-music.nu".text = syncMusicScript;
-  };
+    hjem.users.${config.mySystem.user.name}.xdg.config.files = {
+      "snag/snag.nu".text = snagScript;
+      "yoink/yoink.nu".text = yoinkScript;
+      "sync-music/sync-music.nu".text = syncMusicScript;
+    };
 
-  # --set-dir writes config.json here and every run logs here
-  preservation.preserveAt."/persist".users.${config.mySystem.user.name}.directories = [
-    ".config/yoink"
-    ".config/snag"
-  ];
-}
+    # --set-dir writes config.json here and every run logs here
+    preservation.preserveAt."/persist".users.${config.mySystem.user.name}.directories = [
+      ".config/yoink"
+      ".config/snag"
+    ];
+  }

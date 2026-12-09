@@ -2,8 +2,7 @@
   config,
   lib,
   ...
-}:
-{
+}: {
   config = {
     services = {
       # silently drops any dbus package not also present in system.path
@@ -14,7 +13,7 @@
 
       openssh = {
         enable = true;
-        ports = [ 2222 ];
+        ports = [2222];
         # only persisted keys are listed, anything else would regenerate every boot; mldsa44 is the post-quantum hybrid
         hostKeys = [
           {
@@ -34,7 +33,7 @@
           MaxAuthTries = 3;
           ClientAliveInterval = 300;
           ClientAliveCountMax = 2;
-          AllowUsers = [ config.mySystem.user.name ];
+          AllowUsers = [config.mySystem.user.name];
           X11Forwarding = false;
           PrintMotd = false;
           PermitEmptyPasswords = false;

@@ -5,8 +5,11 @@ let
     modules = [
       "${np}/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix"
       (
-        { lib, config, ... }:
         {
+          lib,
+          config,
+          ...
+        }: {
           boot.initrd.availableKernelModules = [
             "9p"
             "9pnet_virtio"
@@ -31,8 +34,8 @@ let
           # scenarios arrive over the share so a new test costs no ISO rebuild
           systemd.services.harness = {
             description = "anomalOS install harness";
-            after = [ "network.target" ];
-            wantedBy = [ "multi-user.target" ];
+            after = ["network.target"];
+            wantedBy = ["multi-user.target"];
             serviceConfig = {
               Type = "oneshot";
               RemainAfterExit = true;
@@ -40,7 +43,7 @@ let
               StandardError = "journal+console";
             };
             # the whole system path, so a scenario is not limited to a hand-picked tool list
-            path = [ config.system.path ];
+            path = [config.system.path];
             script = ''
               mkdir -p /harness
               if ! mount -t 9p -o trans=virtio,version=9p2000.L,msize=262144 harness /harness; then
@@ -67,4 +70,4 @@ let
     ];
   };
 in
-cfg
+  cfg

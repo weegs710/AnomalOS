@@ -2,8 +2,7 @@
   config,
   pkgs,
   ...
-}:
-let
+}: let
   username = config.mySystem.user.name;
 
   transmissionAdd = pkgs.makeDesktopItem {
@@ -16,8 +15,7 @@ let
     ];
     noDisplay = true;
   };
-in
-{
+in {
   services.transmission = {
     enable = true;
     package = pkgs.transmission_4;
@@ -38,9 +36,9 @@ in
     };
   };
 
-  preservation.preserveAt."/persist".directories = [ "/var/lib/transmission" ];
+  preservation.preserveAt."/persist".directories = ["/var/lib/transmission"];
 
-  users.users.${username}.packages = [ transmissionAdd ];
+  users.users.${username}.packages = [transmissionAdd];
 
   preservation.preserveAt."/persist".users.${username}.directories = [
     ".config/transmission"

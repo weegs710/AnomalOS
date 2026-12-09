@@ -1,10 +1,9 @@
-{ ... }:
-{
+{...}: {
   # Umbriel rejects bare mouse binds and names only 5 buttons, so the ball's extra buttons are remapped below evdev.
   services.keyd = {
     enable = true;
     keyboards.trackball = {
-      ids = [ "056e:011c" ];
+      ids = ["056e:011c"];
       settings.main = {
         mouse1 = "f13";
         mouse2 = "f14";

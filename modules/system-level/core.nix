@@ -3,19 +3,18 @@
   pkgs,
   inputs,
   ...
-}:
-{
-  imports = [ inputs.nix-index-database.nixosModules.default ];
+}: {
+  imports = [inputs.nix-index-database.nixosModules.default];
 
   nix = {
     # the jobserver patch is written against 2.35; 2.36 removed derivation-builder.cc
     package =
-      (pkgs.nixVersions.nixComponents_2_35.appendPatches [ ./nix-jobserver-patch ]).nix-everything;
+      (pkgs.nixVersions.nixComponents_2_35.appendPatches [./nix-jobserver-patch]).nix-everything;
 
     settings = {
       jobserver = true;
       warn-dirty = false;
-      trusted-users = [ config.mySystem.user.name ];
+      trusted-users = [config.mySystem.user.name];
       experimental-features = [
         "nix-command"
         "flakes"
@@ -46,7 +45,7 @@
 
     optimise = {
       automatic = true;
-      dates = [ "00:00" ];
+      dates = ["00:00"];
     };
 
     # the token must stay out of the world-readable nix.conf, which carries only the include
@@ -72,7 +71,7 @@
     nixConfTokens = true;
   };
 
-  environment.systemPackages = [ pkgs.git ];
+  environment.systemPackages = [pkgs.git];
 
   users.users.${config.mySystem.user.name}.packages = with pkgs; [
     nh
