@@ -22,6 +22,8 @@
 
     btopPackage = pkgs.btop-rocm;
 
+    phoneCam.enable = true;
+
     k8sLab = {
       manualPrep = true;
       manualPkgs = true;
