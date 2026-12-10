@@ -98,9 +98,9 @@
     "type": "github",
     "owner": "weegs710",
     "repo": "peepers",
-    "rev": "bd4f6fb7e32a2960475c231fc7bb3f727c416319",
-    "narHash": "sha256-CoCp/tTxVxmxqE99pSLWHcKnakXLBiMq9BMIUqtCxFc=",
-    "lastModified": 1795961936,
+    "rev": "6fb717bda72e271e00740e187af240b74dd6f972",
+    "narHash": "sha256-zq3ub0DwTrYy2VPbhk1ZFsUEzabg6pZKEz9SRPAX4UA=",
+    "lastModified": 1796936484,
     "public": true
   },
   "preservation": {
