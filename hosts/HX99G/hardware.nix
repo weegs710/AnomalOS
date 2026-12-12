@@ -3,7 +3,9 @@
   lib,
   pkgs,
   ...
-}: {
+}: let
+  swapZvol = "zroot/swap";
+in {
   boot = {
     initrd.availableKernelModules = [
       "nvme"
@@ -127,7 +129,40 @@
     };
   };
 
-  swapDevices = [{device = "/dev/disk/by-label/SWAP";}];
+  # an explicit priority keeps the partition ahead of the zvol, which the kernel ranks negative
+  swapDevices = [
+    {
+      device = "/dev/disk/by-label/SWAP";
+      priority = 10;
+    }
+  ];
+
+  # install.sh rejects any swapDevices entry but the SWAP partition, so the zvol is enabled by a unit
+  systemd.services.zfs-swap = {
+    description = "Create and enable the overflow swap zvol";
+    after = ["local-fs.target"];
+    wantedBy = ["multi-user.target"];
+    path = [config.boot.zfs.package pkgs.util-linux];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = pkgs.writeShellScript "zfs-swap-start" ''
+        set -eu
+        dev=/dev/zvol/${swapZvol}
+        if ! zfs list -H ${swapZvol} >/dev/null 2>&1; then
+          zfs create -V 48G -b 4096 -o compression=zle -o logbias=throughput -o sync=always \
+            -o primarycache=metadata -o secondarycache=none -o com.sun:auto-snapshot=false ${swapZvol}
+        fi
+        for _ in $(seq 50); do
+          [ -e "$dev" ] && break
+          sleep 0.2
+        done
+        [ "$(blkid -o value -s TYPE "$dev" || true)" = swap ] || mkswap -L ZVSWAP "$dev"
+        swapon "$dev"
+      '';
+      ExecStop = "${pkgs.util-linux}/bin/swapoff /dev/zvol/${swapZvol}";
+    };
+  };
 
   boot.zswap = {
     enable = true;
