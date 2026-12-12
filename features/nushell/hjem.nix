@@ -31,9 +31,9 @@
   colors = {
     base00 = "060404";
     base02 = "3d414b";
-    base04 = "996666";
+    base04 = "9a8ab8";
     base05 = "e8ecf1";
-    base07 = "ff2a22";
+    base07 = "955cef";
     base08 = "a01018";
     base0C = "7b8494";
     base0D = "e8ecf1";
@@ -99,7 +99,7 @@
             "foreground" = "#${colors.base00}";
             "background_templates" = [
               "{{ if or (.Working.Changed) (.Staging.Changed) }}#${colors.base07}{{ end }}"
-              "{{ if and (gt .Ahead 0) (gt .Behind 0) }}#ff8480{{ end }}"
+              "{{ if and (gt .Ahead 0) (gt .Behind 0) }}#b38bf4{{ end }}"
               "{{ if gt .Ahead 0 }}#e8ecf1{{ end }}"
               "{{ if gt .Behind 0 }}#a9b4c9{{ end }}"
             ];

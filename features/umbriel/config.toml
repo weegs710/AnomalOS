@@ -235,7 +235,7 @@ follows_mouse = "sloppy"
 # A rule rather than [colors.border], which noctalia regenerates on every wallpaper change; the scratchpad keeps its own colour.
 [[window_rule]]
 match.is_scratchpad = false
-border_color_unfocused = "#34070aFF"
+border_color_unfocused = "#00000000"
 
 # The window shader runs on the focused window only, same as the border ring.
 [[window_rule]]

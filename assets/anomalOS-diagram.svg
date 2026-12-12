@@ -1,333 +1,334 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="2078" viewBox="0 0 1500 2078">
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="2100" viewBox="0 0 1500 2100">
 <defs>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;display=swap');
 text { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace; }
 </style>
-<filter id="glow-cyan"   x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#ff2a22" flood-opacity="0.15"/></filter>
+<filter id="glow-cyan"   x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#955cef" flood-opacity="0.15"/></filter>
 <filter id="glow-purple" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#8e96a6" flood-opacity="0.15"/></filter>
 <filter id="glow-green"  x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#c6ccd5" flood-opacity="0.15"/></filter>
-<filter id="glow-yellow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#e5424d" flood-opacity="0.15"/></filter>
-<filter id="glow-pink"   x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#e5424d" flood-opacity="0.15"/></filter>
+<filter id="glow-yellow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#b38bf4" flood-opacity="0.15"/></filter>
+<filter id="glow-pink"   x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#b38bf4" flood-opacity="0.15"/></filter>
 <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
-<circle cx="15" cy="15" r="0.5" fill="#7a1f26" opacity="0.15"/>
+<circle cx="15" cy="15" r="0.5" fill="#665d72" opacity="0.15"/>
 </pattern>
 </defs>
-<rect width="1500" height="2078" rx="16" fill="#000000"/>
-<rect width="1500" height="2078" rx="16" fill="url(#grid)"/>
+<rect width="1500" height="2100" rx="16" fill="#000000"/>
+<rect width="1500" height="2100" rx="16" fill="url(#grid)"/>
 <text x="50" y="85" font-size="36" fill="#e8ecf1" font-weight="700">anomalOS</text>
-<rect x="270" y="68" rx="6" width="106" height="22" fill="#ff2a22" opacity="0.15" stroke="#ff2a22" stroke-width="0.5"/>
-<text x="323" y="83" font-size="10" fill="#ff2a22" font-weight="600" text-anchor="middle">ASSEMBLY</text>
-<text x="50" y="112" font-size="14" fill="#aeb3bd">NixOS 27.05 (Axolotl)  ·  /home/weegs/repo/public/anomalos  ·  144 files  ·  14 tack pins</text>
-<rect x="250" y="140" rx="14" width="1000" height="408" fill="#0b0506" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="270" y="68" rx="6" width="106" height="22" fill="#955cef" opacity="0.15" stroke="#955cef" stroke-width="0.5"/>
+<text x="323" y="83" font-size="10" fill="#955cef" font-weight="600" text-anchor="middle">ASSEMBLY</text>
+<text x="50" y="112" font-size="14" fill="#aeb3bd">NixOS 27.05 (Axolotl)  ·  /home/weegs/repo/public/anomalos  ·  146 files  ·  14 tack pins</text>
+<rect x="250" y="140" rx="14" width="1000" height="408" fill="#07050b" stroke="#665d72" stroke-width="1.5"/>
 <text x="274" y="170" font-size="14" fill="#e8ecf1" font-weight="700" letter-spacing="2">TACK PINS</text>
 <text x="1226" y="170" font-size="11" fill="#aeb3bd" opacity="0.85" text-anchor="end">.tack/pins.toml</text>
 <line x1="272" y1="180" x2="1228" y2="180" stroke="#3d414b" stroke-width="1"/>
-<rect x="270" y="186" rx="9" width="300" height="56" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="274" y="195" rx="3" width="4" height="38" fill="#ff2a22"/>
-<circle cx="292" cy="207" r="5" fill="#ff2a22" opacity="0.25"/>
-<circle cx="292" cy="207" r="3" fill="#ff2a22"/>
+<rect x="270" y="186" rx="9" width="300" height="56" fill="#0f0b16" stroke="#665d72" stroke-width="1.5"/>
+<rect x="274" y="195" rx="3" width="4" height="38" fill="#955cef"/>
+<circle cx="292" cy="207" r="5" fill="#955cef" opacity="0.25"/>
+<circle cx="292" cy="207" r="3" fill="#955cef"/>
 <text x="306" y="211" font-size="13" fill="#e8ecf1" font-weight="700">nixpkgs</text>
 <text x="306" y="229" font-size="9" fill="#aeb3bd" opacity="0.85">nixpkgs:nixos-unstable</text>
-<rect x="533" y="195" rx="5" width="27" height="15" fill="#7a1f26" opacity="0.22"/>
+<rect x="533" y="195" rx="5" width="27" height="15" fill="#665d72" opacity="0.22"/>
 <text x="547" y="205" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">root</text>
-<rect x="600" y="186" rx="9" width="300" height="56" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="604" y="195" rx="3" width="4" height="38" fill="#e5424d"/>
-<circle cx="622" cy="207" r="5" fill="#e5424d" opacity="0.25"/>
-<circle cx="622" cy="207" r="3" fill="#e5424d"/>
+<rect x="600" y="186" rx="9" width="300" height="56" fill="#0f0b16" stroke="#665d72" stroke-width="1.5"/>
+<rect x="604" y="195" rx="3" width="4" height="38" fill="#b38bf4"/>
+<circle cx="622" cy="207" r="5" fill="#b38bf4" opacity="0.25"/>
+<circle cx="622" cy="207" r="3" fill="#b38bf4"/>
 <text x="636" y="211" font-size="13" fill="#e8ecf1" font-weight="700">agenix</text>
 <text x="636" y="229" font-size="9" fill="#aeb3bd" opacity="0.85">ryantm/agenix</text>
-<rect x="851" y="195" rx="5" width="39" height="15" fill="#7a1f26" opacity="0.22"/>
+<rect x="851" y="195" rx="5" width="39" height="15" fill="#665d72" opacity="0.22"/>
 <text x="871" y="205" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">follows</text>
-<rect x="930" y="186" rx="9" width="300" height="56" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="930" y="186" rx="9" width="300" height="56" fill="#0f0b16" stroke="#665d72" stroke-width="1.5"/>
 <rect x="934" y="195" rx="3" width="4" height="38" fill="#c6ccd5"/>
 <circle cx="952" cy="207" r="5" fill="#c6ccd5" opacity="0.25"/>
 <circle cx="952" cy="207" r="3" fill="#c6ccd5"/>
 <text x="966" y="211" font-size="13" fill="#e8ecf1" font-weight="700">bootvine</text>
 <text x="966" y="229" font-size="9" fill="#aeb3bd" opacity="0.85">wvhulle/bootvine</text>
-<rect x="1181" y="195" rx="5" width="39" height="15" fill="#7a1f26" opacity="0.22"/>
+<rect x="1181" y="195" rx="5" width="39" height="15" fill="#665d72" opacity="0.22"/>
 <text x="1201" y="205" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">follows</text>
-<rect x="270" y="258" rx="9" width="300" height="56" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="270" y="258" rx="9" width="300" height="56" fill="#0f0b16" stroke="#665d72" stroke-width="1.5"/>
 <rect x="274" y="267" rx="3" width="4" height="38" fill="#8e96a6"/>
 <circle cx="292" cy="279" r="5" fill="#8e96a6" opacity="0.25"/>
 <circle cx="292" cy="279" r="3" fill="#8e96a6"/>
 <text x="306" y="283" font-size="13" fill="#e8ecf1" font-weight="700">dusklight</text>
 <text x="306" y="301" font-size="9" fill="#aeb3bd" opacity="0.85">TwilitRealm/dusklight/v1.4.1</text>
-<rect x="521" y="267" rx="5" width="39" height="15" fill="#7a1f26" opacity="0.22"/>
+<rect x="521" y="267" rx="5" width="39" height="15" fill="#665d72" opacity="0.22"/>
 <text x="541" y="277" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">follows</text>
-<rect x="600" y="258" rx="9" width="300" height="56" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="600" y="258" rx="9" width="300" height="56" fill="#0f0b16" stroke="#665d72" stroke-width="1.5"/>
 <rect x="604" y="267" rx="3" width="4" height="38" fill="#eef1f4"/>
 <circle cx="622" cy="279" r="5" fill="#eef1f4" opacity="0.25"/>
 <circle cx="622" cy="279" r="3" fill="#eef1f4"/>
 <text x="636" y="283" font-size="13" fill="#e8ecf1" font-weight="700">hjem</text>
 <text x="636" y="301" font-size="9" fill="#aeb3bd" opacity="0.85">feel-co/hjem</text>
-<rect x="851" y="267" rx="5" width="39" height="15" fill="#7a1f26" opacity="0.22"/>
+<rect x="851" y="267" rx="5" width="39" height="15" fill="#665d72" opacity="0.22"/>
 <text x="871" y="277" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">follows</text>
-<rect x="930" y="258" rx="9" width="300" height="56" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="934" y="267" rx="3" width="4" height="38" fill="#ff9d98"/>
-<circle cx="952" cy="279" r="5" fill="#ff9d98" opacity="0.25"/>
-<circle cx="952" cy="279" r="3" fill="#ff9d98"/>
+<rect x="930" y="258" rx="9" width="300" height="56" fill="#0f0b16" stroke="#665d72" stroke-width="1.5"/>
+<rect x="934" y="267" rx="3" width="4" height="38" fill="#e78bf4"/>
+<circle cx="952" cy="279" r="5" fill="#e78bf4" opacity="0.25"/>
+<circle cx="952" cy="279" r="3" fill="#e78bf4"/>
 <text x="966" y="283" font-size="13" fill="#e8ecf1" font-weight="700">millennium</text>
-<text x="966" y="301" font-size="9" fill="#aeb3bd" opacity="0.85">SteamClientHomebrew/Millennium</text>
-<rect x="1181" y="267" rx="5" width="39" height="15" fill="#7a1f26" opacity="0.22"/>
+<text x="966" y="301" font-size="9" fill="#aeb3bd" opacity="0.85">SteamClientHomebrew/Millennium/3b3702a</text>
+<rect x="1181" y="267" rx="5" width="39" height="15" fill="#665d72" opacity="0.22"/>
 <text x="1201" y="277" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">follows</text>
-<rect x="270" y="330" rx="9" width="300" height="56" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="270" y="330" rx="9" width="300" height="56" fill="#0f0b16" stroke="#665d72" stroke-width="1.5"/>
 <rect x="274" y="339" rx="3" width="4" height="38" fill="#a9b4c9"/>
 <circle cx="292" cy="351" r="5" fill="#a9b4c9" opacity="0.25"/>
 <circle cx="292" cy="351" r="3" fill="#a9b4c9"/>
 <text x="306" y="355" font-size="13" fill="#e8ecf1" font-weight="700">nix-index-database</text>
 <text x="306" y="373" font-size="9" fill="#aeb3bd" opacity="0.85">nix-community/nix-index-database</text>
-<rect x="521" y="339" rx="5" width="39" height="15" fill="#7a1f26" opacity="0.22"/>
+<rect x="521" y="339" rx="5" width="39" height="15" fill="#665d72" opacity="0.22"/>
 <text x="541" y="349" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">follows</text>
-<rect x="600" y="330" rx="9" width="300" height="56" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="604" y="339" rx="3" width="4" height="38" fill="#ff6b5c"/>
-<circle cx="622" cy="351" r="5" fill="#ff6b5c" opacity="0.25"/>
-<circle cx="622" cy="351" r="3" fill="#ff6b5c"/>
+<rect x="600" y="330" rx="9" width="300" height="56" fill="#0f0b16" stroke="#665d72" stroke-width="1.5"/>
+<rect x="604" y="339" rx="3" width="4" height="38" fill="#d945ed"/>
+<circle cx="622" cy="351" r="5" fill="#d945ed" opacity="0.25"/>
+<circle cx="622" cy="351" r="3" fill="#d945ed"/>
 <text x="636" y="355" font-size="13" fill="#e8ecf1" font-weight="700">nix-shop</text>
 <text x="636" y="373" font-size="9" fill="#aeb3bd" opacity="0.85">weegs710/nix-shop</text>
-<rect x="851" y="339" rx="5" width="39" height="15" fill="#7a1f26" opacity="0.22"/>
+<rect x="851" y="339" rx="5" width="39" height="15" fill="#665d72" opacity="0.22"/>
 <text x="871" y="349" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">follows</text>
-<rect x="930" y="330" rx="9" width="300" height="56" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="930" y="330" rx="9" width="300" height="56" fill="#0f0b16" stroke="#665d72" stroke-width="1.5"/>
 <rect x="934" y="339" rx="3" width="4" height="38" fill="#7b8494"/>
 <circle cx="952" cy="351" r="5" fill="#7b8494" opacity="0.25"/>
 <circle cx="952" cy="351" r="3" fill="#7b8494"/>
 <text x="966" y="355" font-size="13" fill="#e8ecf1" font-weight="700">noctalia</text>
 <text x="966" y="373" font-size="9" fill="#aeb3bd" opacity="0.85">noctalia-dev/noctalia/cachix</text>
-<rect x="1181" y="339" rx="5" width="39" height="15" fill="#7a1f26" opacity="0.22"/>
+<rect x="1181" y="339" rx="5" width="39" height="15" fill="#665d72" opacity="0.22"/>
 <text x="1201" y="349" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">follows</text>
-<rect x="270" y="402" rx="9" width="300" height="56" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="274" y="411" rx="3" width="4" height="38" fill="#ff2a22"/>
-<circle cx="292" cy="423" r="5" fill="#ff2a22" opacity="0.25"/>
-<circle cx="292" cy="423" r="3" fill="#ff2a22"/>
+<rect x="270" y="402" rx="9" width="300" height="56" fill="#0f0b16" stroke="#665d72" stroke-width="1.5"/>
+<rect x="274" y="411" rx="3" width="4" height="38" fill="#955cef"/>
+<circle cx="292" cy="423" r="5" fill="#955cef" opacity="0.25"/>
+<circle cx="292" cy="423" r="3" fill="#955cef"/>
 <text x="306" y="427" font-size="13" fill="#e8ecf1" font-weight="700">peepers</text>
 <text x="306" y="445" font-size="9" fill="#aeb3bd" opacity="0.85">weegs710/peepers/cachix</text>
-<rect x="521" y="411" rx="5" width="39" height="15" fill="#7a1f26" opacity="0.22"/>
+<rect x="521" y="411" rx="5" width="39" height="15" fill="#665d72" opacity="0.22"/>
 <text x="541" y="421" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">follows</text>
-<rect x="600" y="402" rx="9" width="300" height="56" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="604" y="411" rx="3" width="4" height="38" fill="#e5424d"/>
-<circle cx="622" cy="423" r="5" fill="#e5424d" opacity="0.25"/>
-<circle cx="622" cy="423" r="3" fill="#e5424d"/>
+<rect x="600" y="402" rx="9" width="300" height="56" fill="#0f0b16" stroke="#665d72" stroke-width="1.5"/>
+<rect x="604" y="411" rx="3" width="4" height="38" fill="#b38bf4"/>
+<circle cx="622" cy="423" r="5" fill="#b38bf4" opacity="0.25"/>
+<circle cx="622" cy="423" r="3" fill="#b38bf4"/>
 <text x="636" y="427" font-size="13" fill="#e8ecf1" font-weight="700">preservation</text>
 <text x="636" y="445" font-size="9" fill="#aeb3bd" opacity="0.85">nix-community/preservation</text>
-<rect x="851" y="411" rx="5" width="39" height="15" fill="#7a1f26" opacity="0.22"/>
+<rect x="851" y="411" rx="5" width="39" height="15" fill="#665d72" opacity="0.22"/>
 <text x="871" y="421" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">follows</text>
-<rect x="930" y="402" rx="9" width="300" height="56" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="930" y="402" rx="9" width="300" height="56" fill="#0f0b16" stroke="#665d72" stroke-width="1.5"/>
 <rect x="934" y="411" rx="3" width="4" height="38" fill="#c6ccd5"/>
 <circle cx="952" cy="423" r="5" fill="#c6ccd5" opacity="0.25"/>
 <circle cx="952" cy="423" r="3" fill="#c6ccd5"/>
 <text x="966" y="427" font-size="13" fill="#e8ecf1" font-weight="700">rummage</text>
 <text x="966" y="445" font-size="9" fill="#aeb3bd" opacity="0.85">barrulus/rummage</text>
-<rect x="1181" y="411" rx="5" width="39" height="15" fill="#7a1f26" opacity="0.22"/>
+<rect x="1181" y="411" rx="5" width="39" height="15" fill="#665d72" opacity="0.22"/>
 <text x="1201" y="421" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">follows</text>
-<rect x="270" y="474" rx="9" width="300" height="56" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="270" y="474" rx="9" width="300" height="56" fill="#0f0b16" stroke="#665d72" stroke-width="1.5"/>
 <rect x="274" y="483" rx="3" width="4" height="38" fill="#8e96a6"/>
 <circle cx="292" cy="495" r="5" fill="#8e96a6" opacity="0.25"/>
 <circle cx="292" cy="495" r="3" fill="#8e96a6"/>
 <text x="306" y="499" font-size="13" fill="#e8ecf1" font-weight="700">tack</text>
 <text x="306" y="517" font-size="9" fill="#aeb3bd" opacity="0.85">manic-systems/tack</text>
-<rect x="521" y="483" rx="5" width="39" height="15" fill="#7a1f26" opacity="0.22"/>
+<rect x="521" y="483" rx="5" width="39" height="15" fill="#665d72" opacity="0.22"/>
 <text x="541" y="493" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">follows</text>
-<rect x="600" y="474" rx="9" width="300" height="56" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="600" y="474" rx="9" width="300" height="56" fill="#0f0b16" stroke="#665d72" stroke-width="1.5"/>
 <rect x="604" y="483" rx="3" width="4" height="38" fill="#eef1f4"/>
 <circle cx="622" cy="495" r="5" fill="#eef1f4" opacity="0.25"/>
 <circle cx="622" cy="495" r="3" fill="#eef1f4"/>
 <text x="636" y="499" font-size="13" fill="#e8ecf1" font-weight="700">umbriel</text>
 <text x="636" y="517" font-size="9" fill="#aeb3bd" opacity="0.85">noctalia-dev/umbriel/cachix</text>
-<rect x="851" y="483" rx="5" width="39" height="15" fill="#7a1f26" opacity="0.22"/>
+<rect x="851" y="483" rx="5" width="39" height="15" fill="#665d72" opacity="0.22"/>
 <text x="871" y="493" font-size="8" fill="#c6ccd5" font-weight="600" text-anchor="middle">follows</text>
-<path d="M 750 548 L 750 596" fill="none" stroke="#ff2a22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
-<path d="M 750 650 L 750 696" fill="none" stroke="#ff2a22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M 750 548 L 750 596" fill="none" stroke="#955cef" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M 750 650 L 750 696" fill="none" stroke="#955cef" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
 <text x="1030" y="583" font-size="11" fill="#c6ccd5" font-weight="700" letter-spacing="1">ENTRYPOINTS</text>
 <text x="1138" y="583" font-size="10" fill="#aeb3bd">consume assemble.nix</text>
 <path d="M 880 699 L 905 699 Q 914 699 914 690 L 914 633 Q 914 624 923 624 L 1030 624" fill="none" stroke="#c6ccd5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
 <path d="M 880 715 L 941 715 Q 950 715 950 706 L 950 699 Q 950 690 959 690 L 1030 690" fill="none" stroke="#c6ccd5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
 <path d="M 880 731 L 941 731 Q 950 731 950 740 L 950 747 Q 950 756 959 756 L 1030 756" fill="none" stroke="#c6ccd5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
 <path d="M 880 747 L 905 747 Q 914 747 914 756 L 914 813 Q 914 822 923 822 L 1030 822" fill="none" stroke="#c6ccd5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
-<path d="M 726 750 L 726 878 Q 726 887 717 887 L 385 887 Q 376 887 376 896 L 376 919" fill="none" stroke="#e5424d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
-<path d="M 742 750 L 742 1209 Q 742 1218 733 1218 L 385 1218 Q 376 1218 376 1227 L 376 1244" fill="none" stroke="#e5424d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
-<path d="M 758 750 L 758 1150 Q 758 1159 767 1159 L 1115 1159 Q 1124 1159 1124 1168 L 1124 1185" fill="none" stroke="#e5424d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
-<path d="M 774 750 L 774 878 Q 774 887 783 887 L 1115 887 Q 1124 887 1124 896 L 1124 919" fill="none" stroke="#e5424d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
-<rect x="620" y="596" rx="12" width="260" height="54" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="624" y="605" rx="3" width="4" height="36" fill="#ff2a22"/>
-<circle cx="644" cy="618" r="5" fill="#ff2a22" opacity="0.25"/>
-<circle cx="644" cy="618" r="3" fill="#ff2a22"/>
+<path d="M 726 750 L 726 878 Q 726 887 717 887 L 385 887 Q 376 887 376 896 L 376 919" fill="none" stroke="#b38bf4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M 742 750 L 742 1209 Q 742 1218 733 1218 L 385 1218 Q 376 1218 376 1227 L 376 1244" fill="none" stroke="#b38bf4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M 758 750 L 758 1150 Q 758 1159 767 1159 L 1115 1159 Q 1124 1159 1124 1168 L 1124 1185" fill="none" stroke="#b38bf4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M 774 750 L 774 878 Q 774 887 783 887 L 1115 887 Q 1124 887 1124 896 L 1124 919" fill="none" stroke="#b38bf4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<rect x="620" y="596" rx="12" width="260" height="54" fill="#0f0b16" stroke="#665d72" stroke-width="1.5"/>
+<rect x="624" y="605" rx="3" width="4" height="36" fill="#955cef"/>
+<circle cx="644" cy="618" r="5" fill="#955cef" opacity="0.25"/>
+<circle cx="644" cy="618" r="3" fill="#955cef"/>
 <text x="658" y="622" font-size="14" fill="#e8ecf1" font-weight="700">.tack</text>
-<text x="658" y="639" font-size="10" fill="#ff2a22" opacity="1">pins → resolver</text>
-<rect x="620" y="696" rx="12" width="260" height="54" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="624" y="705" rx="3" width="4" height="36" fill="#ff2a22"/>
-<circle cx="644" cy="718" r="5" fill="#ff2a22" opacity="0.25"/>
-<circle cx="644" cy="718" r="3" fill="#ff2a22"/>
+<text x="658" y="639" font-size="10" fill="#955cef" opacity="1">pins → resolver</text>
+<rect x="620" y="696" rx="12" width="260" height="54" fill="#0f0b16" stroke="#665d72" stroke-width="1.5"/>
+<rect x="624" y="705" rx="3" width="4" height="36" fill="#955cef"/>
+<circle cx="644" cy="718" r="5" fill="#955cef" opacity="0.25"/>
+<circle cx="644" cy="718" r="3" fill="#955cef"/>
 <text x="658" y="722" font-size="14" fill="#e8ecf1" font-weight="700">assemble.nix</text>
-<text x="658" y="739" font-size="10" fill="#ff2a22" opacity="1">nixosSystem + packages</text>
-<rect x="1030" y="597" rx="12" width="236" height="54" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<text x="658" y="739" font-size="10" fill="#955cef" opacity="1">nixosSystem + packages</text>
+<rect x="1030" y="597" rx="12" width="236" height="54" fill="#0f0b16" stroke="#665d72" stroke-width="1.5"/>
 <rect x="1034" y="606" rx="3" width="4" height="36" fill="#c6ccd5"/>
 <circle cx="1054" cy="619" r="5" fill="#c6ccd5" opacity="0.25"/>
 <circle cx="1054" cy="619" r="3" fill="#c6ccd5"/>
 <text x="1068" y="623" font-size="14" fill="#e8ecf1" font-weight="700">flake.nix</text>
 <text x="1068" y="640" font-size="10" fill="#c6ccd5" opacity="1">nix build .#</text>
-<rect x="1030" y="663" rx="12" width="236" height="54" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="1030" y="663" rx="12" width="236" height="54" fill="#0f0b16" stroke="#665d72" stroke-width="1.5"/>
 <rect x="1034" y="672" rx="3" width="4" height="36" fill="#c6ccd5"/>
 <circle cx="1054" cy="685" r="5" fill="#c6ccd5" opacity="0.25"/>
 <circle cx="1054" cy="685" r="3" fill="#c6ccd5"/>
 <text x="1068" y="689" font-size="14" fill="#e8ecf1" font-weight="700">repl.nix</text>
 <text x="1068" y="706" font-size="10" fill="#c6ccd5" opacity="1">nix repl</text>
-<rect x="1030" y="729" rx="12" width="236" height="54" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="1030" y="729" rx="12" width="236" height="54" fill="#0f0b16" stroke="#665d72" stroke-width="1.5"/>
 <rect x="1034" y="738" rx="3" width="4" height="36" fill="#c6ccd5"/>
 <circle cx="1054" cy="751" r="5" fill="#c6ccd5" opacity="0.25"/>
 <circle cx="1054" cy="751" r="3" fill="#c6ccd5"/>
 <text x="1068" y="755" font-size="14" fill="#e8ecf1" font-weight="700">devshell.nix</text>
 <text x="1068" y="772" font-size="10" fill="#c6ccd5" opacity="1">nix-shell</text>
-<rect x="1030" y="795" rx="12" width="236" height="54" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<rect x="1030" y="795" rx="12" width="236" height="54" fill="#0f0b16" stroke="#665d72" stroke-width="1.5"/>
 <rect x="1034" y="804" rx="3" width="4" height="36" fill="#c6ccd5"/>
 <circle cx="1054" cy="817" r="5" fill="#c6ccd5" opacity="0.25"/>
 <circle cx="1054" cy="817" r="3" fill="#c6ccd5"/>
 <text x="1068" y="821" font-size="14" fill="#e8ecf1" font-weight="700">ci.nix</text>
 <text x="1068" y="838" font-size="10" fill="#c6ccd5" opacity="1">nix-build → toplevel</text>
-<rect x="40" y="919" rx="14" width="672" height="285" fill="#0b0506" stroke="#7a1f26" stroke-width="2"/>
+<rect x="40" y="919" rx="14" width="672" height="285" fill="#07050b" stroke="#665d72" stroke-width="2"/>
 <text x="60" y="949" font-size="16" fill="#e8ecf1" font-weight="700">hosts</text>
 <text x="60" y="966" font-size="10" fill="#aeb3bd">hosts  ·  7 files</text>
-<rect x="56" y="975" rx="10" width="313" height="215" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="60" y="983" rx="3" width="4" height="199" fill="#ff2a22"/>
+<rect x="56" y="975" rx="10" width="313" height="215" fill="#0f0b16" stroke="#665d72" stroke-width="1.5"/>
+<rect x="60" y="983" rx="3" width="4" height="199" fill="#955cef"/>
 <text x="74" y="996" font-size="14" fill="#e8ecf1" font-weight="700">hosts/HX99G/</text>
-<text x="74" y="1012" font-size="10" fill="#ff2a22" opacity="1">x86_64-linux</text>
-<text x="74" y="1038" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1038" font-size="13" fill="#c6ccd5">desktop.nix</text>
-<text x="74" y="1060" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1060" font-size="13" fill="#c6ccd5">hardware.nix</text>
-<text x="74" y="1082" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1082" font-size="13" fill="#c6ccd5">host.nix</text>
-<text x="74" y="1104" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1104" font-size="13" fill="#c6ccd5">input.nix</text>
-<text x="74" y="1126" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1126" font-size="13" fill="#c6ccd5">metadata.nix</text>
-<text x="74" y="1148" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1148" font-size="13" fill="#c6ccd5">net.nix</text>
-<text x="74" y="1170" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="88" y="1170" font-size="13" fill="#c6ccd5">zfs.nix</text>
-<rect x="40" y="1244" rx="14" width="672" height="604" fill="#0b0506" stroke="#7a1f26" stroke-width="2"/>
+<text x="74" y="1012" font-size="10" fill="#955cef" opacity="1">x86_64-linux</text>
+<text x="74" y="1038" font-size="9" fill="#955cef" opacity="0.9">●</text><text x="88" y="1038" font-size="13" fill="#c6ccd5">desktop.nix</text>
+<text x="74" y="1060" font-size="9" fill="#955cef" opacity="0.9">●</text><text x="88" y="1060" font-size="13" fill="#c6ccd5">hardware.nix</text>
+<text x="74" y="1082" font-size="9" fill="#955cef" opacity="0.9">●</text><text x="88" y="1082" font-size="13" fill="#c6ccd5">host.nix</text>
+<text x="74" y="1104" font-size="9" fill="#955cef" opacity="0.9">●</text><text x="88" y="1104" font-size="13" fill="#c6ccd5">input.nix</text>
+<text x="74" y="1126" font-size="9" fill="#955cef" opacity="0.9">●</text><text x="88" y="1126" font-size="13" fill="#c6ccd5">metadata.nix</text>
+<text x="74" y="1148" font-size="9" fill="#955cef" opacity="0.9">●</text><text x="88" y="1148" font-size="13" fill="#c6ccd5">net.nix</text>
+<text x="74" y="1170" font-size="9" fill="#955cef" opacity="0.9">●</text><text x="88" y="1170" font-size="13" fill="#c6ccd5">zfs.nix</text>
+<rect x="40" y="1244" rx="14" width="672" height="626" fill="#07050b" stroke="#665d72" stroke-width="2"/>
 <text x="60" y="1274" font-size="16" fill="#e8ecf1" font-weight="700">features</text>
-<text x="60" y="1291" font-size="10" fill="#aeb3bd">features  ·  71 features</text>
-<text x="56" y="1314" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="70" y="1314" font-size="12" fill="#c6ccd5">2s2h</text>
-<text x="56" y="1336" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="70" y="1336" font-size="12" fill="#c6ccd5">adguard</text>
-<text x="56" y="1358" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="70" y="1358" font-size="12" fill="#c6ccd5">am2r</text>
-<text x="56" y="1380" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="70" y="1380" font-size="12" fill="#c6ccd5">android</text>
-<text x="56" y="1402" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="70" y="1402" font-size="12" fill="#c6ccd5">audio</text>
-<text x="56" y="1424" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="70" y="1424" font-size="12" fill="#c6ccd5">autotrash</text>
-<text x="56" y="1446" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="70" y="1446" font-size="12" fill="#c6ccd5">bash</text>
-<text x="56" y="1468" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="70" y="1468" font-size="12" fill="#c6ccd5">boot</text>
+<text x="60" y="1291" font-size="10" fill="#aeb3bd">features  ·  72 features</text>
+<text x="56" y="1314" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="70" y="1314" font-size="12" fill="#c6ccd5">2s2h</text>
+<text x="56" y="1336" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="70" y="1336" font-size="12" fill="#c6ccd5">adguard</text>
+<text x="56" y="1358" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="70" y="1358" font-size="12" fill="#c6ccd5">am2r</text>
+<text x="56" y="1380" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="70" y="1380" font-size="12" fill="#c6ccd5">android</text>
+<text x="56" y="1402" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="70" y="1402" font-size="12" fill="#c6ccd5">audio</text>
+<text x="56" y="1424" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="70" y="1424" font-size="12" fill="#c6ccd5">autotrash</text>
+<text x="56" y="1446" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="70" y="1446" font-size="12" fill="#c6ccd5">bash</text>
+<text x="56" y="1468" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="70" y="1468" font-size="12" fill="#c6ccd5">boot</text>
 <rect x="197" y="1456" rx="4" width="61" height="17" fill="#c6ccd5" opacity="0.92"/>
 <text x="227" y="1468" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">bootvine</text>
-<text x="56" y="1490" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="70" y="1490" font-size="12" fill="#c6ccd5">clipboard-bridge</text>
-<text x="56" y="1512" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="70" y="1512" font-size="12" fill="#c6ccd5">clips</text>
-<text x="56" y="1534" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="70" y="1534" font-size="12" fill="#c6ccd5">core</text>
+<text x="56" y="1490" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="70" y="1490" font-size="12" fill="#c6ccd5">clipboard-bridge</text>
+<text x="56" y="1512" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="70" y="1512" font-size="12" fill="#c6ccd5">clips</text>
+<text x="56" y="1534" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="70" y="1534" font-size="12" fill="#c6ccd5">core</text>
 <rect x="220" y="1544" rx="4" width="38" height="17" fill="#8e96a6" opacity="0.92"/>
 <text x="239" y="1556" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">tack</text>
 <rect x="99" y="1544" rx="4" width="117" height="17" fill="#a9b4c9" opacity="0.92"/>
 <text x="157" y="1556" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">nix-index-database</text>
-<text x="56" y="1578" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="70" y="1578" font-size="12" fill="#c6ccd5">d2launcher</text>
-<text x="56" y="1600" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="70" y="1600" font-size="12" fill="#c6ccd5">dcss</text>
-<text x="56" y="1622" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="70" y="1622" font-size="12" fill="#c6ccd5">desktop</text>
-<text x="56" y="1644" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="70" y="1644" font-size="12" fill="#c6ccd5">dev</text>
-<text x="56" y="1666" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="70" y="1666" font-size="12" fill="#c6ccd5">dino-recomp</text>
-<text x="56" y="1688" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="70" y="1688" font-size="12" fill="#c6ccd5">dnscrypt</text>
-<text x="56" y="1710" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="70" y="1710" font-size="12" fill="#c6ccd5">dusklight</text>
+<text x="56" y="1578" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="70" y="1578" font-size="12" fill="#c6ccd5">d2launcher</text>
+<text x="56" y="1600" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="70" y="1600" font-size="12" fill="#c6ccd5">dcss</text>
+<text x="56" y="1622" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="70" y="1622" font-size="12" fill="#c6ccd5">desktop</text>
+<text x="56" y="1644" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="70" y="1644" font-size="12" fill="#c6ccd5">dev</text>
+<text x="56" y="1666" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="70" y="1666" font-size="12" fill="#c6ccd5">dino-recomp</text>
+<text x="56" y="1688" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="70" y="1688" font-size="12" fill="#c6ccd5">dnscrypt</text>
+<text x="56" y="1710" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="70" y="1710" font-size="12" fill="#c6ccd5">dusklight</text>
 <rect x="192" y="1698" rx="4" width="66" height="17" fill="#8e96a6" opacity="0.92"/>
 <text x="225" y="1710" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">dusklight</text>
-<text x="56" y="1732" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="70" y="1732" font-size="12" fill="#c6ccd5">es-de</text>
-<text x="56" y="1754" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="70" y="1754" font-size="12" fill="#c6ccd5">eve</text>
-<text x="56" y="1776" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="70" y="1776" font-size="12" fill="#c6ccd5">eve-opsec</text>
-<text x="56" y="1798" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="70" y="1798" font-size="12" fill="#c6ccd5">fastfetch</text>
-<text x="56" y="1820" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="70" y="1820" font-size="12" fill="#c6ccd5">firebot</text>
-<text x="272" y="1314" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="286" y="1314" font-size="12" fill="#c6ccd5">gajim</text>
-<text x="272" y="1336" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="286" y="1336" font-size="12" fill="#c6ccd5">gaming</text>
-<text x="272" y="1358" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="286" y="1358" font-size="12" fill="#c6ccd5">godot</text>
-<text x="272" y="1380" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="286" y="1380" font-size="12" fill="#c6ccd5">helium</text>
-<text x="272" y="1402" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="286" y="1402" font-size="12" fill="#c6ccd5">heroic</text>
-<text x="272" y="1424" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="286" y="1424" font-size="12" fill="#c6ccd5">hjem</text>
-<rect x="436" y="1412" rx="4" width="38" height="17" fill="#eef1f4" opacity="0.92"/>
-<text x="455" y="1424" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">hjem</text>
-<text x="272" y="1446" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="286" y="1446" font-size="12" fill="#c6ccd5">jellyfin</text>
-<text x="272" y="1468" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="286" y="1468" font-size="12" fill="#c6ccd5">k8s</text>
-<text x="272" y="1490" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="286" y="1490" font-size="12" fill="#c6ccd5">kitty</text>
-<text x="272" y="1512" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="286" y="1512" font-size="12" fill="#c6ccd5">mangohud</text>
-<text x="272" y="1534" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="286" y="1534" font-size="12" fill="#c6ccd5">media-stack</text>
-<text x="272" y="1556" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="286" y="1556" font-size="12" fill="#c6ccd5">mpd</text>
-<text x="272" y="1578" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="286" y="1578" font-size="12" fill="#c6ccd5">mpv</text>
-<text x="272" y="1600" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="286" y="1600" font-size="12" fill="#c6ccd5">navidrome</text>
-<text x="272" y="1622" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="286" y="1622" font-size="12" fill="#c6ccd5">net</text>
-<text x="272" y="1644" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="286" y="1644" font-size="12" fill="#c6ccd5">noctalia</text>
-<rect x="413" y="1632" rx="4" width="61" height="17" fill="#7b8494" opacity="0.92"/>
-<text x="443" y="1644" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">noctalia</text>
-<text x="272" y="1666" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="286" y="1666" font-size="12" fill="#c6ccd5">nushell</text>
-<text x="272" y="1688" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="286" y="1688" font-size="12" fill="#c6ccd5">obs</text>
-<text x="272" y="1710" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="286" y="1710" font-size="12" fill="#c6ccd5">openssh</text>
-<text x="272" y="1732" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="286" y="1732" font-size="12" fill="#c6ccd5">options</text>
-<text x="272" y="1754" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="286" y="1754" font-size="12" fill="#c6ccd5">peepers</text>
-<rect x="419" y="1742" rx="4" width="55" height="17" fill="#ff2a22" opacity="0.92"/>
-<text x="446" y="1754" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">peepers</text>
-<text x="272" y="1776" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="286" y="1776" font-size="12" fill="#c6ccd5">persist</text>
-<rect x="391" y="1764" rx="4" width="83" height="17" fill="#e5424d" opacity="0.92"/>
-<text x="432" y="1776" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">preservation</text>
-<text x="272" y="1798" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="286" y="1798" font-size="12" fill="#c6ccd5">rmpc</text>
-<text x="272" y="1820" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="286" y="1820" font-size="12" fill="#c6ccd5">rummage</text>
+<text x="56" y="1732" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="70" y="1732" font-size="12" fill="#c6ccd5">es-de</text>
+<text x="56" y="1754" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="70" y="1754" font-size="12" fill="#c6ccd5">eve</text>
+<text x="56" y="1776" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="70" y="1776" font-size="12" fill="#c6ccd5">eve-opsec</text>
+<text x="56" y="1798" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="70" y="1798" font-size="12" fill="#c6ccd5">fastfetch</text>
+<text x="56" y="1820" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="70" y="1820" font-size="12" fill="#c6ccd5">firebot</text>
+<text x="56" y="1842" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="70" y="1842" font-size="12" fill="#c6ccd5">gajim</text>
+<text x="272" y="1314" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1314" font-size="12" fill="#c6ccd5">gaming</text>
+<text x="272" y="1336" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1336" font-size="12" fill="#c6ccd5">godot</text>
+<text x="272" y="1358" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1358" font-size="12" fill="#c6ccd5">helium</text>
+<text x="272" y="1380" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1380" font-size="12" fill="#c6ccd5">heroic</text>
+<text x="272" y="1402" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1402" font-size="12" fill="#c6ccd5">hjem</text>
+<rect x="436" y="1390" rx="4" width="38" height="17" fill="#eef1f4" opacity="0.92"/>
+<text x="455" y="1402" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">hjem</text>
+<text x="272" y="1424" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1424" font-size="12" fill="#c6ccd5">jellyfin</text>
+<text x="272" y="1446" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1446" font-size="12" fill="#c6ccd5">k8s</text>
+<text x="272" y="1468" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1468" font-size="12" fill="#c6ccd5">kitty</text>
+<text x="272" y="1490" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1490" font-size="12" fill="#c6ccd5">mangohud</text>
+<text x="272" y="1512" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1512" font-size="12" fill="#c6ccd5">media-stack</text>
+<text x="272" y="1534" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1534" font-size="12" fill="#c6ccd5">mpd</text>
+<text x="272" y="1556" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1556" font-size="12" fill="#c6ccd5">mpv</text>
+<text x="272" y="1578" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1578" font-size="12" fill="#c6ccd5">navidrome</text>
+<text x="272" y="1600" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1600" font-size="12" fill="#c6ccd5">net</text>
+<text x="272" y="1622" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1622" font-size="12" fill="#c6ccd5">noctalia</text>
+<rect x="413" y="1610" rx="4" width="61" height="17" fill="#7b8494" opacity="0.92"/>
+<text x="443" y="1622" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">noctalia</text>
+<text x="272" y="1644" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1644" font-size="12" fill="#c6ccd5">nushell</text>
+<text x="272" y="1666" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1666" font-size="12" fill="#c6ccd5">obs</text>
+<text x="272" y="1688" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1688" font-size="12" fill="#c6ccd5">openssh</text>
+<text x="272" y="1710" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1710" font-size="12" fill="#c6ccd5">options</text>
+<text x="272" y="1732" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1732" font-size="12" fill="#c6ccd5">peepers</text>
+<rect x="419" y="1720" rx="4" width="55" height="17" fill="#955cef" opacity="0.92"/>
+<text x="446" y="1732" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">peepers</text>
+<text x="272" y="1754" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1754" font-size="12" fill="#c6ccd5">persist</text>
+<rect x="391" y="1742" rx="4" width="83" height="17" fill="#b38bf4" opacity="0.92"/>
+<text x="432" y="1754" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">preservation</text>
+<text x="272" y="1776" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1776" font-size="12" fill="#c6ccd5">phone-cam</text>
+<text x="272" y="1798" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1798" font-size="12" fill="#c6ccd5">rmpc</text>
+<text x="272" y="1820" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1820" font-size="12" fill="#c6ccd5">rummage</text>
 <rect x="419" y="1808" rx="4" width="55" height="17" fill="#c6ccd5" opacity="0.92"/>
 <text x="446" y="1820" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">rummage</text>
-<text x="488" y="1314" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="502" y="1314" font-size="12" fill="#c6ccd5">sanoid</text>
-<text x="488" y="1336" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="502" y="1336" font-size="12" fill="#c6ccd5">scraping</text>
-<text x="488" y="1358" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="502" y="1358" font-size="12" fill="#c6ccd5">searx</text>
-<text x="488" y="1380" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="502" y="1380" font-size="12" fill="#c6ccd5">secrets</text>
-<rect x="640" y="1368" rx="4" width="50" height="17" fill="#e5424d" opacity="0.92"/>
-<text x="665" y="1380" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">agenix</text>
-<text x="488" y="1402" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="502" y="1402" font-size="12" fill="#c6ccd5">servers</text>
-<text x="488" y="1424" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="502" y="1424" font-size="12" fill="#c6ccd5">shop</text>
-<rect x="629" y="1412" rx="4" width="61" height="17" fill="#ff6b5c" opacity="0.92"/>
-<text x="659" y="1424" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">nix-shop</text>
-<text x="488" y="1446" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="502" y="1446" font-size="12" fill="#c6ccd5">steam</text>
-<rect x="618" y="1434" rx="4" width="72" height="17" fill="#ff9d98" opacity="0.92"/>
-<text x="654" y="1446" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">millennium</text>
-<text x="488" y="1468" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="502" y="1468" font-size="12" fill="#c6ccd5">suricata</text>
-<text x="488" y="1490" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="502" y="1490" font-size="12" fill="#c6ccd5">thunk</text>
-<text x="488" y="1512" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="502" y="1512" font-size="12" fill="#c6ccd5">tls-system-store</text>
-<text x="488" y="1534" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="502" y="1534" font-size="12" fill="#c6ccd5">transmission</text>
-<text x="488" y="1556" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="502" y="1556" font-size="12" fill="#c6ccd5">tui-tools</text>
-<text x="488" y="1578" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="502" y="1578" font-size="12" fill="#c6ccd5">umbriel</text>
-<rect x="635" y="1566" rx="4" width="55" height="17" fill="#eef1f4" opacity="0.92"/>
-<text x="662" y="1578" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">umbriel</text>
-<text x="488" y="1600" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="502" y="1600" font-size="12" fill="#c6ccd5">users</text>
-<text x="488" y="1622" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="502" y="1622" font-size="12" fill="#c6ccd5">vcs</text>
-<text x="488" y="1644" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="502" y="1644" font-size="12" fill="#c6ccd5">vesktop</text>
-<text x="488" y="1666" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="502" y="1666" font-size="12" fill="#c6ccd5">win11-vm</text>
-<text x="488" y="1688" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="502" y="1688" font-size="12" fill="#c6ccd5">wlrwk-umb</text>
-<text x="488" y="1710" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="502" y="1710" font-size="12" fill="#c6ccd5">writing-tools</text>
-<text x="488" y="1732" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="502" y="1732" font-size="12" fill="#c6ccd5">xdg</text>
-<text x="488" y="1754" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="502" y="1754" font-size="12" fill="#c6ccd5">yubikey</text>
-<text x="488" y="1776" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="502" y="1776" font-size="12" fill="#c6ccd5">zed</text>
-<text x="488" y="1798" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="502" y="1798" font-size="12" fill="#c6ccd5">zelda3</text>
-<text x="488" y="1820" font-size="9" fill="#e5424d" opacity="0.9">●</text><text x="502" y="1820" font-size="12" fill="#c6ccd5">zennotes</text>
-<rect x="788" y="919" rx="14" width="672" height="226" fill="#0b0506" stroke="#7a1f26" stroke-width="2"/>
+<text x="272" y="1842" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="286" y="1842" font-size="12" fill="#c6ccd5">sanoid</text>
+<text x="488" y="1314" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="502" y="1314" font-size="12" fill="#c6ccd5">scraping</text>
+<text x="488" y="1336" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="502" y="1336" font-size="12" fill="#c6ccd5">searx</text>
+<text x="488" y="1358" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="502" y="1358" font-size="12" fill="#c6ccd5">secrets</text>
+<rect x="640" y="1346" rx="4" width="50" height="17" fill="#b38bf4" opacity="0.92"/>
+<text x="665" y="1358" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">agenix</text>
+<text x="488" y="1380" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="502" y="1380" font-size="12" fill="#c6ccd5">servers</text>
+<text x="488" y="1402" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="502" y="1402" font-size="12" fill="#c6ccd5">shop</text>
+<rect x="629" y="1390" rx="4" width="61" height="17" fill="#d945ed" opacity="0.92"/>
+<text x="659" y="1402" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">nix-shop</text>
+<text x="488" y="1424" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="502" y="1424" font-size="12" fill="#c6ccd5">steam</text>
+<rect x="618" y="1412" rx="4" width="72" height="17" fill="#e78bf4" opacity="0.92"/>
+<text x="654" y="1424" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">millennium</text>
+<text x="488" y="1446" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="502" y="1446" font-size="12" fill="#c6ccd5">suricata</text>
+<text x="488" y="1468" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="502" y="1468" font-size="12" fill="#c6ccd5">thunk</text>
+<text x="488" y="1490" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="502" y="1490" font-size="12" fill="#c6ccd5">tls-system-store</text>
+<text x="488" y="1512" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="502" y="1512" font-size="12" fill="#c6ccd5">transmission</text>
+<text x="488" y="1534" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="502" y="1534" font-size="12" fill="#c6ccd5">tui-tools</text>
+<text x="488" y="1556" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="502" y="1556" font-size="12" fill="#c6ccd5">umbriel</text>
+<rect x="635" y="1544" rx="4" width="55" height="17" fill="#eef1f4" opacity="0.92"/>
+<text x="662" y="1556" font-size="9" fill="#000000" font-weight="700" text-anchor="middle">umbriel</text>
+<text x="488" y="1578" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="502" y="1578" font-size="12" fill="#c6ccd5">users</text>
+<text x="488" y="1600" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="502" y="1600" font-size="12" fill="#c6ccd5">vcs</text>
+<text x="488" y="1622" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="502" y="1622" font-size="12" fill="#c6ccd5">vesktop</text>
+<text x="488" y="1644" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="502" y="1644" font-size="12" fill="#c6ccd5">win11-vm</text>
+<text x="488" y="1666" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="502" y="1666" font-size="12" fill="#c6ccd5">wlrwk-umb</text>
+<text x="488" y="1688" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="502" y="1688" font-size="12" fill="#c6ccd5">writing-tools</text>
+<text x="488" y="1710" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="502" y="1710" font-size="12" fill="#c6ccd5">xdg</text>
+<text x="488" y="1732" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="502" y="1732" font-size="12" fill="#c6ccd5">yubikey</text>
+<text x="488" y="1754" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="502" y="1754" font-size="12" fill="#c6ccd5">zed</text>
+<text x="488" y="1776" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="502" y="1776" font-size="12" fill="#c6ccd5">zelda3</text>
+<text x="488" y="1798" font-size="9" fill="#b38bf4" opacity="0.9">●</text><text x="502" y="1798" font-size="12" fill="#c6ccd5">zennotes</text>
+<rect x="788" y="919" rx="14" width="672" height="226" fill="#07050b" stroke="#665d72" stroke-width="2"/>
 <text x="808" y="949" font-size="16" fill="#e8ecf1" font-weight="700">packages</text>
 <text x="808" y="966" font-size="10" fill="#aeb3bd">features/*/package.nix  ·  5 pkgs</text>
-<rect x="804" y="975" rx="10" width="640" height="156" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="808" y="983" rx="3" width="4" height="140" fill="#ff2a22"/>
+<rect x="804" y="975" rx="10" width="640" height="156" fill="#0f0b16" stroke="#665d72" stroke-width="1.5"/>
+<rect x="808" y="983" rx="3" width="4" height="140" fill="#955cef"/>
 <text x="822" y="996" font-size="14" fill="#e8ecf1" font-weight="700">packages/</text>
-<text x="822" y="1023" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1023" font-size="13" fill="#c6ccd5">firebot</text>
-<text x="822" y="1045" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1045" font-size="13" fill="#c6ccd5">helium</text>
-<text x="822" y="1067" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1067" font-size="13" fill="#c6ccd5">nushell</text>
-<text x="822" y="1089" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1089" font-size="13" fill="#c6ccd5">steam</text>
-<text x="822" y="1111" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1111" font-size="13" fill="#c6ccd5">thunk</text>
-<rect x="788" y="1185" rx="14" width="672" height="226" fill="#0b0506" stroke="#7a1f26" stroke-width="2"/>
+<text x="822" y="1023" font-size="9" fill="#955cef" opacity="0.9">●</text><text x="836" y="1023" font-size="13" fill="#c6ccd5">firebot</text>
+<text x="822" y="1045" font-size="9" fill="#955cef" opacity="0.9">●</text><text x="836" y="1045" font-size="13" fill="#c6ccd5">helium</text>
+<text x="822" y="1067" font-size="9" fill="#955cef" opacity="0.9">●</text><text x="836" y="1067" font-size="13" fill="#c6ccd5">nushell</text>
+<text x="822" y="1089" font-size="9" fill="#955cef" opacity="0.9">●</text><text x="836" y="1089" font-size="13" fill="#c6ccd5">steam</text>
+<text x="822" y="1111" font-size="9" fill="#955cef" opacity="0.9">●</text><text x="836" y="1111" font-size="13" fill="#c6ccd5">thunk</text>
+<rect x="788" y="1185" rx="14" width="672" height="226" fill="#07050b" stroke="#665d72" stroke-width="2"/>
 <text x="808" y="1215" font-size="16" fill="#e8ecf1" font-weight="700">presets and users</text>
 <text x="808" y="1232" font-size="10" fill="#aeb3bd">.  ·  7 files</text>
-<rect x="804" y="1241" rx="10" width="313" height="156" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
-<rect x="808" y="1249" rx="3" width="4" height="140" fill="#ff2a22"/>
+<rect x="804" y="1241" rx="10" width="313" height="156" fill="#0f0b16" stroke="#665d72" stroke-width="1.5"/>
+<rect x="808" y="1249" rx="3" width="4" height="140" fill="#955cef"/>
 <text x="822" y="1262" font-size="14" fill="#e8ecf1" font-weight="700">presets/</text>
-<text x="822" y="1289" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1289" font-size="13" fill="#c6ccd5">desktop/nixos.nix</text>
-<text x="822" y="1311" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1311" font-size="13" fill="#c6ccd5">dev/nixos.nix</text>
-<text x="822" y="1333" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1333" font-size="13" fill="#c6ccd5">gaming/nixos.nix</text>
-<text x="822" y="1355" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1355" font-size="13" fill="#c6ccd5">lab/nixos.nix</text>
-<text x="822" y="1377" font-size="9" fill="#ff2a22" opacity="0.9">●</text><text x="836" y="1377" font-size="13" fill="#c6ccd5">server/nixos.nix</text>
-<rect x="1131" y="1241" rx="10" width="313" height="90" fill="#160b0d" stroke="#7a1f26" stroke-width="1.5"/>
+<text x="822" y="1289" font-size="9" fill="#955cef" opacity="0.9">●</text><text x="836" y="1289" font-size="13" fill="#c6ccd5">desktop/nixos.nix</text>
+<text x="822" y="1311" font-size="9" fill="#955cef" opacity="0.9">●</text><text x="836" y="1311" font-size="13" fill="#c6ccd5">dev/nixos.nix</text>
+<text x="822" y="1333" font-size="9" fill="#955cef" opacity="0.9">●</text><text x="836" y="1333" font-size="13" fill="#c6ccd5">gaming/nixos.nix</text>
+<text x="822" y="1355" font-size="9" fill="#955cef" opacity="0.9">●</text><text x="836" y="1355" font-size="13" fill="#c6ccd5">lab/nixos.nix</text>
+<text x="822" y="1377" font-size="9" fill="#955cef" opacity="0.9">●</text><text x="836" y="1377" font-size="13" fill="#c6ccd5">server/nixos.nix</text>
+<rect x="1131" y="1241" rx="10" width="313" height="90" fill="#0f0b16" stroke="#665d72" stroke-width="1.5"/>
 <rect x="1135" y="1249" rx="3" width="4" height="74" fill="#c6ccd5"/>
 <text x="1149" y="1262" font-size="14" fill="#e8ecf1" font-weight="700">users/</text>
 <text x="1149" y="1289" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="1163" y="1289" font-size="13" fill="#c6ccd5">weegs/hjem.nix</text>
 <text x="1149" y="1311" font-size="9" fill="#c6ccd5" opacity="0.9">●</text><text x="1163" y="1311" font-size="13" fill="#c6ccd5">weegs/nixos.nix</text>
-<circle cx="750" cy="548" r="3.5" fill="#ff2a22" opacity="0.85"/>
-<circle cx="750" cy="596" r="3.5" fill="#ff2a22" opacity="0.85"/>
-<circle cx="750" cy="650" r="3.5" fill="#ff2a22" opacity="0.85"/>
-<circle cx="750" cy="696" r="3.5" fill="#ff2a22" opacity="0.85"/>
+<circle cx="750" cy="548" r="3.5" fill="#955cef" opacity="0.85"/>
+<circle cx="750" cy="596" r="3.5" fill="#955cef" opacity="0.85"/>
+<circle cx="750" cy="650" r="3.5" fill="#955cef" opacity="0.85"/>
+<circle cx="750" cy="696" r="3.5" fill="#955cef" opacity="0.85"/>
 <circle cx="880" cy="699" r="3.5" fill="#c6ccd5" opacity="0.85"/>
 <circle cx="880" cy="715" r="3.5" fill="#c6ccd5" opacity="0.85"/>
 <circle cx="880" cy="731" r="3.5" fill="#c6ccd5" opacity="0.85"/>
@@ -336,43 +337,43 @@ text { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, mo
 <circle cx="1030" cy="690" r="3.5" fill="#c6ccd5" opacity="0.85"/>
 <circle cx="1030" cy="756" r="3.5" fill="#c6ccd5" opacity="0.85"/>
 <circle cx="1030" cy="822" r="3.5" fill="#c6ccd5" opacity="0.85"/>
-<circle cx="726" cy="750" r="3.5" fill="#e5424d" opacity="0.85"/>
-<circle cx="742" cy="750" r="3.5" fill="#e5424d" opacity="0.85"/>
-<circle cx="758" cy="750" r="3.5" fill="#e5424d" opacity="0.85"/>
-<circle cx="774" cy="750" r="3.5" fill="#e5424d" opacity="0.85"/>
-<circle cx="376" cy="919" r="3.5" fill="#e5424d" opacity="0.85"/>
-<circle cx="376" cy="1244" r="3.5" fill="#e5424d" opacity="0.85"/>
-<circle cx="1124" cy="919" r="3.5" fill="#e5424d" opacity="0.85"/>
-<circle cx="1124" cy="1185" r="3.5" fill="#e5424d" opacity="0.85"/>
-<text x="750" y="1908" font-size="17" fill="#e8ecf1" font-weight="700" letter-spacing="2" text-anchor="middle">COLOR KEY</text>
-<text x="750" y="1932" font-size="13" fill="#aeb3bd" text-anchor="middle">a tag wears the color of the pin its feature or file pulls in  ·  untagged files ride on plain nixpkgs</text>
-<rect x="199" y="1949" rx="3" width="17" height="17" fill="#ff2a22"/>
-<text x="225" y="1962" font-size="15" fill="#e8ecf1">nixpkgs</text>
-<rect x="429" y="1949" rx="3" width="17" height="17" fill="#e5424d"/>
-<text x="455" y="1962" font-size="15" fill="#e8ecf1">agenix</text>
-<rect x="659" y="1949" rx="3" width="17" height="17" fill="#c6ccd5"/>
-<text x="685" y="1962" font-size="15" fill="#e8ecf1">bootvine</text>
-<rect x="889" y="1949" rx="3" width="17" height="17" fill="#8e96a6"/>
-<text x="915" y="1962" font-size="15" fill="#e8ecf1">dusklight</text>
-<rect x="1119" y="1949" rx="3" width="17" height="17" fill="#eef1f4"/>
-<text x="1145" y="1962" font-size="15" fill="#e8ecf1">hjem</text>
-<rect x="199" y="1983" rx="3" width="17" height="17" fill="#ff9d98"/>
-<text x="225" y="1996" font-size="15" fill="#e8ecf1">millennium</text>
-<rect x="429" y="1983" rx="3" width="17" height="17" fill="#a9b4c9"/>
-<text x="455" y="1996" font-size="15" fill="#e8ecf1">nix-index-database</text>
-<rect x="659" y="1983" rx="3" width="17" height="17" fill="#ff6b5c"/>
-<text x="685" y="1996" font-size="15" fill="#e8ecf1">nix-shop</text>
-<rect x="889" y="1983" rx="3" width="17" height="17" fill="#7b8494"/>
-<text x="915" y="1996" font-size="15" fill="#e8ecf1">noctalia</text>
-<rect x="1119" y="1983" rx="3" width="17" height="17" fill="#ff2a22"/>
-<text x="1145" y="1996" font-size="15" fill="#e8ecf1">peepers</text>
-<rect x="199" y="2017" rx="3" width="17" height="17" fill="#e5424d"/>
-<text x="225" y="2030" font-size="15" fill="#e8ecf1">preservation</text>
-<rect x="429" y="2017" rx="3" width="17" height="17" fill="#c6ccd5"/>
-<text x="455" y="2030" font-size="15" fill="#e8ecf1">rummage</text>
-<rect x="659" y="2017" rx="3" width="17" height="17" fill="#8e96a6"/>
-<text x="685" y="2030" font-size="15" fill="#e8ecf1">tack</text>
-<rect x="889" y="2017" rx="3" width="17" height="17" fill="#eef1f4"/>
-<text x="915" y="2030" font-size="15" fill="#e8ecf1">umbriel</text>
-<text x="750" y="2074" font-size="13" fill="#aeb3bd" opacity="0.7" text-anchor="middle">144 files  ·  14 tack pins</text>
+<circle cx="726" cy="750" r="3.5" fill="#b38bf4" opacity="0.85"/>
+<circle cx="742" cy="750" r="3.5" fill="#b38bf4" opacity="0.85"/>
+<circle cx="758" cy="750" r="3.5" fill="#b38bf4" opacity="0.85"/>
+<circle cx="774" cy="750" r="3.5" fill="#b38bf4" opacity="0.85"/>
+<circle cx="376" cy="919" r="3.5" fill="#b38bf4" opacity="0.85"/>
+<circle cx="376" cy="1244" r="3.5" fill="#b38bf4" opacity="0.85"/>
+<circle cx="1124" cy="919" r="3.5" fill="#b38bf4" opacity="0.85"/>
+<circle cx="1124" cy="1185" r="3.5" fill="#b38bf4" opacity="0.85"/>
+<text x="750" y="1930" font-size="17" fill="#e8ecf1" font-weight="700" letter-spacing="2" text-anchor="middle">COLOR KEY</text>
+<text x="750" y="1954" font-size="13" fill="#aeb3bd" text-anchor="middle">a tag wears the color of the pin its feature or file pulls in  ·  untagged files ride on plain nixpkgs</text>
+<rect x="199" y="1971" rx="3" width="17" height="17" fill="#955cef"/>
+<text x="225" y="1984" font-size="15" fill="#e8ecf1">nixpkgs</text>
+<rect x="429" y="1971" rx="3" width="17" height="17" fill="#b38bf4"/>
+<text x="455" y="1984" font-size="15" fill="#e8ecf1">agenix</text>
+<rect x="659" y="1971" rx="3" width="17" height="17" fill="#c6ccd5"/>
+<text x="685" y="1984" font-size="15" fill="#e8ecf1">bootvine</text>
+<rect x="889" y="1971" rx="3" width="17" height="17" fill="#8e96a6"/>
+<text x="915" y="1984" font-size="15" fill="#e8ecf1">dusklight</text>
+<rect x="1119" y="1971" rx="3" width="17" height="17" fill="#eef1f4"/>
+<text x="1145" y="1984" font-size="15" fill="#e8ecf1">hjem</text>
+<rect x="199" y="2005" rx="3" width="17" height="17" fill="#e78bf4"/>
+<text x="225" y="2018" font-size="15" fill="#e8ecf1">millennium</text>
+<rect x="429" y="2005" rx="3" width="17" height="17" fill="#a9b4c9"/>
+<text x="455" y="2018" font-size="15" fill="#e8ecf1">nix-index-database</text>
+<rect x="659" y="2005" rx="3" width="17" height="17" fill="#d945ed"/>
+<text x="685" y="2018" font-size="15" fill="#e8ecf1">nix-shop</text>
+<rect x="889" y="2005" rx="3" width="17" height="17" fill="#7b8494"/>
+<text x="915" y="2018" font-size="15" fill="#e8ecf1">noctalia</text>
+<rect x="1119" y="2005" rx="3" width="17" height="17" fill="#955cef"/>
+<text x="1145" y="2018" font-size="15" fill="#e8ecf1">peepers</text>
+<rect x="199" y="2039" rx="3" width="17" height="17" fill="#b38bf4"/>
+<text x="225" y="2052" font-size="15" fill="#e8ecf1">preservation</text>
+<rect x="429" y="2039" rx="3" width="17" height="17" fill="#c6ccd5"/>
+<text x="455" y="2052" font-size="15" fill="#e8ecf1">rummage</text>
+<rect x="659" y="2039" rx="3" width="17" height="17" fill="#8e96a6"/>
+<text x="685" y="2052" font-size="15" fill="#e8ecf1">tack</text>
+<rect x="889" y="2039" rx="3" width="17" height="17" fill="#eef1f4"/>
+<text x="915" y="2052" font-size="15" fill="#e8ecf1">umbriel</text>
+<text x="750" y="2096" font-size="13" fill="#aeb3bd" opacity="0.7" text-anchor="middle">146 files  ·  14 tack pins</text>
 </svg>

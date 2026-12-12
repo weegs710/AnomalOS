@@ -108,12 +108,12 @@
     map (u: run u.key (u.desc or u.unit) (svcStatus u.unit)) systemUnits
     ++ map (u: run u.key (u.desc or u.unit) (svcUserStatus u.unit)) userUnits;
 
-  # hardcoded to match noctalia's Triglavian palette -- update these hex if the colorscheme changes
+  # hardcoded to match noctalia's alliance-tournament-xxi-48-vib palette -- update these hex if the colorscheme changes
   commonSettings = {
     font = "SpaceGrotesk Nerd Font Propo 12";
     background = "#000000e6";
     color = "#e8ecf1";
-    border = "#ff2a22";
+    border = "#955cef";
     separator = " ➜ ";
     border_width = 2;
     corner_r = 8;

@@ -40,15 +40,15 @@ def gpu-clean [line: string] {
 def ov-header [nixos_ver: string linux_ver: string] {
     [
         $"<text x=\"50\" y=\"90\" font-size=\"42\" fill=\"#e8ecf1\" font-weight=\"700\">anomalOS</text>"
-        "<rect x=\"290\" y=\"70\" rx=\"6\" width=\"72\" height=\"22\" fill=\"#ff2a22\" opacity=\"0.15\" stroke=\"#ff2a22\" stroke-width=\"0.5\"/>"
-        "<text x=\"326\" y=\"85\" font-size=\"10\" fill=\"#ff2a22\" font-weight=\"600\" text-anchor=\"middle\">OVERVIEW</text>"
+        "<rect x=\"290\" y=\"70\" rx=\"6\" width=\"72\" height=\"22\" fill=\"#955cef\" opacity=\"0.15\" stroke=\"#955cef\" stroke-width=\"0.5\"/>"
+        "<text x=\"326\" y=\"85\" font-size=\"10\" fill=\"#955cef\" font-weight=\"600\" text-anchor=\"middle\">OVERVIEW</text>"
         $"<text x=\"50\" y=\"120\" font-size=\"15\" fill=\"#aeb3bd\">NixOS ($nixos_ver)  ·  Linux ($linux_ver)</text>"
     ]
 }
 
 def ov-top-card [x: int color: string label: string name: string ver: string] {
     [
-        $"<rect x=\"($x)\" y=\"185\" rx=\"8\" width=\"196\" height=\"62\" fill=\"#160b0d\" stroke=\"#7a1f26\" stroke-width=\"1\"/>"
+        $"<rect x=\"($x)\" y=\"185\" rx=\"8\" width=\"196\" height=\"62\" fill=\"#0f0b16\" stroke=\"#665d72\" stroke-width=\"1\"/>"
         $"<rect x=\"($x + 8)\" y=\"193\" rx=\"2\" width=\"4\" height=\"46\" fill=\"($color)\"/>"
         $"<text x=\"($x + 16)\" y=\"203\" font-size=\"10\" fill=\"#aeb3bd\" font-weight=\"600\" letter-spacing=\"1\">($label)</text>"
         $"<text x=\"($x + 16)\" y=\"221\" font-size=\"15\" fill=\"#e8ecf1\" font-weight=\"600\">($name)</text>"
@@ -58,10 +58,10 @@ def ov-top-card [x: int color: string label: string name: string ver: string] {
 
 def ov-section-box [x: int y: int w: int h: int color: string label: string] {
     [
-        $"<rect x=\"($x)\" y=\"($y)\" rx=\"12\" width=\"($w)\" height=\"($h)\" fill=\"#160b0d\" stroke=\"#7a1f26\" stroke-width=\"1\"/>"
+        $"<rect x=\"($x)\" y=\"($y)\" rx=\"12\" width=\"($w)\" height=\"($h)\" fill=\"#0f0b16\" stroke=\"#665d72\" stroke-width=\"1\"/>"
         $"<rect x=\"($x + 8)\" y=\"($y + 14)\" rx=\"2\" width=\"4\" height=\"($h - 28)\" fill=\"($color)\"/>"
         $"<text x=\"($x + 18)\" y=\"($y + 28)\" font-size=\"13\" fill=\"($color)\" font-weight=\"700\" letter-spacing=\"1\">($label)</text>"
-        $"<line x1=\"($x + 14)\" y1=\"($y + 38)\" x2=\"($x + $w - 14)\" y2=\"($y + 38)\" stroke=\"#7a1f26\" stroke-width=\"1\"/>"
+        $"<line x1=\"($x + 14)\" y1=\"($y + 38)\" x2=\"($x + $w - 14)\" y2=\"($y + 38)\" stroke=\"#665d72\" stroke-width=\"1\"/>"
     ]
 }
 
@@ -105,7 +105,7 @@ def ov-fs [x: int y: int] {
 def ov-system [x: int y: int sys: record] {
     let lx = $x + 150
     [
-        ...(ov-section-box $x $y 340 240 "#ff6b5c" "SYSTEM"),
+        ...(ov-section-box $x $y 340 240 "#d945ed" "SYSTEM"),
         ...(ov-kv ($x + 20) ($y + 57)  $lx "Display Mgr"  (svg-escape $sys.dm)),
         ...(ov-kv ($x + 20) ($y + 77)  $lx "Bootloader"   (svg-escape $sys.bootloader)),
         ...(ov-kv ($x + 20) ($y + 97)  $lx "User"         (svg-escape $sys.user)),
@@ -150,7 +150,7 @@ def ov-wrapped-pkgs [x: int y: int pkgs: list<string>] {
 }
 
 def ov-gaming [x: int y: int items: list<string>] {
-    ov-list-card $x $y "#e5424d" "GAMING" $items
+    ov-list-card $x $y "#b38bf4" "GAMING" $items
 }
 
 def generate-overview [d: record] {
@@ -166,15 +166,15 @@ def generate-overview [d: record] {
         "</style></defs>"
         $"<rect width=\"($w)\" height=\"($h)\" rx=\"16\" fill=\"#000000\"/>"
         "<defs><pattern id=\"grid\" width=\"30\" height=\"30\" patternUnits=\"userSpaceOnUse\">"
-        "<circle cx=\"15\" cy=\"15\" r=\"0.5\" fill=\"#7a1f26\" opacity=\"0.2\"/>"
+        "<circle cx=\"15\" cy=\"15\" r=\"0.5\" fill=\"#665d72\" opacity=\"0.2\"/>"
         "</pattern></defs>"
         $"<rect width=\"($w)\" height=\"($h)\" rx=\"16\" fill=\"url\(#grid\)\"/>"
         ...(ov-header (svg-escape $d.nixos_version) (svg-escape $d.linux_version)),
-        ...(ov-top-card 70  "#ff2a22" "WM"       "Umbriel"        (svg-escape $d.umbriel_ver)),
+        ...(ov-top-card 70  "#955cef" "WM"       "Umbriel"        (svg-escape $d.umbriel_ver)),
         ...(ov-top-card 286 "#c6ccd5" "SHELL"    "nu"             (svg-escape $d.nushell_ver)),
         ...(ov-top-card 502 "#8e96a6" "TERMINAL" "kitty"          (svg-escape $d.kitty_ver)),
-        ...(ov-top-card 718 "#e5424d" "EDITOR"   "zed"            (svg-escape $d.zed_ver)),
-        ...(ov-top-card 934 "#ff9d98" "UI"       "Noctalia Shell"  (svg-escape $d.noctalia_ver)),
+        ...(ov-top-card 718 "#b38bf4" "EDITOR"   "zed"            (svg-escape $d.zed_ver)),
+        ...(ov-top-card 934 "#e78bf4" "UI"       "Noctalia Shell"  (svg-escape $d.noctalia_ver)),
         ...(ov-hardware 70  255 $d.hardware),
         ...(ov-fs       430 255),
         ...(ov-system   790 255 $d.system),
@@ -197,13 +197,13 @@ def diag-defs [] {
         "@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;display=swap');"
         "text { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace; }"
         "</style>"
-        "<filter id=\"glow-cyan\"   x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"0\" stdDeviation=\"5\" flood-color=\"#ff2a22\" flood-opacity=\"0.15\"/></filter>"
+        "<filter id=\"glow-cyan\"   x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"0\" stdDeviation=\"5\" flood-color=\"#955cef\" flood-opacity=\"0.15\"/></filter>"
         "<filter id=\"glow-purple\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"0\" stdDeviation=\"5\" flood-color=\"#8e96a6\" flood-opacity=\"0.15\"/></filter>"
         "<filter id=\"glow-green\"  x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"0\" stdDeviation=\"5\" flood-color=\"#c6ccd5\" flood-opacity=\"0.15\"/></filter>"
-        "<filter id=\"glow-yellow\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"0\" stdDeviation=\"5\" flood-color=\"#e5424d\" flood-opacity=\"0.15\"/></filter>"
-        "<filter id=\"glow-pink\"   x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"0\" stdDeviation=\"5\" flood-color=\"#e5424d\" flood-opacity=\"0.15\"/></filter>"
+        "<filter id=\"glow-yellow\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"0\" stdDeviation=\"5\" flood-color=\"#b38bf4\" flood-opacity=\"0.15\"/></filter>"
+        "<filter id=\"glow-pink\"   x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"0\" stdDeviation=\"5\" flood-color=\"#b38bf4\" flood-opacity=\"0.15\"/></filter>"
         "<pattern id=\"grid\" width=\"30\" height=\"30\" patternUnits=\"userSpaceOnUse\">"
-        "<circle cx=\"15\" cy=\"15\" r=\"0.5\" fill=\"#7a1f26\" opacity=\"0.15\"/>"
+        "<circle cx=\"15\" cy=\"15\" r=\"0.5\" fill=\"#665d72\" opacity=\"0.15\"/>"
         "</pattern>"
         "</defs>"
     ]
@@ -212,8 +212,8 @@ def diag-defs [] {
 def diag-header [nixos_ver: string total_files: int input_count: int] {
     [
         "<text x=\"50\" y=\"85\" font-size=\"36\" fill=\"#e8ecf1\" font-weight=\"700\">anomalOS</text>"
-        "<rect x=\"270\" y=\"68\" rx=\"6\" width=\"106\" height=\"22\" fill=\"#ff2a22\" opacity=\"0.15\" stroke=\"#ff2a22\" stroke-width=\"0.5\"/>"
-        "<text x=\"323\" y=\"83\" font-size=\"10\" fill=\"#ff2a22\" font-weight=\"600\" text-anchor=\"middle\">ASSEMBLY</text>"
+        "<rect x=\"270\" y=\"68\" rx=\"6\" width=\"106\" height=\"22\" fill=\"#955cef\" opacity=\"0.15\" stroke=\"#955cef\" stroke-width=\"0.5\"/>"
+        "<text x=\"323\" y=\"83\" font-size=\"10\" fill=\"#955cef\" font-weight=\"600\" text-anchor=\"middle\">ASSEMBLY</text>"
         $"<text x=\"50\" y=\"112\" font-size=\"14\" fill=\"#aeb3bd\">NixOS ($nixos_ver)  ·  /home/weegs/repo/public/anomalos  ·  ($total_files) files  ·  ($input_count) tack pins</text>"
     ]
 }
@@ -272,13 +272,13 @@ def diag-pin-card [x: int y: int w: int h: int pin: record] {
     let badge = $pin.status_label
     let bw    = (pill-w $badge)
     [
-        $"<rect x=\"($x)\" y=\"($y)\" rx=\"9\" width=\"($w)\" height=\"($h)\" fill=\"#160b0d\" stroke=\"#7a1f26\" stroke-width=\"1.5\"/>"
+        $"<rect x=\"($x)\" y=\"($y)\" rx=\"9\" width=\"($w)\" height=\"($h)\" fill=\"#0f0b16\" stroke=\"#665d72\" stroke-width=\"1.5\"/>"
         $"<rect x=\"($x + 4)\" y=\"($y + 9)\" rx=\"3\" width=\"4\" height=\"($h - 18)\" fill=\"($color)\"/>"
         $"<circle cx=\"($x + 22)\" cy=\"($y + 21)\" r=\"5\" fill=\"($color)\" opacity=\"0.25\"/>"
         $"<circle cx=\"($x + 22)\" cy=\"($y + 21)\" r=\"3\" fill=\"($color)\"/>"
         $"<text x=\"($x + 36)\" y=\"($y + 25)\" font-size=\"13\" fill=\"#e8ecf1\" font-weight=\"700\">($pin.name)</text>"
         $"<text x=\"($x + 36)\" y=\"($y + 43)\" font-size=\"9\" fill=\"#aeb3bd\" opacity=\"0.85\">($pin.repo)</text>"
-        $"<rect x=\"($x + $w - $bw - 10)\" y=\"($y + 9)\" rx=\"5\" width=\"($bw)\" height=\"15\" fill=\"#7a1f26\" opacity=\"0.22\"/>"
+        $"<rect x=\"($x + $w - $bw - 10)\" y=\"($y + 9)\" rx=\"5\" width=\"($bw)\" height=\"15\" fill=\"#665d72\" opacity=\"0.22\"/>"
         $"<text x=\"($x + $w - ($bw / 2 | into int) - 10)\" y=\"($y + 19)\" font-size=\"8\" fill=\"#c6ccd5\" font-weight=\"600\" text-anchor=\"middle\">($badge)</text>"
     ]
 }
@@ -295,7 +295,7 @@ def diag-pin-block [x: int y: int w: int pins: list<record>] {
     let h       = $pad_top + ($rows * $card_h) + (($rows - 1) * $gap_y) + 18
 
     let panel = [
-        $"<rect x=\"($x)\" y=\"($y)\" rx=\"14\" width=\"($w)\" height=\"($h)\" fill=\"#0b0506\" stroke=\"#7a1f26\" stroke-width=\"1.5\"/>"
+        $"<rect x=\"($x)\" y=\"($y)\" rx=\"14\" width=\"($w)\" height=\"($h)\" fill=\"#07050b\" stroke=\"#665d72\" stroke-width=\"1.5\"/>"
         $"<text x=\"($x + 24)\" y=\"($y + 30)\" font-size=\"14\" fill=\"#e8ecf1\" font-weight=\"700\" letter-spacing=\"2\">TACK PINS</text>"
         $"<text x=\"($x + $w - 24)\" y=\"($y + 30)\" font-size=\"11\" fill=\"#aeb3bd\" opacity=\"0.85\" text-anchor=\"end\">.tack/pins.toml</text>"
         $"<line x1=\"($x + 22)\" y1=\"($y + 40)\" x2=\"($x + $w - 22)\" y2=\"($y + 40)\" stroke=\"#3d414b\" stroke-width=\"1\"/>"
@@ -350,7 +350,7 @@ def diag-dir-card [x: int y: int w: int title: string path: string files: list<r
     let h      = $head_h + ($n * 22) + 14
 
     let card = ([
-        $"<rect x=\"($x)\" y=\"($y)\" rx=\"10\" width=\"($w)\" height=\"($h)\" fill=\"#160b0d\" stroke=\"#7a1f26\" stroke-width=\"1.5\"/>"
+        $"<rect x=\"($x)\" y=\"($y)\" rx=\"10\" width=\"($w)\" height=\"($h)\" fill=\"#0f0b16\" stroke=\"#665d72\" stroke-width=\"1.5\"/>"
         $"<rect x=\"($x + 4)\" y=\"($y + 8)\" rx=\"3\" width=\"4\" height=\"($h - 16)\" fill=\"($accent)\"/>"
         $"<text x=\"($x + 18)\" y=\"($y + 21)\" font-size=\"14\" fill=\"#e8ecf1\" font-weight=\"700\">($title)</text>"
         ($sub_lines | enumerate | each {|it|
@@ -380,7 +380,7 @@ def diag-bundle-column [colx: int top_y: int w: int ncols: int label: string pat
     let grouped   = (group-dirs $files)
     let hdr_cx    = $colx + (($w / 2) | into int)
     # distinct accent per subdir so sibling cards are distinguishable
-    let dir_accents = ["#ff2a22" "#c6ccd5" "#8e96a6" "#e5424d" "#eef1f4" "#ff9d98" "#ff6b5c" "#a9b4c9" "#7b8494"]
+    let dir_accents = ["#955cef" "#c6ccd5" "#8e96a6" "#b38bf4" "#eef1f4" "#e78bf4" "#d945ed" "#a9b4c9" "#7b8494"]
 
     # subdir names alone are ambiguous across bundles
     let cards = ([
@@ -406,7 +406,7 @@ def diag-bundle-column [colx: int top_y: int w: int ncols: int label: string pat
     let container_h = (($col_ys | math max) - $top_y)
 
     let container = [
-        $"<rect x=\"($colx)\" y=\"($top_y)\" rx=\"14\" width=\"($w)\" height=\"($container_h)\" fill=\"#0b0506\" stroke=\"#7a1f26\" stroke-width=\"2\"/>"
+        $"<rect x=\"($colx)\" y=\"($top_y)\" rx=\"14\" width=\"($w)\" height=\"($container_h)\" fill=\"#07050b\" stroke=\"#665d72\" stroke-width=\"2\"/>"
         $"<text x=\"($colx + 20)\" y=\"($top_y + 30)\" font-size=\"16\" fill=\"#e8ecf1\" font-weight=\"700\">($label)</text>"
         $"<text x=\"($colx + 20)\" y=\"($top_y + 47)\" font-size=\"10\" fill=\"#aeb3bd\">($path)  ·  ($n) ($unit)($plural)</text>"
     ]
@@ -447,7 +447,7 @@ def diag-feature-grid [colx: int top_y: int w: int ncols: int label: string path
         let iy   = $top_y + $head_h + 8 + ($slot * $row_h)
         let py   = (if $it.wide { $iy + $row_h } else { $iy })
         $cells = ($cells | append [
-            $"<text x=\"($cx)\" y=\"($iy)\" font-size=\"9\" fill=\"#e5424d\" opacity=\"0.9\">($dot)</text><text x=\"($cx + 14)\" y=\"($iy)\" font-size=\"12\" fill=\"#c6ccd5\">($it.name)</text>"
+            $"<text x=\"($cx)\" y=\"($iy)\" font-size=\"9\" fill=\"#b38bf4\" opacity=\"0.9\">($dot)</text><text x=\"($cx + 14)\" y=\"($iy)\" font-size=\"12\" fill=\"#c6ccd5\">($it.name)</text>"
             ...(pin-pills ($cx + $cell_w) $py $it.pins $pin_hues)
         ])
         $used = ($used | update $cur ($slot + $it.slots))
@@ -455,7 +455,7 @@ def diag-feature-grid [colx: int top_y: int w: int ncols: int label: string path
     let h = $head_h + (($used | math max) * $row_h) + 14
 
     let container = [
-        $"<rect x=\"($colx)\" y=\"($top_y)\" rx=\"14\" width=\"($w)\" height=\"($h)\" fill=\"#0b0506\" stroke=\"#7a1f26\" stroke-width=\"2\"/>"
+        $"<rect x=\"($colx)\" y=\"($top_y)\" rx=\"14\" width=\"($w)\" height=\"($h)\" fill=\"#07050b\" stroke=\"#665d72\" stroke-width=\"2\"/>"
         $"<text x=\"($colx + 20)\" y=\"($top_y + 30)\" font-size=\"16\" fill=\"#e8ecf1\" font-weight=\"700\">($label)</text>"
         $"<text x=\"($colx + 20)\" y=\"($top_y + 47)\" font-size=\"10\" fill=\"#aeb3bd\">($path)  ($sep)  ($n) features</text>"
     ]
@@ -493,7 +493,7 @@ def diag-legend [y: int cx: int pins: list<record> total_files: int input_count:
 
 def diag-node [x: int y: int w: int color: string title: string sub: string] {
     [
-        $"<rect x=\"($x)\" y=\"($y)\" rx=\"12\" width=\"($w)\" height=\"54\" fill=\"#160b0d\" stroke=\"#7a1f26\" stroke-width=\"1.5\"/>"
+        $"<rect x=\"($x)\" y=\"($y)\" rx=\"12\" width=\"($w)\" height=\"54\" fill=\"#0f0b16\" stroke=\"#665d72\" stroke-width=\"1.5\"/>"
         $"<rect x=\"($x + 4)\" y=\"($y + 9)\" rx=\"3\" width=\"4\" height=\"36\" fill=\"($color)\"/>"
         $"<circle cx=\"($x + 24)\" cy=\"($y + 22)\" r=\"5\" fill=\"($color)\" opacity=\"0.25\"/>"
         $"<circle cx=\"($x + 24)\" cy=\"($y + 22)\" r=\"3\" fill=\"($color)\"/>"
@@ -520,13 +520,13 @@ def generate-diagram [d: record] {
     let assemble_y = $tack_y + 100
 
     let spine = [
-        ...(diag-node $node_x $tack_y $node_w "#ff2a22" ".tack" "pins → resolver"),
-        ...(diag-node $node_x $assemble_y $node_w "#ff2a22" "assemble.nix" "nixosSystem + packages"),
+        ...(diag-node $node_x $tack_y $node_w "#955cef" ".tack" "pins → resolver"),
+        ...(diag-node $node_x $assemble_y $node_w "#955cef" "assemble.nix" "nixosSystem + packages"),
     ]
 
     let spine_cables = [
-        (cable [{x: $node_cx, y: $pin_bottom} {x: $node_cx, y: $tack_y}] "#ff2a22" 3)
-        (cable [{x: $node_cx, y: ($tack_y + 54)} {x: $node_cx, y: $assemble_y}] "#ff2a22" 3)
+        (cable [{x: $node_cx, y: $pin_bottom} {x: $node_cx, y: $tack_y}] "#955cef" 3)
+        (cable [{x: $node_cx, y: ($tack_y + 54)} {x: $node_cx, y: $assemble_y}] "#955cef" 3)
     ]
 
     let ep_w   = 236
@@ -595,25 +595,25 @@ def generate-diagram [d: record] {
     # shared so the exit solders cannot drift from the cables they cap
     let fan_xs = [726 742 758 774]
     let fan_cables = [
-        (cable [{x: ($fan_xs | get 0), y: $asm_by} {x: ($fan_xs | get 0), y: $lane_h}  {x: $lcx, y: $lane_h}  {x: $lcx, y: $mod_top}]   "#e5424d" 3)
-        (cable [{x: ($fan_xs | get 1), y: $asm_by} {x: ($fan_xs | get 1), y: $lane_ul} {x: $lcx, y: $lane_ul} {x: $lcx, y: $user_top}]  "#e5424d" 3)
-        (cable [{x: ($fan_xs | get 2), y: $asm_by} {x: ($fan_xs | get 2), y: $lane_sl} {x: $rcx, y: $lane_sl} {x: $rcx, y: $system_top}] "#e5424d" 3)
-        (cable [{x: ($fan_xs | get 3), y: $asm_by} {x: ($fan_xs | get 3), y: $lane_h}  {x: $rcx, y: $lane_h}  {x: $rcx, y: $mod_top}]   "#e5424d" 3)
+        (cable [{x: ($fan_xs | get 0), y: $asm_by} {x: ($fan_xs | get 0), y: $lane_h}  {x: $lcx, y: $lane_h}  {x: $lcx, y: $mod_top}]   "#b38bf4" 3)
+        (cable [{x: ($fan_xs | get 1), y: $asm_by} {x: ($fan_xs | get 1), y: $lane_ul} {x: $lcx, y: $lane_ul} {x: $lcx, y: $user_top}]  "#b38bf4" 3)
+        (cable [{x: ($fan_xs | get 2), y: $asm_by} {x: ($fan_xs | get 2), y: $lane_sl} {x: $rcx, y: $lane_sl} {x: $rcx, y: $system_top}] "#b38bf4" 3)
+        (cable [{x: ($fan_xs | get 3), y: $asm_by} {x: ($fan_xs | get 3), y: $lane_h}  {x: $rcx, y: $lane_h}  {x: $rcx, y: $mod_top}]   "#b38bf4" 3)
     ]
 
     # solder must draw after its node to land on top
     let all_solders = [
-        (solder $node_cx $pin_bottom "#ff2a22")
-        (solder $node_cx $tack_y "#ff2a22")
-        (solder $node_cx ($tack_y + 54) "#ff2a22")
-        (solder $node_cx $assemble_y "#ff2a22")
+        (solder $node_cx $pin_bottom "#955cef")
+        (solder $node_cx $tack_y "#955cef")
+        (solder $node_cx ($tack_y + 54) "#955cef")
+        (solder $node_cx $assemble_y "#955cef")
         ...(0..3 | each {|i| (solder $asm_rx ($ep_exit_ys | get $i) "#c6ccd5") })
         ...(0..3 | each {|i| (solder $ep_x (($ep_ys | get $i) + 27) "#c6ccd5") })
-        ...($fan_xs | each {|fx| (solder $fx $asm_by "#e5424d") })
-        (solder $lcx $mod_top "#e5424d")
-        (solder $lcx $user_top "#e5424d")
-        (solder $rcx $mod_top "#e5424d")
-        (solder $rcx $system_top "#e5424d")
+        ...($fan_xs | each {|fx| (solder $fx $asm_by "#b38bf4") })
+        (solder $lcx $mod_top "#b38bf4")
+        (solder $lcx $user_top "#b38bf4")
+        (solder $rcx $mod_top "#b38bf4")
+        (solder $rcx $system_top "#b38bf4")
     ]
 
     let legend_y = $max_bottom + 60
@@ -644,7 +644,7 @@ def classify-inputs [pins: record] {
     let names          = ($inputs | columns)
     let follow_targets = ($pins.all_follow? | default {} | columns)
     # ordered so adjacent pins stay distinct
-    let hue_pool = ["#ff2a22" "#e5424d" "#c6ccd5" "#8e96a6" "#eef1f4" "#ff9d98" "#a9b4c9" "#ff6b5c" "#7b8494"]
+    let hue_pool = ["#955cef" "#b38bf4" "#c6ccd5" "#8e96a6" "#eef1f4" "#e78bf4" "#a9b4c9" "#d945ed" "#7b8494"]
 
     $names | each {|name|
         let pin  = ($inputs | get $name)
