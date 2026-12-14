@@ -4,6 +4,7 @@
   ...
 }: let
   on = lib.mkDefault true;
+  off = lib.mkDefault false;
 in {
   options.mySystem.presets.desktop.enable = lib.mkEnableOption "the desktop preset";
 
@@ -28,6 +29,7 @@ in {
     mySystem.clips.enable = on;
     mySystem.vesktop.enable = on;
     mySystem.helium.enable = on;
+    mySystem.fuck-data-brokers.enable = off;
     mySystem.xdg.enable = on;
     programs.umbriel.enable = on;
     programs.rummage.enable = on;

@@ -34,3 +34,9 @@ fetch.url = "https://github.com/2ship2harkinian/2ship2harkinian/releases/downloa
 [firebot]
 src.github = "crowbartools/Firebot"
 fetch.url = "https://github.com/crowbartools/Firebot/releases/download/$ver/firebot-$ver-linux-x64.tar.gz"
+
+# PyPI sdist: it carries the tests and the shipped broker lists, and its version says which list it ships (the repo's own source says 1.0.0 whatever its age)
+# the sdist name is PEP 625-normalised to underscores, which fetch.pypi does not do
+[fuck-data-brokers]
+src.pypi = "fuck-data-brokers"
+fetch.url = "https://files.pythonhosted.org/packages/source/f/fuck-data-brokers/fuck_data_brokers-$ver.tar.gz"

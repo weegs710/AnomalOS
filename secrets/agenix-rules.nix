@@ -18,4 +18,5 @@ in {
   "searx-secret-key.age".publicKeys = recipients;
   "github-token.age".publicKeys = recipients;
   "obs-websocket-password.age".publicKeys = recipients;
+  "fuck-data-brokers-env.age".publicKeys = recipients;
 }

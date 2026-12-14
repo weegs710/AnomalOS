@@ -58,6 +58,14 @@
       sha256 = "sha256-Hw9egK/WeGROSWyBmigP1Ncs1K74FQDZa3Gy2GIswMM=";
     };
   };
+  fuck-data-brokers = {
+    pname = "fuck-data-brokers";
+    version = "1.0.0.post202612132117";
+    src = fetchurl {
+      url = "https://files.pythonhosted.org/packages/source/f/fuck-data-brokers/fuck_data_brokers-1.0.0.post202612132117.tar.gz";
+      sha256 = "sha256-KwezjyKg9pxfjTkFQISwriMKm46kghsvw9ZR/Y3R5bw=";
+    };
+  };
   helium = {
     pname = "helium";
     version = "0.21.2.1";

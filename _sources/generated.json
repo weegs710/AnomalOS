@@ -95,6 +95,21 @@
         },
         "version": "v5.67.0"
     },
+    "fuck-data-brokers": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "fuck-data-brokers",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-KwezjyKg9pxfjTkFQISwriMKm46kghsvw9ZR/Y3R5bw=",
+            "type": "url",
+            "url": "https://files.pythonhosted.org/packages/source/f/fuck-data-brokers/fuck_data_brokers-1.0.0.post202612132117.tar.gz"
+        },
+        "version": "1.0.0.post202612132117"
+    },
     "helium": {
         "cargoLock": null,
         "date": null,
