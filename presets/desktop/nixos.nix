@@ -19,7 +19,7 @@ in {
     mySystem.kitty.enable = on;
     mySystem.mpv.enable = on;
     mySystem.noctalia.enable = on;
-    mySystem.rmpc.enable = on;
+    mySystem.euphonica.enable = on;
     mySystem.wlrwk-umb.enable = on;
     mySystem.gajim.enable = on;
     mySystem.peepers.enable = on;

@@ -333,7 +333,7 @@ default_floating = true
 default_floating_size_px = { width = 1200, height = 675 }
 
 [[window_rule]]
-match.title = "^rmpc$"
+match.app_id = "^io\\.github\\.htkhiem\\.Euphonica$"
 default_workspace = 5
 
 # xdg-shell has no PiP role, and the two engines spell the title differently.

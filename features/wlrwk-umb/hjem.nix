@@ -29,7 +29,6 @@
   discordCmd = shopped "vesktop" "vesktop";
   gajimCmd = "/etc/profiles/per-user/${config.user}/bin/gajim";
   btopCmd = "kitty --title=btop btop";
-  rmpcCmd = "kitty --title=rmpc rmpc";
   fileManagerCmd = "rummage";
   tremcCmd = "kitty --title=tremc tremc";
   peepersCmd = "peepers";
@@ -134,7 +133,7 @@
           (run "space" "launcher" (noct "panel-toggle launcher"))
           (run "h" "helium" "helium")
           (run "e" "zed" "zeditor")
-          (run "r" "rmpc" rmpcCmd)
+          (run "r" "euphonica" "euphonica")
           (run "x" "Median XL" "d2launcher")
           # categories
           (sub "c" "comms" [

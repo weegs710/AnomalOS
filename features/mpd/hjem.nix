@@ -4,12 +4,21 @@
   osConfig,
   pkgs,
   ...
-}: {
+}: let
+  # opening an audio file adds it to the queue and plays, whatever client is in front of mpd
+  mpdOpen =
+    builtins.readFile ./mpd-open.nu
+    |> lib.replaceStrings ["@MPC@"] [(lib.getExe pkgs.mpc)]
+    |> pkgs.writers.writeNuBin "mpd-open";
+in {
   config = lib.mkIf osConfig.mySystem.mpd.enable {
     # mpd-mpris stays out of the profile: its XDG autostart entry dials :6600 while mpd listens only on the socket, so it fails every login
     packages = [
       pkgs.mpd
+      mpdOpen
     ];
+
+    xdg.data.files."applications/mpd-open.desktop".source = ./mpd-open.desktop;
 
     xdg.config.files."mpd/mpd.conf".source = pkgs.replaceVars ./mpd.conf {USER = config.user;};
 

@@ -18,7 +18,7 @@ All five are persistent, each with its own layout.
 | 2   | DEV   | scrolling                     | zed                                |
 | 3   | WEB   | dwindle                       | helium                             |
 | 4   | GAMES | scrolling, full width, no gap | steam, gamescope, ES-DE, Median XL |
-| 5   | MEDIA | scrolling, full width         | mpv, rmpc, zathura                 |
+| 5   | MEDIA | scrolling, full width         | mpv, euphonica, zathura            |
 
 COMMS and WEB inherit the `[layout]` default; the other three are `[[workspace]]` overrides. Umbriel's layouts are scrolling, dwindle, master and stacking, with no monocle -- a full-width scrolling column stands in for it.
 
@@ -120,7 +120,7 @@ The `gaming` preset turns the rest of these on, and each is its own feature unde
 
 Audio is Pipewire + WirePlumber with rtkit, ALSA and pulse bridges, 32-bit ALSA support, and a resampler at quality 10 pinned to 44.1/48kHz. Bluetooth carries LDAC, AAC, aptX HD, aptX and SBC-XQ, with hardware volume on and mSBC off. It is on for `desktop` and `gaming`.
 
-Music is MPD with the rmpc TUI, `desktop`. rmpc's visualizer listens to `mySystem.audio.monitorSource` when a host sets one. Three nushell tools sit alongside it, also `desktop`: `snag` (playlist to MP3), `yoink` (video downloads) and `sync-music` (ADB sync to Android).
+Music is MPD with the Euphonica GTK client, `desktop`. A login unit points Euphonica at MPD's socket by setting only its connection keys in dconf, and mpd-mpris stays the one MPRIS player, so Euphonica's own is off. Opening audio or an m3u goes to `mpd-open`, which queues it with mpc and plays. Three nushell tools sit alongside it, also `desktop`: `snag` (playlist to MP3), `yoink` (video downloads) and `sync-music` (ADB sync to Android).
 
 Media creation, `desktop`: `gpu-screen-recorder` with a replay buffer, mpv, zathura, qview.
 
