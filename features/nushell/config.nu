@@ -167,6 +167,11 @@ def zed-s [] {
     open --raw ~/.config/zed/settings.json | save --force ~/repo/public/anomalos/features/zed/settings.json
 }
 
+# same for fresh: its settings ui and keybinding editor write back to the copy-type config.json
+def fresh-s [] {
+    open --raw ~/.config/fresh/config.json | save --force ~/repo/public/anomalos/features/fresh/config.json
+}
+
 # pull gui-edited vesktop + vencord settings back into the repo (reverse of the copy-type rebuild)
 def vesk-s [] {
     open --raw ~/.config/vesktop/settings.json | save --force ~/repo/public/anomalos/features/vesktop/settings.json

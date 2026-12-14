@@ -15,7 +15,7 @@ All five are persistent, each with its own layout.
 | #   | Name  | Layout                        | Holds                              |
 | --- | ----- | ----------------------------- | ---------------------------------- |
 | 1   | COMMS | dwindle                       | vesktop                            |
-| 2   | DEV   | scrolling                     | zed                                |
+| 2   | DEV   | scrolling                     | zed, fresh                         |
 | 3   | WEB   | dwindle                       | helium                             |
 | 4   | GAMES | scrolling, full width, no gap | steam, gamescope, ES-DE, Median XL |
 | 5   | MEDIA | scrolling, full width         | mpv, euphonica, zathura            |

@@ -1,0 +1,4 @@
+# fresh reads themes from ~/.config/fresh/themes and has no file watcher: a palette change lands on next launch or via Select Theme
+[theme.templates.user.fresh]
+input_path  = "$XDG_CONFIG_HOME/noctalia/templates/fresh.json"
+output_path = "~/.config/fresh/themes/noctalia.json"

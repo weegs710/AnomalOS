@@ -163,7 +163,7 @@ The cost is that options exist on every host. `mySystem.k8sLab.*` is declared ev
 
 | Preset    | Turns on                                                                                                                                                                                                  |
 | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `desktop` | desktop, scraping, autotrash, clipboard-bridge, firebot, zennotes, eve-opsec, mpd, kitty, mpv, noctalia, euphonica, wlrwk-umb, gajim, peepers, zed, clips, vesktop, helium, xdg, plus umbriel, rummage, obs and pipewire |
+| `desktop` | desktop, scraping, autotrash, clipboard-bridge, firebot, zennotes, eve-opsec, mpd, kitty, mpv, noctalia, euphonica, wlrwk-umb, gajim, peepers, zed, fresh, clips, vesktop, helium, xdg, plus umbriel, rummage, obs and pipewire |
 | `dev`     | dev, android, writing-tools, servers and a few smaller tools, plus nix-shop                                                                                                                               |
 | `gaming`  | gaming, d2launcher, dcss, es-de, eve, godot, heroic, mangohud, plus pipewire                                                                                                                              |
 | `lab`     | k8sLab, win11Vm                                                                                                                                                                                           |

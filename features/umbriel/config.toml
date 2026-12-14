@@ -354,6 +354,11 @@ default_workspace = 1
 match.app_id = "^dev\\.zed\\.Zed$"
 default_workspace = 2
 
+# the launcher starts fresh in kitty --class=fresh; the title changes per file, the class does not
+[[window_rule]]
+match.app_id = "^fresh$"
+default_workspace = 2
+
 [[window_rule]]
 match.app_id = "^helium$"
 default_workspace = 3

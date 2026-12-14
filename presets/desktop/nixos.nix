@@ -24,6 +24,7 @@ in {
     mySystem.gajim.enable = on;
     mySystem.peepers.enable = on;
     mySystem.zed.enable = on;
+    mySystem.fresh.enable = on;
     mySystem.clips.enable = on;
     mySystem.vesktop.enable = on;
     mySystem.helium.enable = on;
