@@ -245,7 +245,7 @@ wallpaper_scheme = "vibrant"
 
     [theme.templates]
     builtin_ids = [ "btop", "gtk3", "gtk4", "kitty", "umbriel", "kcolorscheme", "qt" ]
-    community_ids = [ "gimp", "inkscape", "zed", "heroiclauncher", "steam", "zathura" ]
+    community_ids = [ "gimp", "inkscape", "heroiclauncher", "steam", "zathura" ]
     enable_builtin_templates = true
     enable_community_templates = true
 
@@ -264,11 +264,6 @@ wallpaper_scheme = "vibrant"
         [theme.templates.user.rummage]
         input_path = "/nix/store/g0r0swz8kwnihw28wyjzafakc1hh46jr-rummage-0.6.1/share/rummage/noctalia/rummage"
         output_path = "~/.config/rummage/colors.toml"
-
-        [theme.templates.user.zed_icons]
-        input_path = "$XDG_CONFIG_HOME/noctalia/templates/zed-icon-colors.json"
-        output_path = "$XDG_STATE_HOME/noctalia/zed-icon-colors.json"
-        post_hook = "/nix/store/aphk6n4f6xw543596xnm52mhs5l0yb2s-zed-icons/bin/zed-icons $HOME/.local/state/noctalia/zed-icon-colors.json"
 
 [wallpaper]
 directory = "~/.local/share/wallpapers"

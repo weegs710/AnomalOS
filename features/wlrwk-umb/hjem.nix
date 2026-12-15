@@ -29,7 +29,7 @@
   discordCmd = shopped "vesktop" "vesktop";
   gajimCmd = "/etc/profiles/per-user/${config.user}/bin/gajim";
   btopCmd = "kitty --title=btop btop";
-  # own class so umbriel can place it (fresh retitles the window per file); 12pt ~ zed's 16px buffer font, ligatures off like buffer_font_features, ctrl+=/-/0 zoom like zed
+  # own class so umbriel can place it, since fresh retitles the window per file
   freshCmd = "kitty --class=fresh -o font_size=12 -o disable_ligatures=always -o 'map ctrl+equal change_font_size current +1' -o 'map ctrl+minus change_font_size current -1' -o 'map ctrl+0 change_font_size current 0' fresh";
   fileManagerCmd = "rummage";
   tremcCmd = "kitty --title=tremc tremc";
@@ -134,7 +134,6 @@
           (run "Return" "kitty" terminalCmd)
           (run "space" "launcher" (noct "panel-toggle launcher"))
           (run "h" "helium" "helium")
-          (run "e" "zed" "zeditor")
           (lib.optional osConfig.mySystem.fresh.enable (run "f" "fresh" freshCmd))
           (run "r" "euphonica" "euphonica")
           (run "x" "Median XL" "d2launcher")

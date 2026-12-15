@@ -30,8 +30,8 @@ text { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, mo
 <rect x="718" y="185" rx="8" width="196" height="62" fill="#0f0b16" stroke="#665d72" stroke-width="1"/>
 <rect x="726" y="193" rx="2" width="4" height="46" fill="#b38bf4"/>
 <text x="734" y="203" font-size="10" fill="#aeb3bd" font-weight="600" letter-spacing="1">EDITOR</text>
-<text x="734" y="221" font-size="15" fill="#e8ecf1" font-weight="600">zed</text>
-<text x="734" y="237" font-size="10" fill="#b38bf4" opacity="1">1.31.0</text>
+<text x="734" y="221" font-size="15" fill="#e8ecf1" font-weight="600">fresh</text>
+<text x="734" y="237" font-size="10" fill="#b38bf4" opacity="1">0.5.4</text>
 <rect x="934" y="185" rx="8" width="196" height="62" fill="#0f0b16" stroke="#665d72" stroke-width="1"/>
 <rect x="942" y="193" rx="2" width="4" height="46" fill="#e78bf4"/>
 <text x="950" y="203" font-size="10" fill="#aeb3bd" font-weight="600" letter-spacing="1">UI</text>
@@ -86,22 +86,23 @@ text { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, mo
 <text x="90" y="567" font-size="12" fill="#aeb3bd">System</text>
 <text x="220" y="567" font-size="12" fill="#e8ecf1">211</text>
 <text x="90" y="587" font-size="12" fill="#aeb3bd">User</text>
-<text x="220" y="587" font-size="12" fill="#e8ecf1">119</text>
+<text x="220" y="587" font-size="12" fill="#e8ecf1">118</text>
 <text x="90" y="607" font-size="12" fill="#aeb3bd">Total declared</text>
-<text x="220" y="607" font-size="12" fill="#e8ecf1">330</text>
+<text x="220" y="607" font-size="12" fill="#e8ecf1">329</text>
 <text x="90" y="627" font-size="12" fill="#aeb3bd">Closure paths</text>
-<text x="220" y="627" font-size="12" fill="#e8ecf1">2967</text>
+<text x="220" y="627" font-size="12" fill="#e8ecf1">2975</text>
 <text x="90" y="647" font-size="12" fill="#aeb3bd">Closure size</text>
-<text x="220" y="647" font-size="12" fill="#e8ecf1">28.8G</text>
+<text x="220" y="647" font-size="12" fill="#e8ecf1">28.9G</text>
 <rect x="430" y="510" rx="12" width="340" height="240" fill="#0f0b16" stroke="#665d72" stroke-width="1"/>
 <rect x="438" y="524" rx="2" width="4" height="212" fill="#c6ccd5"/>
 <text x="448" y="538" font-size="13" fill="#c6ccd5" font-weight="700" letter-spacing="1">WEEGSWARE</text>
 <line x1="444" y1="548" x2="756" y2="548" stroke="#665d72" stroke-width="1"/>
 <text x="450" y="562" font-size="12" fill="#e8ecf1">▸ firebot</text>
-<text x="450" y="580" font-size="12" fill="#e8ecf1">▸ helium</text>
-<text x="450" y="598" font-size="12" fill="#e8ecf1">▸ nushell</text>
-<text x="450" y="616" font-size="12" fill="#e8ecf1">▸ steam</text>
-<text x="450" y="634" font-size="12" fill="#e8ecf1">▸ thunk</text>
+<text x="450" y="580" font-size="12" fill="#e8ecf1">▸ fuck-data-brokers</text>
+<text x="450" y="598" font-size="12" fill="#e8ecf1">▸ helium</text>
+<text x="450" y="616" font-size="12" fill="#e8ecf1">▸ nushell</text>
+<text x="450" y="634" font-size="12" fill="#e8ecf1">▸ steam</text>
+<text x="450" y="652" font-size="12" fill="#e8ecf1">▸ thunk</text>
 <rect x="790" y="510" rx="12" width="340" height="240" fill="#0f0b16" stroke="#665d72" stroke-width="1"/>
 <rect x="798" y="524" rx="2" width="4" height="212" fill="#b38bf4"/>
 <text x="808" y="538" font-size="13" fill="#b38bf4" font-weight="700" letter-spacing="1">GAMING</text>

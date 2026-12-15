@@ -42,7 +42,7 @@ in {
       packages = [
         # update pings and telemetry stay off through check_for_updates in config.json, not the nixpkgs wrapper flag
         fresh
-        # same servers/formatters zed gets; fresh resolves them from PATH, marksman has no self-download here
+        # fresh resolves language servers and formatters from PATH, and marksman has no self-download here
         pkgs.nixd
         pkgs.alejandra
         pkgs.nufmt
@@ -51,6 +51,9 @@ in {
         pkgs.vscode-langservers-extracted
         pkgs.marksman
       ];
+
+      # the package ships no desktop entry, so mimeapps has nothing to name for text files
+      xdg.data.files."applications/fresh.desktop".source = ./fresh.desktop;
 
       # copy-type so the settings UI can write back to it; pull edits into the repo with `fresh-s`
       xdg.config.files."fresh/config.json" = {

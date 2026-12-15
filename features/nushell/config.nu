@@ -162,12 +162,7 @@ def noct-s [] {
     open --raw ~/.local/state/noctalia/plugins/data/barrulus/umbriel-shaders/selection.json | save --force ~/repo/public/anomalos/features/noctalia/umbriel-shaders-selection.json
 }
 
-# pull gui-edited zed settings back into the repo (reverse of the copy-type rebuild); --raw keeps jsonc comments verbatim
-def zed-s [] {
-    open --raw ~/.config/zed/settings.json | save --force ~/repo/public/anomalos/features/zed/settings.json
-}
-
-# same for fresh: its settings ui and keybinding editor write back to the copy-type config.json
+# pull gui-edited fresh settings back into the repo (reverse of the copy-type rebuild): its settings ui and keybinding editor write back to the copy-type config.json
 def fresh-s [] {
     open --raw ~/.config/fresh/config.json | save --force ~/repo/public/anomalos/features/fresh/config.json
 }

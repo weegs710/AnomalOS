@@ -6,7 +6,6 @@
   ...
 }: let
   umbrielBin = "${osConfig.programs.umbriel.package}/bin/umbriel";
-  zedIcons = pkgs.writers.writeNuBin "zed-icons" (builtins.readFile ./zed-icons.nu);
 in {
   # programs.noctalia exists only where the noctalia hjem module is loaded, which a mkIf would still demand
   config = lib.optionalAttrs osConfig.mySystem.noctalia.enable {
@@ -37,11 +36,7 @@ in {
     # hooks are read from any *.toml here, so they stay out of the config.toml noctalia writes back to
     xdg.config.files."noctalia/hooks.toml".source = pkgs.replaceVars ./hooks.toml {UMBRIEL = umbrielBin;};
 
-    # user templates load from any *.toml here, same as hooks; the hook needs the script's store path
-    xdg.config.files."noctalia/zed-icons.toml".source =
-      pkgs.replaceVars ./zed-icons.toml {ZED_ICONS = "${zedIcons}/bin/zed-icons";};
-    xdg.config.files."noctalia/templates/zed-icon-colors.json".source =
-      ./templates/zed-icon-colors.json;
+    # user templates load from any *.toml here, same as hooks
     xdg.config.files."noctalia/claude-code.toml".source = ./claude-code.toml;
     xdg.config.files."noctalia/templates/claude-code.json".source = ./templates/claude-code.json;
     xdg.config.files."noctalia/discord.toml".source = ./discord.toml;

@@ -173,7 +173,7 @@ def generate-overview [d: record] {
         ...(ov-top-card 70  "#955cef" "WM"       "Umbriel"        (svg-escape $d.umbriel_ver)),
         ...(ov-top-card 286 "#c6ccd5" "SHELL"    "nu"             (svg-escape $d.nushell_ver)),
         ...(ov-top-card 502 "#8e96a6" "TERMINAL" "kitty"          (svg-escape $d.kitty_ver)),
-        ...(ov-top-card 718 "#b38bf4" "EDITOR"   "zed"            (svg-escape $d.zed_ver)),
+        ...(ov-top-card 718 "#b38bf4" "EDITOR"   "fresh"          (svg-escape $d.fresh_ver)),
         ...(ov-top-card 934 "#e78bf4" "UI"       "Noctalia Shell"  (svg-escape $d.noctalia_ver)),
         ...(ov-hardware 70  255 $d.hardware),
         ...(ov-fs       430 255),
@@ -766,7 +766,7 @@ def main [] {
     )
     print "  · nushell version...";      let nushell_ver   = (nix-eval-raw  $assemble "nixosConfigurations.HX99G.pkgs.nushell.version")
     print "  · kitty version...";        let kitty_ver     = (nix-eval-raw  $assemble "nixosConfigurations.HX99G.pkgs.kitty.version")
-    print "  · zed version..."; let zed_ver = (nix-eval-raw $assemble "nixosConfigurations.HX99G.pkgs.zed-editor.version")
+    print "  · fresh version..."; let fresh_ver = (nix-eval-raw $assemble "nixosConfigurations.HX99G.pkgs.fresh-editor.version")
     # read at the locked rev because pkgs.version is stale nixpkgs metadata; meson.build now defers to a VERSION file
     print "  · noctalia version..."
     let noctalia_rev  = ($lock | get "noctalia" | get rev)
@@ -859,7 +859,7 @@ def main [] {
         umbriel_ver:        $umbriel_ver
         nushell_ver:        $nushell_ver
         kitty_ver:          $kitty_ver
-        zed_ver:            $zed_ver
+        fresh_ver:          $fresh_ver
         noctalia_ver:       $noctalia_ver
         sys_pkg_count:      $sys_pkg_count
         user_pkg_count:     $user_pkg_count

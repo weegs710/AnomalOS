@@ -350,10 +350,6 @@ window_effect = "off"
 match.app_id = "^vesktop$"
 default_workspace = 1
 
-[[window_rule]]
-match.app_id = "^dev\\.zed\\.Zed$"
-default_workspace = 2
-
 # the launcher starts fresh in kitty --class=fresh; the title changes per file, the class does not
 [[window_rule]]
 match.app_id = "^fresh$"

@@ -15,7 +15,7 @@ All five are persistent, each with its own layout.
 | #   | Name  | Layout                        | Holds                              |
 | --- | ----- | ----------------------------- | ---------------------------------- |
 | 1   | COMMS | dwindle                       | vesktop                            |
-| 2   | DEV   | scrolling                     | zed, fresh                         |
+| 2   | DEV   | scrolling                     | fresh                              |
 | 3   | WEB   | dwindle                       | helium                             |
 | 4   | GAMES | scrolling, full width, no gap | steam, gamescope, ES-DE, Median XL |
 | 5   | MEDIA | scrolling, full width         | mpv, euphonica, zathura            |
@@ -94,7 +94,6 @@ Boot is `systemd-boot`, keeping 10 generations.
 
 ## Development -- `dev`
 
-- zed, the primary editor, turned on by the `desktop` preset with the rest of the desktop features. It resolves language servers off `PATH`, so its own feature ships `nixd`, the formatters and the css/html/ts servers. Config in `features/zed/`.
 - devshell: `nix-shell devshell.nix`, or `cd` in and let direnv load it. Drops into the wrapped nushell with nixd, nil, alejandra, nufmt, basedpyright, ruff, marksman, biome, dprint, clippy, rust-analyzer, rustfmt, typescript, typescript-language-server, vscode-langservers-extracted, nvfetcher, pciutils and git.
 - toolchains: rust (cargo, rustc, clippy, rustfmt, rust-analyzer), python (python3), node (nodejs, typescript).
 - Claude Code, `ccl <project>` launches `claude-launcher`, which starts it in `~/claude-projects/projects/<project>`, and lists the projects if you give it none.

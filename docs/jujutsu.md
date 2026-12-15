@@ -20,7 +20,7 @@ The exception is the `.#` CLI. `nix build .#`, `nix flake show` and friends reso
 ## Daily Loop
 
 ```bash
-zeditor features/something/nixos.nix
+fresh features/something/nixos.nix
 
 jj s                              # what changed
 jj d                              # the diff
