@@ -1,0 +1,28 @@
+diff --git a/crates/fresh-editor/src/app/chrome/splits.rs b/crates/fresh-editor/src/app/chrome/splits.rs
+--- a/crates/fresh-editor/src/app/chrome/splits.rs
++++ b/crates/fresh-editor/src/app/chrome/splits.rs
+@@ -534,8 +534,23 @@
+
+     /// The pane's content released the pointer it captured: whatever drag
+     /// the press armed is over. The selection it made stays.
+-    pub(crate) fn release_pane_content(&mut self, _pane: LeafId) {
++    pub(crate) fn release_pane_content(&mut self, pane: LeafId) {
++        // copy-on-select for terminal panes only; a bare click leaves no selection to copy
++        let copy = matches!(
++            self.active_window().mouse_state.drag,
++            Some(PointerDrag::Selection(ref drag)) if drag.pane == pane
++        ) && self
++            .active_window()
++            .pane_buffer(pane)
++            .is_some_and(|buffer| self.active_window().is_terminal_buffer(buffer))
++            && self
++                .active_cursors()
++                .iter()
++                .any(|(_, cursor)| cursor.selection_range().is_some());
+         self.active_window_mut().mouse_state.drag = None;
++        if copy {
++            self.copy_selection();
++        }
+     }
+
+     /// Move the keyboard to a pane, without placing a caret in it.

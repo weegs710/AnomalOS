@@ -1,0 +1,16 @@
+diff --git a/crates/fresh-editor/src/app/popup_overlay_actions.rs b/crates/fresh-editor/src/app/popup_overlay_actions.rs
+--- a/crates/fresh-editor/src/app/popup_overlay_actions.rs
++++ b/crates/fresh-editor/src/app/popup_overlay_actions.rs
+@@ -115,9 +115,10 @@
+         self.active_event_log_mut().append(event.clone());
+         self.apply_event_to_active_buffer(&event);
+
+-        // Complete --wait tracking if this buffer had a popup-based wait
++        // Complete --wait tracking if this buffer had a popup-based wait; a buffer-based wait must stay tracked until its buffer closes
+         let active = self.active_buffer();
+-        if let Some((wait_id, true)) = self.active_window_mut().wait_tracking.remove(&active) {
++        if let Some(&(wait_id, true)) = self.active_window().wait_tracking.get(&active) {
++            self.active_window_mut().wait_tracking.remove(&active);
+             self.active_window_mut().completed_waits.push(wait_id);
+         }
+

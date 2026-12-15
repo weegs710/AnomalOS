@@ -15,6 +15,16 @@
           path = ./daemon-keyboard-patch;
           name = "daemon-keyboard.patch";
         })
+        # 0.5.4 has no copy-on-select setting, so a terminal pane's drag-selection is copied when the pointer is released
+        (builtins.path {
+          path = ./copy-on-select-patch;
+          name = "copy-on-select.patch";
+        })
+        # 0.5.4 drops a buffer-based --wait entry whenever any popup hides, so open-file --wait never returns after typing
+        (builtins.path {
+          path = ./wait-tracking-patch;
+          name = "wait-tracking.patch";
+        })
       ];
     postPatch =
       (old.postPatch or "")
@@ -36,12 +46,18 @@
       assert lib.hasInfix flag old.postInstall;
         lib.replaceStrings [flag] [""] old.postInstall;
   });
+  # EDITOR and VISUAL name it, so jj and git wait on a buffer in the orchestrator
+  freshEdit =
+    builtins.readFile ./fresh-edit.nu
+    |> lib.replaceStrings ["@FRESH@"] [(lib.getExe fresh)]
+    |> pkgs.writers.writeNuBin "fresh-edit";
 in {
   config = lib.mkIf osConfig.mySystem.fresh.enable (lib.mkMerge [
     {
       packages = [
         # update pings and telemetry stay off through check_for_updates in config.json, not the nixpkgs wrapper flag
         fresh
+        freshEdit
         # fresh resolves language servers and formatters from PATH, and marksman has no self-download here
         pkgs.nixd
         pkgs.alejandra

@@ -8,9 +8,9 @@
   options.mySystem.xdg.enable = lib.mkEnableOption "xdg";
   config = lib.mkIf config.mySystem.xdg.enable {
     environment.sessionVariables = {
-      EDITOR = "fresh --wait";
+      EDITOR = "fresh-edit";
       TERMINAL = "kitty";
-      VISUAL = "fresh --wait";
+      VISUAL = "fresh-edit";
       XDG_TERMINAL_EDITOR = "kitty";
       XDG_DATA_DIRS = [
         "$HOME/.local/share"

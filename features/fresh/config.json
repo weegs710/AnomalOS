@@ -31,6 +31,9 @@
     "show_hidden": true,
     "show_gitignored": true
   },
+  "terminal": {
+    "close_on_exit": true
+  },
   "keybindings": [
     {"chord":"C-k","action":"unbind"},
     {"chord":"C-S-p","action":"command_palette","when":"global"},
