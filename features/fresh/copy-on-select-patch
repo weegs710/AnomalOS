@@ -1,27 +1,39 @@
 diff --git a/crates/fresh-editor/src/app/chrome/splits.rs b/crates/fresh-editor/src/app/chrome/splits.rs
 --- a/crates/fresh-editor/src/app/chrome/splits.rs
 +++ b/crates/fresh-editor/src/app/chrome/splits.rs
-@@ -534,8 +534,23 @@
+@@ -534,8 +534,35 @@
 
      /// The pane's content released the pointer it captured: whatever drag
      /// the press armed is over. The selection it made stays.
 -    pub(crate) fn release_pane_content(&mut self, _pane: LeafId) {
 +    pub(crate) fn release_pane_content(&mut self, pane: LeafId) {
 +        // copy-on-select for terminal panes only; a bare click leaves no selection to copy
-+        let copy = matches!(
-+            self.active_window().mouse_state.drag,
-+            Some(PointerDrag::Selection(ref drag)) if drag.pane == pane
-+        ) && self
++        let terminal = self
 +            .active_window()
 +            .pane_buffer(pane)
-+            .is_some_and(|buffer| self.active_window().is_terminal_buffer(buffer))
++            .filter(|buffer| self.active_window().is_terminal_buffer(*buffer));
++        let copy = terminal.is_some()
++            && matches!(
++                self.active_window().mouse_state.drag,
++                Some(PointerDrag::Selection(ref drag)) if drag.pane == pane
++            )
 +            && self
 +                .active_cursors()
 +                .iter()
 +                .any(|(_, cursor)| cursor.selection_range().is_some());
++        // a drag-initiated scrollback visit ends with its copy, as Action::Copy does; an explicit one stays put
++        let resume = copy
++            && terminal.is_some_and(|buffer| {
++                self.active_window()
++                    .split_terminal_drag_scrollback(pane, buffer)
++            });
          self.active_window_mut().mouse_state.drag = None;
 +        if copy {
 +            self.copy_selection();
++        }
++        if resume {
++            self.enter_terminal_mode();
++            self.set_status_message("Copied - terminal resumed".to_string());
 +        }
      }
 
