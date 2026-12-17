@@ -17,10 +17,13 @@ in {
     };
   };
 
-  preservation.preserveAt =
-    homes
-    |> lib.mapAttrsToList (name: home: lib.mapAttrs (_: kept: {users.${name} = kept;}) home.persist)
-    |> lib.mkMerge;
+  preservation.preserveAt = lib.mkMerge (
+    [
+      # hjem unlinks removed files by diffing against its last manifest here, which a tmpfs root loses on every reboot
+      {"/persist".directories = ["/var/lib/hjem"];}
+    ]
+    ++ (homes |> lib.mapAttrsToList (name: home: lib.mapAttrs (_: kept: {users.${name} = kept;}) home.persist))
+  );
 
   systemd.user.tmpfiles.users =
     homes
