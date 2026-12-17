@@ -13,7 +13,7 @@
     "preservation": "github:nix-community/preservation",
     "rummage": "github:barrulus/rummage",
     "tack": "github:manic-systems/tack",
-    "umbriel": "github:noctalia-dev/umbriel/cachix"
+    "umbriel": "github:weegulus/bumbriel/main"
   },
   "agenix": {
     "type": "github",
@@ -130,12 +130,12 @@
     "public": true
   },
   "umbriel": {
-    "type": "git",
-    "url": "https://github.com/noctalia-dev/umbriel.git",
-    "ref": "refs/heads/cachix",
-    "rev": "b8694bb2dc46dca763aa711a3660d4c1aa211b01",
-    "narHash": "sha256-WXlj0QCMzDve4ogu+6/Ba09v7LuatxwlVc982N4NYGI=",
-    "lastModified": 1796827931,
-    "submodules": true
+    "type": "github",
+    "owner": "weegulus",
+    "repo": "bumbriel",
+    "rev": "b3505a2132e82840e3fdd474e3a6ca88fe98088b",
+    "narHash": "sha256-JE1hz2pBR0CVfvLMgj7OYnWlEMGY2X+6k1vduFd3ewc=",
+    "lastModified": 1797474179,
+    "public": true
   }
 }

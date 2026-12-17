@@ -9,9 +9,6 @@ nixpkgs = "nixpkgs"
 [inputs.nixpkgs]
 url = "nixpkgs:nixos-unstable"
 
-# [inputs.bumbriel]
-# url = "gh:weegs710/bumbriel/feat/audio-lifecycle"
-
 [inputs.agenix]
 url = "gh:ryantm/agenix"
 
@@ -40,12 +37,6 @@ submodules = true
 [inputs.nix-shop]
 url = "cb:weegs710/nix-shop"
 
-# The github tarball fetcher cannot carry subprojects/scenefx, and package.nix throws without it.
-# The cachix branch only advances once CI has pushed it to umbriel.cachix.org, built against umbriel's own nixpkgs lock.
-[inputs.umbriel]
-url = "gh:noctalia-dev/umbriel/cachix"
-submodules = true
-
 [inputs.bootvine]
 url = "cb:wvhulle/bootvine"
 tag = "v{version}"
@@ -60,3 +51,6 @@ dir = "packages/nix"
 
 [inputs.peepers]
 url = "gh:weegs710/peepers/cachix"
+
+[inputs.umbriel]
+url = "gh:weegulus/bumbriel/main"
