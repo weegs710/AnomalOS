@@ -171,6 +171,7 @@
             (run "p" "gparted" "gparted")
             (run "t" "protontricks" (shopped "protontricks" "protontricks --no-term --gui"))
             (run "u" "protonup-qt" (shopped "protonup-qt" "protonup-qt"))
+            (run "w" "ballpaper" "ballpaper --layer")
             (run "x" "transmission" tremcCmd)
             (run "z" "zennotes" (shopped "zennotes-desktop" "zennotes-desktop"))
           ])

@@ -1,6 +1,7 @@
 {
   "$declared": {
     "agenix": "github:ryantm/agenix",
+    "ballpaper": "github:weegulus/ballpaper",
     "bootvine": "git+https://codeberg.org/wvhulle/bootvine",
     "dusklight": "github:TwilitRealm/dusklight/v1.4.1",
     "hjem": "github:feel-co/hjem",
@@ -22,6 +23,15 @@
     "rev": "60b6a60f2503f93d131b74c2f7f8600dc6ffbb28",
     "narHash": "sha256-yPlK2RCDORlzdflKxIudPZ1fspEGTvHxrdUl54R1mOk=",
     "lastModified": 1795823210,
+    "public": true
+  },
+  "ballpaper": {
+    "type": "github",
+    "owner": "weegulus",
+    "repo": "ballpaper",
+    "rev": "079d2c33c18f5fc767a5be6ea202ee379c59ac62",
+    "narHash": "sha256-p28gDQZprf+DOGSCwwy1aflUp+TCTTfRgxLHEjexXMw=",
+    "lastModified": 1797544403,
     "public": true
   },
   "bootvine": {

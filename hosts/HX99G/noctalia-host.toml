@@ -92,3 +92,10 @@ widget_order = [ "lockscreen-login-box@FALLBACK", "lockscreen-login-box@HDMI-A-1
 
     [wallpaper.monitors.HDMI-A-2]
     path = "/home/weegs/.local/share/wallpapers/Sampo.webp"
+
+    # ballpaper draws these outputs; per output, because a global enabled = false also blanks the lockscreen wallpaper
+    [wallpaper.monitor.HDMI-A-1]
+    enabled = false
+
+    [wallpaper.monitor.HDMI-A-2]
+    enabled = false

@@ -54,3 +54,6 @@ url = "gh:weegs710/peepers/cachix"
 
 [inputs.umbriel]
 url = "gh:weegulus/bumbriel/main"
+
+[inputs.ballpaper]
+url = "gh:weegulus/ballpaper"
