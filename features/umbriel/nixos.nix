@@ -8,15 +8,9 @@
   imports = [inputs.umbriel.nixosModules.default];
 
   config = lib.mkIf config.programs.umbriel.enable {
-    # scratchpad-open-fade: a window mapping into a scratchpad had its show fade overwritten by windows_in's duration.
     programs.umbriel.package =
       (inputs.umbriel.overlays.default pkgs pkgs).umbriel.overrideAttrs
-      (old: {
-        patches =
-          (old.patches or [])
-          ++ [
-            ./umbriel-scratchpad-open-fade-patch
-          ];
+      (_: {
         enableJobserver = true;
         # ninja ignores the jobserver whenever -j is passed, and the stock ninja hook always passes one
         buildPhase = ''

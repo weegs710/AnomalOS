@@ -133,9 +133,9 @@
     "type": "github",
     "owner": "weegulus",
     "repo": "bumbriel",
-    "rev": "b3505a2132e82840e3fdd474e3a6ca88fe98088b",
-    "narHash": "sha256-JE1hz2pBR0CVfvLMgj7OYnWlEMGY2X+6k1vduFd3ewc=",
-    "lastModified": 1797474179,
+    "rev": "d8cf63b567343117921747421bbb0daf89f62b74",
+    "narHash": "sha256-m1NhunwyM00I7yozzI38LYV6YE5HAmkYtefNTL2umc0=",
+    "lastModified": 1797480744,
     "public": true
   }
 }
