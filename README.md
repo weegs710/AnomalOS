@@ -2,7 +2,7 @@
 
 My NixOS configuration. It is not a flake: tack does the pinning, a vendored sprinkles engine gives the repo flake-shaped outputs, and hosts are read off the disk.
 
-> **Important**: This is a hobbyist project and I'm learning as I go. If something is broken or stupid, that's why. It's built for my machine and my workflow, so it might work on yours and it might not. It's all FOSS, so take the whole thing or steal bits of it.
+> **Important**: It's built for my machine and my workflow, so it might work on yours and it might not. It's all FOSS, so take the whole thing or steal bits of it.
 
 > **Requirements**: Nushell. The wrappers and utilities in this repo are written in it and will not work without it. It ships inside the config, but if you're cherry-picking modules, install it first.
 
@@ -73,3 +73,4 @@ Two bundled things aren't mine and carry their own terms: the vendored sprinkles
 
 - Codeberg: https://codeberg.org/weegs710/AnomalOS
 - Website: https://weegs.dev
+- Ko-fi: https://ko-fi.com/weegs710dev
