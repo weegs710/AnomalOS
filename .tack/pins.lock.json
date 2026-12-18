@@ -29,9 +29,9 @@
     "type": "github",
     "owner": "weegulus",
     "repo": "ballpaper",
-    "rev": "079d2c33c18f5fc767a5be6ea202ee379c59ac62",
-    "narHash": "sha256-p28gDQZprf+DOGSCwwy1aflUp+TCTTfRgxLHEjexXMw=",
-    "lastModified": 1797544403,
+    "rev": "878eb8246eeb7b56c0d28274c78acc266fefb20a",
+    "narHash": "sha256-V1kmQA6GFzqU3YeVedwWukFI6CenUHesCSaNN899tJE=",
+    "lastModified": 1797562043,
     "public": true
   },
   "bootvine": {
