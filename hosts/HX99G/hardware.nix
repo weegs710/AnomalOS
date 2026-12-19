@@ -103,6 +103,11 @@ in {
     device = "zgames/media";
     fsType = "zfs";
   };
+  # ES-DE scrape cache is regenerable, so it sits off zroot in a dataset sanoid never snapshots
+  fileSystems."/mnt/games/es-de" = {
+    device = "zgames/games/es-de";
+    fsType = "zfs";
+  };
 
   systemd.tmpfiles.rules = [
     "d /tmp 1777 root root -"
@@ -120,7 +125,7 @@ in {
         set -eu
         zfs set compression=lz4 zroot/cache zroot/cache/tmp
         zfs set compression=zstd-6 zroot/root zroot/nix zroot/persist
-        for ds in zgames/games/roms zgames/games/steam zgames/games/heroic zgames/media; do
+        for ds in zgames/games/roms zgames/games/steam zgames/games/heroic zgames/games/es-de zgames/media; do
           if zfs list -H "$ds" >/dev/null 2>&1; then
             zfs set compression=lz4 "$ds"
           fi

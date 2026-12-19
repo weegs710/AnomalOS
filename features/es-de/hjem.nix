@@ -135,7 +135,6 @@ in {
       ".config/retroarch"
       "ES-DE/settings"
       "ES-DE/gamelists"
-      "ES-DE/downloaded_media"
       "ES-DE/collections"
       "ES-DE/themes"
       "ES-DE/controllers"
@@ -149,6 +148,8 @@ in {
     # ES-DE's default rom dir is ~/ROMs; symlink it to the collection so es_settings stays ES-DE-owned
     tmpfiles = [
       "L+ %h/ROMs - - - - ${osConfig.mySystem.paths.games}/1g1r/ROMs"
+      # scraped media lives on its own unsnapshotted zgames dataset, MediaDirectory stays default
+      "L+ %h/ES-DE/downloaded_media - - - - ${osConfig.mySystem.paths.games}/es-de"
       # --set-shader paths resolve relative to the shader dir, so the slang pack lives here
       "L+ %h/.config/retroarch/shaders/shaders_slang - - - - ${pkgs.libretro-shaders-slang}/share/libretro/shaders/shaders_slang"
     ];
