@@ -2,7 +2,13 @@
   config,
   lib,
   ...
-}: {
+}: let
+  # web UIs are only opened on this box; API callers (prowlarr, recyclarr, scripts) use loopback and the key
+  uiLocalOnly = {
+    auth.required = "DisabledForLocalhost";
+    server.allowedhosts = "localhost";
+  };
+in {
   options.mySystem.media-stack.enable = lib.mkEnableOption "media-stack";
   config = lib.mkIf config.mySystem.media-stack.enable {
     # ids pinned for users owning persisted state so allocation order can never reassign them
@@ -26,15 +32,24 @@
       enable = true;
       group = "media";
       environmentFiles = [config.age.secrets.radarr-env.path];
+      settings = uiLocalOnly;
     };
 
     services.sonarr = {
       enable = true;
       group = "media";
       environmentFiles = [config.age.secrets.sonarr-env.path];
+      settings = uiLocalOnly;
     };
 
-    services.prowlarr.enable = true;
+    services.prowlarr = {
+      enable = true;
+      # prowlarr 3.1 has no DisabledForLocalhost; LAN is kept off 9696 by the firewall instead
+      settings = {
+        auth.required = "DisabledForLocalAddresses";
+        server.allowedhosts = "localhost";
+      };
+    };
 
     # DynamicUser conflicts with preservation bind-mounts -- chowns fail on already-mounted dirs
     users.users.prowlarr = {
