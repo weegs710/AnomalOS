@@ -52,8 +52,8 @@ dir = "packages/nix"
 [inputs.peepers]
 url = "gh:weegs710/peepers/cachix"
 
-[inputs.umbriel]
-url = "gh:weegulus/bumbriel/main"
-
 [inputs.ballpaper]
 url = "gh:weegulus/ballpaper"
+
+[inputs.umbriel]
+url = "gh:barrulus/bumbriel/main"

@@ -14,7 +14,7 @@
     "preservation": "github:nix-community/preservation",
     "rummage": "github:barrulus/rummage",
     "tack": "github:manic-systems/tack",
-    "umbriel": "github:weegulus/bumbriel/main"
+    "umbriel": "github:barrulus/bumbriel/main"
   },
   "agenix": {
     "type": "github",
@@ -141,11 +141,11 @@
   },
   "umbriel": {
     "type": "github",
-    "owner": "weegulus",
+    "owner": "barrulus",
     "repo": "bumbriel",
-    "rev": "d8cf63b567343117921747421bbb0daf89f62b74",
-    "narHash": "sha256-m1NhunwyM00I7yozzI38LYV6YE5HAmkYtefNTL2umc0=",
-    "lastModified": 1797480744,
+    "rev": "e31200bcc6d2a6680dce5631daab3ccbcdf25274",
+    "narHash": "sha256-uuyKrXk2aqv6a0PX9LzDFKcCagfrTp7EplWA0RCAFeo=",
+    "lastModified": 1797526992,
     "public": true
   }
 }
