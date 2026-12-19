@@ -200,6 +200,19 @@ def room [] {
     df -h . | detect columns --guess
 }
 
+def dinky-run [] {
+    ^systemctl start dinky-arr.service
+}
+
+def dinky-stop [] {
+    ^systemctl stop dinky-arr.service dinky-arr-window.service
+}
+
+def dinky-status [] {
+    ^systemctl list-timers dinky-arr-window.timer --no-pager
+    ^journalctl -u dinky-arr.service -u dinky-arr-window.service -n 40 --no-pager -o cat
+}
+
 alias repl = nix repl --expr 'import ~/repo/public/anomalos/repl.nix {}'
 alias l = ls -alh
 alias ll = ls -l
