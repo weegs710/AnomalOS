@@ -63,11 +63,11 @@ in {
     ];
 
     systemd.services.dinky-arr =
-      service "dinky every arr library file, no deadline" ""
+      service "dinky every arr library file, no deadline" "--app sonarr"
       // {conflicts = ["dinky-arr-window.service"];};
 
     systemd.services.dinky-arr-window =
-      service "dinky every arr library file until the window closes" "--until 09:00"
+      service "dinky every arr library file until the window closes" "--until 09:00 --app sonarr"
       // {conflicts = ["dinky-arr.service"];};
 
     systemd.timers.dinky-arr-window = {
