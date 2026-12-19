@@ -291,7 +291,7 @@ def on_term(signum, frame):
     kill_child()
 
 
-def do_item(it, deadline, held):
+def do_item(it, held):
     global CHILD
     orig = Path(it["path"])
     log(f"\n== [{it['app']}] {it['title']}  {gb(orig.stat().st_size)}  added {it['added'][:10]}")
@@ -301,18 +301,10 @@ def do_item(it, deadline, held):
 
     CHILD = subprocess.Popen(["dinky", str(orig)], start_new_session=True,
                              env={**os.environ, "DINKY_OUT": str(OUT)})
-    dropped = False
-    while CHILD.poll() is None:
-        if deadline and datetime.datetime.now() >= deadline:
-            log("   window closed mid-encode, dropping it; manual runs pick it up first")
-            kill_child()
-            held[str(orig)] = {"sig": sig(orig), "why": "window"}
-            write_json(HELD, held)
-            dropped = True
-        time.sleep(2)
+    CHILD.wait()
     rc = CHILD.returncode
     CHILD = None
-    if STOP or dropped:
+    if STOP:
         out.unlink(missing_ok=True)
         JOURNAL.unlink()
         return "stopped"
@@ -367,7 +359,7 @@ def do_item(it, deadline, held):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--until", help="HH:MM local; no new file starts after it and a running encode is dropped")
+    ap.add_argument("--until", help="HH:MM local; no new file starts after it, the one in progress finishes")
     ap.add_argument("--limit", type=int, help="stop after N swaps")
     ap.add_argument("--app", nargs="+", choices=sorted(APPS), default=sorted(APPS))
     args = ap.parse_args()
@@ -414,14 +406,7 @@ def main():
         cache = dinky_cache()
         held = {p: h for p, h in held.items() if Path(p).exists() and sig(Path(p)) == h["sig"]}
 
-        def wanted(i):
-            h = held.get(i["path"])
-            if h:
-                return h["why"] == "window" and not deadline
-            return cache.get(i["path"]) != sig(Path(i["path"]))
-
-        # manual runs finish what a window had to drop before anything new
-        queue = sorted((i for i in queue if wanted(i)), key=lambda i: i["path"] not in held)
+        queue = [i for i in queue if i["path"] not in held and cache.get(i["path"]) != sig(Path(i["path"]))]
         log(f"{len(queue)} files to look at, newest first")
         done = skipped = 0
         for it in queue:
@@ -431,7 +416,7 @@ def main():
                 break
             if not Path(it["path"]).exists():
                 continue
-            res = do_item(it, deadline, held)
+            res = do_item(it, held)
             done += res == "done"
             skipped += res == "skip"
             if res == "stopped":
