@@ -22,7 +22,7 @@ pkgs.python3Packages.buildPythonApplication {
 
   meta = {
     description = "Sends deletion and opt-out letters to registered data brokers from your own mailbox, and reads and chases their replies";
-    homepage = "https://github.com/gary23w/f-ck_data_brokers";
+    homepage = "https://databrokers.dev/";
     license = lib.licenses.mit;
     mainProgram = "fuck-data-brokers";
   };
