@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """dinky-arr -- run every sonarr/radarr library file through dinky and swap the result in, never losing a file.
 
-Queue is the library itself, newest grab first. Per file: dinky it, validate the output, hardlink the original
+Queue is the library itself, biggest file first. Per file: dinky it, validate the output, hardlink the original
 into the work dir's backup/, ManualImport the output by explicit id, prove the new file landed, then drop the
 backup. A journal records the in-flight file so a crash, reboot or stop is recovered on the next start.
 
@@ -153,7 +153,7 @@ def build_queue(apps):
     if "radarr" in apps:
         items += radarr_items()
     items = [i for i in items if Path(i["path"]).suffix.lower() in VIDEO_EXTS]
-    return sorted(items, key=lambda i: i["added"], reverse=True)
+    return sorted(items, key=lambda i: i["size"], reverse=True)
 
 
 def dinky_cache():
@@ -407,7 +407,7 @@ def main():
         held = {p: h for p, h in held.items() if Path(p).exists() and sig(Path(p)) == h["sig"]}
 
         queue = [i for i in queue if i["path"] not in held and cache.get(i["path"]) != sig(Path(i["path"]))]
-        log(f"{len(queue)} files to look at, newest first")
+        log(f"{len(queue)} files to look at, biggest first")
         done = skipped = 0
         for it in queue:
             if STOP or (deadline and datetime.datetime.now() >= deadline):
