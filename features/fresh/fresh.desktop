@@ -4,6 +4,7 @@ Name=fresh
 GenericName=Text Editor
 Comment=Open text files in fresh
 Exec=kitty --class=fresh -o font_size=12 -o disable_ligatures=always -o "map ctrl+equal change_font_size current +1" -o "map ctrl+minus change_font_size current -1" -o "map ctrl+0 change_font_size current 0" fresh %F
+Icon=fresh
 Terminal=false
 Categories=Utility;TextEditor;
 MimeType=text/plain;text/xml;application/xml;

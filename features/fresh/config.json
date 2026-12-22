@@ -38,8 +38,6 @@
     {"chord":"C-k","action":"unbind"},
     {"chord":"C-S-p","action":"command_palette","when":"global"},
     {"chord":"F1","action":"command_palette"},
-    {"chord":"C-p","action":"quick_open_files","when":"global"},
-    {"chord":"C-e","action":"quick_open_files"},
     {"chord":"C-S-e","action":"focus_file_explorer"},
     {"chord":"C-S-e","action":"focus_editor","when":"file_explorer"},
     {"chord":"C-j","action":"toggle_utility_dock"},
@@ -115,11 +113,36 @@
     {"chord":"C-k C-b","action":"show_git_blame"}
   ],
   "languages": {
-    "nix": {"formatter":{"command":"alejandra","args":["-q"],"stdin":true},"format_on_save":true},
-    "nushell": {"formatter":{"command":"nufmt","args":["--stdin"],"stdin":true},"format_on_save":true},
-    "markdown": {"formatter":{"command":"prettier","args":["--stdin-filepath","$FILE"],"stdin":true},"format_on_save":true,"line_wrap":true},
-    "css": {"formatter":{"command":"prettier","args":["--stdin-filepath","$FILE"],"stdin":true},"format_on_save":true},
-    "html": {"formatter":{"command":"prettier","args":["--stdin-filepath","$FILE"],"stdin":true},"format_on_save":true},
+    "nix": {"formatter":{
+        "command":"alejandra",
+        "args":["-q"],
+        "stdin":true,
+        "timeout_ms": 10000
+      },"format_on_save":true},
+    "nushell": {"formatter":{
+        "command":"nufmt",
+        "args":["--stdin"],
+        "stdin":true,
+        "timeout_ms": 10000
+      },"format_on_save":true},
+    "markdown": {"formatter":{
+        "command":"prettier",
+        "args":["--stdin-filepath","$FILE"],
+        "stdin":true,
+        "timeout_ms": 10000
+      },"format_on_save":true,"line_wrap":true},
+    "css": {"formatter":{
+        "command":"prettier",
+        "args":["--stdin-filepath","$FILE"],
+        "stdin":true,
+        "timeout_ms": 10000
+      },"format_on_save":true},
+    "html": {"formatter":{
+        "command":"prettier",
+        "args":["--stdin-filepath","$FILE"],
+        "stdin":true,
+        "timeout_ms": 10000
+      },"format_on_save":true},
     "typescript": {"format_on_save":true},
     "javascript": {"format_on_save":true},
     "json": {"format_on_save":true},
@@ -129,14 +152,117 @@
     "python": {"format_on_save":true}
   },
   "lsp": {
-    "nix": [{"command":"nixd","auto_start":true},{"command":"nil","auto_start":false}],
-    "nushell": [{"auto_start":true}],
-    "css": [{"auto_start":true}],
-    "html": [{"auto_start":true}],
-    "typescript": [{"auto_start":true}],
-    "javascript": [{"auto_start":true}],
-    "json": [{"auto_start":true}],
-    "jsonc": [{"auto_start":true}],
-    "markdown": [{"auto_start":true}]
+    "nix": [
+      {
+        "command": "nixd",
+        "enabled": true,
+        "auto_start": true,
+        "process_limits": {
+          "max_memory_percent": 50,
+          "max_cpu_percent": 90,
+          "enabled": true
+        }
+      },
+      {
+        "command": "nil",
+        "enabled": true,
+        "auto_start": false,
+        "process_limits": {
+          "max_memory_percent": 50,
+          "max_cpu_percent": 90,
+          "enabled": true
+        }
+      }
+    ],
+    "nushell": {
+      "enabled": true,
+      "auto_start": true,
+      "process_limits": {
+        "max_memory_percent": 50,
+        "max_cpu_percent": 90,
+        "enabled": true
+      }
+    },
+    "css": {
+      "enabled": true,
+      "auto_start": true,
+      "process_limits": {
+        "max_memory_percent": 50,
+        "max_cpu_percent": 90,
+        "enabled": true
+      }
+    },
+    "html": {
+      "enabled": true,
+      "auto_start": true,
+      "process_limits": {
+        "max_memory_percent": 50,
+        "max_cpu_percent": 90,
+        "enabled": true
+      }
+    },
+    "typescript": {
+      "enabled": true,
+      "auto_start": true,
+      "process_limits": {
+        "max_memory_percent": 50,
+        "max_cpu_percent": 90,
+        "enabled": true
+      }
+    },
+    "javascript": {
+      "enabled": true,
+      "auto_start": true,
+      "process_limits": {
+        "max_memory_percent": 50,
+        "max_cpu_percent": 90,
+        "enabled": true
+      }
+    },
+    "json": {
+      "enabled": true,
+      "auto_start": true,
+      "process_limits": {
+        "max_memory_percent": 50,
+        "max_cpu_percent": 90,
+        "enabled": true
+      }
+    },
+    "jsonc": {
+      "enabled": true,
+      "auto_start": true,
+      "process_limits": {
+        "max_memory_percent": 50,
+        "max_cpu_percent": 90,
+        "enabled": true
+      }
+    },
+    "markdown": {
+      "enabled": true,
+      "auto_start": true,
+      "process_limits": {
+        "max_memory_percent": 50,
+        "max_cpu_percent": 90,
+        "enabled": true
+      }
+    },
+    "rust": {
+      "enabled": true,
+      "auto_start": true,
+      "process_limits": {
+        "max_memory_percent": 50,
+        "max_cpu_percent": 90,
+        "enabled": true
+      }
+    }
+  },
+  "version": 3,
+  "plugins": {
+    "welcome_screen": {
+      "enabled": true,
+      "settings": {
+        "showOnStartup": true
+      }
+    }
   }
 }

@@ -44,7 +44,12 @@
       flag = "  --add-flags \"--no-upgrade-check\" \\\n";
     in
       assert lib.hasInfix flag old.postInstall;
-        lib.replaceStrings [flag] [""] old.postInstall;
+        lib.replaceStrings [flag] [""] old.postInstall
+        # nixpkgs installs none of the hicolor icons upstream's debian package ships, so the bar has no icon to show
+        + ''
+          mkdir -p $out/share/icons
+          cp -r $src/docs/icons/linux/hicolor $out/share/icons/
+        '';
   });
   # EDITOR and VISUAL name it, so jj and git wait on a buffer in the orchestrator
   freshEdit =
