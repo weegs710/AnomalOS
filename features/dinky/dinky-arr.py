@@ -103,10 +103,12 @@ def probe(f):
     return float(j["format"].get("duration") or 0), v.get("codec_name"), int(v.get("height") or 0)
 
 
-def tail_decodes(f):
+def tail_errors(f):
+    """'' if the last 60s decode clean, else ffmpeg's exit code and stderr."""
     r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-sseof", "-60", "-i", str(f), "-f", "null", "-"],
                        capture_output=True, text=True)
-    return r.returncode == 0 and not r.stderr.strip()
+    err = r.stderr.strip()
+    return f"ffmpeg exited {r.returncode}: {err}" if r.returncode or err else ""
 
 
 # ---- queue --------------------------------------------------------------------------------------------------
@@ -317,11 +319,16 @@ def do_item(it, held):
 
     o_dur, _, _ = probe(orig)
     n_dur, n_codec, n_h = probe(out)
-    if abs(n_dur - o_dur) > DUR_TOLERANCE or not tail_decodes(out):
-        log(f"   dinky output failed validation ({n_dur:.1f}s vs {o_dur:.1f}s or bad tail), dropped and held")
+    if abs(n_dur - o_dur) > DUR_TOLERANCE:
+        why = f"duration {n_dur:.1f}s vs {o_dur:.1f}s"
+    else:
+        tail = tail_errors(out)
+        why = tail and f"bad tail, {tail}"
+    if why:
+        log(f"   dinky output failed validation, dropped and held: {why[:4000]}")
         out.unlink()
         JOURNAL.unlink()
-        held[str(orig)] = {"sig": sig(orig), "why": "validation failed"}
+        held[str(orig)] = {"sig": sig(orig), "why": why[:1000]}
         write_json(HELD, held)
         return "skip"
 
