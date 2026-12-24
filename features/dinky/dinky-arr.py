@@ -105,8 +105,9 @@ def probe(f):
 
 def tail_errors(f):
     """'' if the last 60s decode clean, else ffmpeg's exit code and stderr."""
-    r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-sseof", "-60", "-i", str(f), "-f", "null", "-"],
-                       capture_output=True, text=True)
+    # source time base: rounding ms timestamps to frame ticks collides and fakes non-monotonic dts errors
+    r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-sseof", "-60", "-i", str(f),
+                        "-enc_time_base:v", "demux", "-f", "null", "-"], capture_output=True, text=True)
     err = r.stderr.strip()
     return f"ffmpeg exited {r.returncode}: {err}" if r.returncode or err else ""
 
