@@ -18,7 +18,6 @@
     nativeBuildInputs = [pkgs.makeWrapper];
     postBuild = "wrapProgram $out/bin/tutanota-desktop --add-flags --password-store=basic";
   };
-  tutaUnpacked = pkgs.appimageTools.extract {inherit (pkgs.tutanota-desktop) pname version src;};
   # env set inside the sudo shell -- PAM clobbers XDG_DATA_DIRS back to root's profile otherwise, hiding the user's theme
   gpartedSafe = pkgs.writeShellScriptBin "gparted-safe" ''
     trap 'systemctl --user start udiskie' EXIT
@@ -56,7 +55,8 @@ in {
 
     # an app listed here never writes its own launcher, which would shadow the system one and pin a path gc removes
     xdg.config.files."tuta_integration/no_integration" = {
-      text = "${tutaUnpacked}/tutanota-desktop\n";
+      # tuta matches $APPIMAGE, which the package wrapper sets to the command name
+      text = "tutanota-desktop\n";
       # tuta ignores a list it cannot write, so a store link will not do
       type = "copy";
       permissions = "0644";

@@ -10,39 +10,38 @@
   # boot and shutdown show pending units and failures with their journal tail instead of scrolling lines
   services.bootvine = {
     enable = true;
-    # purple palette: light-magenta is its purple accent, light-red is its mError (#fd4663) for failures, gray is done; no cyan, yellow or green
+    # palette slots, purple palette: 13 light-magenta is its purple accent, 9 light-red is its mError (#fd4663) for failures, 7 gray is done; no cyan, yellow or green
     settings.colors = {
-      header.total-time = "light-magenta";
+      header.total-time = 13;
       stages = {
-        finished-time = "gray";
-        failed-count = "light-red";
+        finished-time = 7;
+        failed-count = 9;
       };
       tree = {
-        target = "light-magenta";
-        current-stage = "light-magenta";
-        reached-stage = "gray";
-        running-marker = "light-magenta";
-        finished-marker = "gray";
-        failed-unit = "light-red";
+        target = 13;
+        current-stage = 13;
+        reached-stage = 7;
+        running-marker = 13;
+        finished-marker = 7;
+        failed-unit = 9;
       };
       timeline = {
-        milestone = "light-magenta";
-        finished = "gray";
-        failed = "light-red";
-        running = "light-magenta";
+        milestone = 13;
+        finished = 7;
+        failed = 9;
+        running = 13;
       };
       failures = {
-        title = "light-red";
-        unit = "light-red";
+        title = 9;
+        unit = 9;
       };
       footer = {
-        done = "gray";
-        running = "light-magenta";
-        failed = "light-red";
+        done = 7;
+        running = 13;
+        failed = 9;
       };
       password = {
-        frame = "light-magenta";
-        rejected = "light-red";
+        frame = 13;
       };
     };
   };

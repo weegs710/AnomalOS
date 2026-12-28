@@ -6,15 +6,10 @@
 }: let
   # the scroll margin is capped at H/2 in two passes and (H-1)/2 in a third, so scroll_offset 999 never settles on an even-height window
   fresh = pkgs.fresh-editor.overrideAttrs (old: {
-    # 0.5.4 daemon clients never get the kitty keyboard push, so Ctrl+` and Ctrl+Shift chords arrive plain; upstream fixed it in 0.5.7 (#3618, #3640)
     patches =
       (old.patches or [])
       ++ [
         # a fixed store name keeps the gitignored *.patch suffix out of the repo without changing the derivation
-        (builtins.path {
-          path = ./daemon-keyboard-patch;
-          name = "daemon-keyboard.patch";
-        })
         # 0.5.4 has no copy-on-select setting, so a terminal pane's drag-selection is copied when the pointer is released
         (builtins.path {
           path = ./copy-on-select-patch;
