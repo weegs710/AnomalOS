@@ -194,30 +194,36 @@ def wait_command(app, cid, timeout=900):
     raise Stop(f"{app} command {cid} still not finished after {timeout}s")
 
 
-def web_quality(preview_q):
-    """WEBDL quality object for a tagless sonarr preview at 720p/1080p, else the preview's own."""
-    # a tagless encode previews as HDTV, under the profile's WEB 720p cutoff, so sonarr re-grabs over it
+def web_quality(app, preview_q):
+    """WEBDL quality object for a tagless preview at 720p/1080p, else the preview's own."""
+    # a tagless encode previews as HDTV, under the profile's WEB 720p cutoff, so the arr re-grabs over it
     want = {720: 5, 1080: 3}.get(preview_q["quality"].get("resolution"))
     if not want:
         return preview_q
-    q = next(d["quality"] for d in api("sonarr", "GET", "/qualitydefinition") if d["quality"]["id"] == want)
+    q = next(d["quality"] for d in api(app, "GET", "/qualitydefinition") if d["quality"]["id"] == want)
     return {**preview_q, "quality": q}
 
 
-def import_file(it, path, retag=False):
+def import_payload(it, path, retag=False):
     app = it["app"]
     # radarr ignores folder when movieId is set, so the preview scans the folder alone
     preview = api(app, "GET", "/manualimport", params={"folder": str(path.parent), "filterExistingFiles": "false"})
     p = next((x for x in preview if Path(x["path"]) == path), None)
     if not p:
         raise Stop(f"{app} preview did not list {path}")
-    q = web_quality(p["quality"]) if retag and app == "sonarr" else p["quality"]
+    q = web_quality(app, p["quality"]) if retag else p["quality"]
     f = {"path": str(path), "quality": q, "languages": p.get("languages") or [],
          "releaseGroup": p.get("releaseGroup") or ""}
     if app == "sonarr":
         f |= {"seriesId": it["seriesId"], "episodeIds": it["episodeIds"]}
     else:
         f |= {"movieId": it["movieId"]}
+    return f
+
+
+def import_file(it, path, f=None):
+    app = it["app"]
+    f = f or import_payload(it, path)
     cmd = api(app, "POST", "/command", {"name": "ManualImport", "importMode": "move", "files": [f]})
     st, msg = wait_command(app, cmd["id"])
     if st != "completed":
@@ -352,6 +358,16 @@ def do_item(it, held):
     staged = stage / (tag_re.sub("", out.stem).rstrip() + ".mkv")
     shutil.move(str(out), staged)
     staged_size = staged.stat().st_size
+    payload = import_payload(it, staged, retag=True)
+    if payload["quality"]["quality"]["id"] == 0:
+        # radarr previews a title it can't match from the filename alone, so it never reads the file's resolution
+        why = f"{it['app']} previewed the encode as Unknown quality, not importing on a guess"
+        log(f"   {why}, dropped and held")
+        shutil.rmtree(stage, ignore_errors=True)
+        JOURNAL.unlink()
+        held[str(orig)] = {"sig": sig(orig), "why": why}
+        write_json(HELD, held)
+        return "skip"
     bak = BACKUP / f"{it['app']}-{it['fileId']}{orig.suffix}"
     write_json(JOURNAL, {"phase": "swapping", "item": it, "stage": str(stage), "staged": str(staged),
                          "staged_size": staged_size, "backup": str(bak)})
@@ -360,7 +376,7 @@ def do_item(it, held):
         raise Stop(f"backup link count is {bak.stat().st_nlink}, expected 2: {bak}")
     log(f"   dinky ok: {n_codec} {n_h}p {n_dur:.1f}s {gb(staged_size)}, backup linked, importing")
 
-    import_file(it, staged, retag=True)
+    import_file(it, staged, payload)
     new = landed(it, staged_size, it["fileId"])
     l_dur, _, _ = probe(new)
     if abs(l_dur - o_dur) > DUR_TOLERANCE:
