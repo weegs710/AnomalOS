@@ -137,6 +137,7 @@
           (lib.optional osConfig.mySystem.fresh.enable (run "f" "fresh" freshCmd))
           (run "r" "euphonica" "euphonica")
           (run "x" "Median XL" "d2launcher")
+          (run "s" "cursor shader" "umbriel msg effect-cursor-toggle")
           # categories
           (sub "c" "comms" [
             (run "g" "gajim" gajimCmd)
