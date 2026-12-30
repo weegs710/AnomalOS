@@ -106,7 +106,7 @@ Boot is `systemd-boot`, keeping 10 generations.
 
 - steam, the `weegsware` wrapped build, with Proton, gamescope, controller support and 32-bit compat.
 - heroic for Epic/GOG, with gamescope options in its config at the host's `mySystem.display` size and refresh rate (2560x1440 @ 144 on HX99G) and the wayland backend. Its install and prefix paths come from `mySystem.paths.games`. It is not in the closure, the launcher menu runs it through `shop`.
-- Millennium, the Steam skin framework, with the Material-Theme skin recolored by noctalia's `steam` template. It is built from upstream's own nix flake, pinned with tack. Steam always starts in desktop mode (`-nobigpicture`).
+- Decky Loader, the Steam plugin loader, built from [Jovian-NixOS](https://github.com/Jovian-Experiments/Jovian-NixOS)'s package, pinned with tack, so `tu jovian` updates it. Its plugins, themes and settings live in `~/homebrew` and update from Decky's own store.
 - MangoHud, with five presets in `presets.conf` from off to a full GPU/CPU/VRAM/frametime readout.
 - gamemode, nix-ld and OpenRA. `ntsync` is loaded by the host's `hardware.nix`, and protontricks and ProtonUp-Qt are not installed, the launcher menu runs them through `shop`.
 - ES-DE with RetroArch carrying 31 libretro cores, plus MAME with a flattened `crt-geom` shader chain. Per-core `.opt` files are declarative, in `features/es-de/opts/`.

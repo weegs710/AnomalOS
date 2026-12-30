@@ -5,7 +5,7 @@
     "bootvine": "git+https://codeberg.org/wvhulle/bootvine",
     "dusklight": "github:TwilitRealm/dusklight/v1.4.1",
     "hjem": "github:feel-co/hjem",
-    "millennium": "github:SteamClientHomebrew/Millennium/3b3702aa4838a22dbf7277dbd535d40499f26e4a",
+    "jovian": "github:Jovian-Experiments/Jovian-NixOS",
     "nix-index-database": "github:nix-community/nix-index-database",
     "nix-shop": "git+https://codeberg.org/weegs710/nix-shop",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
@@ -62,13 +62,17 @@
     "lastModified": 1797908924,
     "public": true
   },
-  "millennium": {
+  "jovian": {
     "type": "github",
-    "owner": "SteamClientHomebrew",
-    "repo": "Millennium",
-    "rev": "3b3702aa4838a22dbf7277dbd535d40499f26e4a",
-    "narHash": "sha256-BPZeT1hnHARhoEQwkUjW6WCUC4c7A7tE3Zrh9z76EeQ=",
-    "lastModified": 1795299394,
+    "owner": "Jovian-Experiments",
+    "repo": "Jovian-NixOS",
+    "rev": "b4aac7aebdba55550b1d4b04ccb524b9ed325313",
+    "narHash": "sha256-Kj9zdciauSiBsSrVQHCDHbnjspfE2yAEnB5Z6qZUn+E=",
+    "lastModified": 1798059047,
+    "archive": {
+      "hash": "sha256-g75lPW3iZmIxRtGTik1/0n6BC12HOSdZTy/OET1O5W0=",
+      "outHash": "sha256-a2UnUx2wfiEsWCNHx8/9b9TSxnhRY1S1tq5S05R59sA="
+    },
     "public": true
   },
   "nix-index-database": {

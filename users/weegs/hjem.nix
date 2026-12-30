@@ -10,7 +10,6 @@
     "Videos"
     "Desktop"
     "repo"
-    "homebrew"
     "claude-projects"
     # XDG / desktop cross-cutting (no single owning module)
     ".config/glib-2.0"
