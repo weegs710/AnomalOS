@@ -72,8 +72,32 @@ def recycle [] {
     sudo nix-collect-garbage
 }
 
+# one unlock per command: a private agent holds the keys only while the work runs
+def with-ssh-keys [work: closure] {
+    let agent = (
+        ^ssh-agent -s
+        | parse --regex '(?<name>SSH_\w+)=(?<value>[^;]+);'
+        | transpose --header-row --as-record
+    )
+    # finally never runs when the terminal is closed, so a watcher ends the agent with the shell
+    let watch = 'while [ -e "/proc/$0/exe" ] && kill -0 "$1"; do sleep 1; done; kill "$1"'
+    ^setsid --fork sh -c $watch $nu.pid $agent.SSH_AGENT_PID o+e> /dev/null
+    with-env $agent {
+        try {
+            ^ssh-add -q -t 5m ~/.ssh/id_mldsa44_ed25519 ~/.ssh/id_ecdsa_github
+            do $work
+        } finally {
+            ^ssh-agent -k | ignore
+        }
+    }
+}
+
+def jj-fetch [] {
+    with-ssh-keys { jj git fetch --all-remotes }
+}
+
 def jj-pull [] {
-    jj git fetch --all-remotes
+    jj-fetch
     jj bookmark move main --to main@codeberg
 }
 
@@ -84,18 +108,21 @@ def jj-push [] {
         error make {msg: "jj-push: this repo has no git remotes"}
     }
 
-    mut failed = []
-    for r in $remotes {
-        print $"(ansi cyan_bold)-> ($r)(ansi reset)"
-        # do -i zeroes LAST_EXIT_CODE
-        let res = jj git push --remote $r | complete
-        print ($res.stderr | str trim --right)
-        if $res.exit_code != 0 {
-            $failed = ($failed | append $r)
+    let failed = with-ssh-keys {
+        mut failed = []
+        for r in $remotes {
+            print $"(ansi cyan_bold)-> ($r)(ansi reset)"
+            # do -i zeroes LAST_EXIT_CODE
+            let res = jj git push --remote $r | complete
+            print ($res.stderr | str trim --right)
+            if $res.exit_code != 0 {
+                $failed = ($failed | append $r)
+            }
         }
-    }
 
-    jj git fetch --all-remotes
+        jj git fetch --all-remotes
+        $failed
+    }
 
     # jj git push exits 0 on both conflicted and untracked bookmarks
     let state = (
@@ -216,7 +243,6 @@ def dinky-status [] {
 alias repl = nix repl --expr 'import ~/repo/public/anomalos/repl.nix {}'
 alias l = ls -alh
 alias ll = ls -l
-alias jj-fetch = jj git fetch --all-remotes
 alias p6a = ssh -p 8022 u0_a267@100.121.71.20
 alias p11 = ssh -p 8022 u0_a388@100.107.18.16
 

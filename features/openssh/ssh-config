@@ -1,0 +1,10 @@
+Host github.com
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ecdsa_github
+  IdentitiesOnly yes
+
+Host codeberg.org tangled.org
+  User git
+  IdentityFile ~/.ssh/id_mldsa44_ed25519
+  IdentitiesOnly yes

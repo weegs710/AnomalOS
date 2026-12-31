@@ -1,8 +1,23 @@
 {
   config,
   lib,
+  pkgs,
   ...
-}: {
+}: let
+  # age is pinned so nothing earlier on PATH can stand in for it and catch the passphrase
+  askpass = pkgs.writeShellApplication {
+    name = "ssh-askpass-yubikey";
+    runtimeInputs = [pkgs.age pkgs.age-plugin-fido2-hmac];
+    text = builtins.readFile ./askpass.sh;
+  };
+in {
+  programs.ssh = {
+    enableAskPassword = true;
+    askPassword = lib.getExe askpass;
+  };
+  # without this ssh only calls the askpass program when there is no terminal
+  environment.variables.SSH_ASKPASS_REQUIRE = "force";
+
   services = {
     # silently drops any dbus package not also present in system.path
     dbus.packages = lib.mkForce [
