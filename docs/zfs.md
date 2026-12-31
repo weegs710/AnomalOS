@@ -20,7 +20,7 @@ ZFS is here for the snapshot safety net. Between ZFS, Jujutsu and NixOS generati
 
 Pools are created with `ashift=12`, `autotrim=on`, `compression=zstd`, `acltype=posixacl`, `atime=off`, `xattr=sa` and `normalization=formD`. The `zfs-compression` service in `hosts/HX99G/hardware.nix` then sets `lz4` on `zroot/cache`, `zroot/cache/tmp` and the `zgames` datasets, and `zstd-6` on `zroot/root`, `zroot/nix` and `zroot/persist`, every boot. Every dataset is `mountpoint=legacy`; NixOS does the mounting.
 
-Swap is a 16GiB partition labelled `SWAP` on the boot disk. `boot.zswap` compresses pages into RAM in front of it, up to 25% of total memory.
+Swap is a 16GiB partition labelled `SWAP` on the boot disk, with a 48GiB zvol, `zroot/swap`, as overflow. Both are encrypted with a random key that changes every boot, so hibernation is not possible. `boot.zswap` compresses pages into RAM in front of it, up to 25% of total memory.
 
 The declarations live in `hosts/HX99G/hardware.nix`, including `/mnt/media`, except `/` which `features/persist/nixos.nix` overrides with `lib.mkForce`, and the `/mnt/media/music` bind which comes from the `jellyfin` feature, on with the `server` preset.
 

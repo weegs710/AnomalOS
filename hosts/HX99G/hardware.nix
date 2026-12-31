@@ -5,6 +5,40 @@
   ...
 }: let
   swapZvol = "zroot/swap";
+
+  # the key is random and never stored, so nothing swapped out can be read after a reboot
+  encryptedSwap = {
+    name,
+    device,
+    prepare ? "",
+    check ? "",
+    openArgs ? "",
+    swaponArgs ? "",
+  }: {
+    description = "Encrypt and enable swap on ${device}";
+    after = ["local-fs.target"];
+    wantedBy = ["multi-user.target"];
+    path = [config.boot.zfs.package pkgs.cryptsetup pkgs.util-linux];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = pkgs.writeShellScript "${name}-start" ''
+        set -eu
+        ${prepare}
+        udevadm wait --timeout=10 ${device}
+        ${check}
+        cryptsetup open --type plain --cipher aes-xts-plain64 --key-size 512 \
+          --key-file /dev/urandom ${openArgs} ${device} ${name}
+        mkswap /dev/mapper/${name}
+        swapon ${swaponArgs} /dev/mapper/${name}
+      '';
+      ExecStop = pkgs.writeShellScript "${name}-stop" ''
+        set -eu
+        swapoff /dev/mapper/${name}
+        cryptsetup close ${name}
+      '';
+    };
+  };
 in {
   boot = {
     initrd.availableKernelModules = [
@@ -134,39 +168,35 @@ in {
     };
   };
 
-  # an explicit priority keeps the partition ahead of the zvol, which the kernel ranks negative
+  # noauto: install.sh still sees the partition it has to make, but only the unit below enables it, encrypted
   swapDevices = [
     {
       device = "/dev/disk/by-label/SWAP";
-      priority = 10;
+      options = ["noauto"];
     }
   ];
 
+  systemd.services.swap-partition = encryptedSwap {
+    name = "swap-partition";
+    device = "/dev/disk/by-label/SWAP";
+    # everything past the first MiB gets overwritten, so a disk that only shares the label must not match
+    check = ''[ "$(blkid -o value -s TYPE /dev/disk/by-label/SWAP)" = swap ]'';
+    # starting 1 MiB in leaves the swap header, and with it the label, in place
+    openArgs = "--offset 2048";
+    # an explicit priority keeps the partition ahead of the zvol, which the kernel ranks negative
+    swaponArgs = "--priority 10";
+  };
+
   # install.sh rejects any swapDevices entry but the SWAP partition, so the zvol is enabled by a unit
-  systemd.services.zfs-swap = {
-    description = "Create and enable the overflow swap zvol";
-    after = ["local-fs.target"];
-    wantedBy = ["multi-user.target"];
-    path = [config.boot.zfs.package pkgs.util-linux];
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-      ExecStart = pkgs.writeShellScript "zfs-swap-start" ''
-        set -eu
-        dev=/dev/zvol/${swapZvol}
-        if ! zfs list -H ${swapZvol} >/dev/null 2>&1; then
-          zfs create -V 48G -b 4096 -o compression=zle -o logbias=throughput -o sync=always \
-            -o primarycache=metadata -o secondarycache=none -o com.sun:auto-snapshot=false ${swapZvol}
-        fi
-        for _ in $(seq 50); do
-          [ -e "$dev" ] && break
-          sleep 0.2
-        done
-        [ "$(blkid -o value -s TYPE "$dev" || true)" = swap ] || mkswap -L ZVSWAP "$dev"
-        swapon "$dev"
-      '';
-      ExecStop = "${pkgs.util-linux}/bin/swapoff /dev/zvol/${swapZvol}";
-    };
+  systemd.services.swap-zvol = encryptedSwap {
+    name = "swap-zvol";
+    device = "/dev/zvol/${swapZvol}";
+    prepare = ''
+      if ! zfs list -H ${swapZvol} >/dev/null 2>&1; then
+        zfs create -V 48G -b 4096 -o compression=zle -o logbias=throughput -o sync=always \
+          -o primarycache=metadata -o secondarycache=none -o com.sun:auto-snapshot=false ${swapZvol}
+      fi
+    '';
   };
 
   boot.zswap = {
