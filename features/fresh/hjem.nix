@@ -83,6 +83,9 @@ in {
         ".config/fresh"
         ".local/share/fresh"
       ];
+
+      # the server logs at DEBUG for its whole uptime, so the logs need room off the 256M root and a reboot must not wipe them
+      persist."/cache".directories = [".local/state/fresh"];
     }
 
     # config.json points at themes/noctalia.json, which noctalia renders from the current palette
